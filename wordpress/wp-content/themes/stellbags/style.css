@@ -57,6 +57,10 @@ Text Domain: stellbags
 
   --stb-marge: var(--stb-e4);
   --stb-largeur-max: 1120px;
+
+  /* Hauteur de l'en-tête collé : 56 px de barre + 1 px de filet. Sert au
+     décalage des ancres. */
+  --stb-entete-h: 57px;
 }
 
 /* 2. Base ---------------------------------------------------------------- */
@@ -107,6 +111,10 @@ summary:focus-visible {
   * { transition: none !important; }
 }
 
+/* Ancres : réserve la hauteur de l'en-tête collé, sinon le titre visé passe
+   dessous. */
+[id] { scroll-margin-top: calc(var(--stb-entete-h) + var(--stb-e3)); }
+
 /* 3. Utilitaires de structure -------------------------------------------- */
 
 .stb-conteneur {
@@ -134,7 +142,13 @@ summary:focus-visible {
 
 /* 4. En-tête et menu ------------------------------------------------------ */
 
+/* Collé en haut au défilement : sticky, aucun JavaScript, et l'en-tête garde sa
+   place dans le flux, donc rien à compenser. z-index 60 : au-dessus du bouton
+   flottant (50), sous le lien d'évitement et la photo agrandie (100). */
 .stb-entete {
+  position: sticky;
+  top: 0;
+  z-index: 60;
   background: var(--stb-ivoire);
   border-bottom: 1px solid var(--stb-bordure);
 }
@@ -191,6 +205,17 @@ summary:focus-visible {
   transition: color 150ms;
 }
 .stb-menu__lien:hover { color: var(--stb-dore-fonce); }
+
+/* En-tête collé : la liste ouverte ne dépasse jamais l'écran, elle défile. */
+.stb-menu[open] .stb-menu__liste {
+  max-height: calc(100vh - var(--stb-entete-h) - var(--stb-e4));
+  overflow-y: auto;
+}
+@supports (height: 100dvh) {
+  .stb-menu[open] .stb-menu__liste {
+    max-height: calc(100dvh - var(--stb-entete-h) - var(--stb-e4));
+  }
+}
 
 /* Rubrique active : filet doré + graisse, pas seulement la couleur (US-01) */
 .stb-menu__lien--actif {
@@ -543,11 +568,8 @@ summary:focus-visible {
   text-align: center;
 }
 
-/* 13 bis. Listes et textes rédigés.
-   Les pages de contenu (atelier, formations, mentions) contiennent des listes
-   simples, sans classe : sur le site elles viendront de l'éditeur de WordPress.
-   Il faut donc les habiller ici aussi, sinon la maquette ne montre pas ce que
-   la visiteuse verra. */
+/* 13 bis. Listes des textes rédigés, sans classe : sur le site elles viendront
+   de l'éditeur de WordPress, la maquette doit montrer la même chose. */
 .stb-section ul:not([class]),
 .stb-section ol:not([class]) {
   margin: 0 0 var(--stb-e4);
@@ -668,9 +690,13 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
      toujours sans JavaScript. */
   .stb-menu { display: contents; }
   .stb-menu__bouton { display: none; }
+  /* Sept entrées depuis « Accueil » : écart à 16 px pour tenir sur une ligne à
+     900 px sans réduire le texte, 24 px dès 1200 px. flex-wrap évite tout
+     débordement si une rubrique était renommée plus long. */
   .stb-menu__liste {
     display: flex;
-    gap: var(--stb-e5);
+    flex-wrap: wrap;
+    gap: var(--stb-e4);
     padding: 0;
   }
   .stb-menu__liste li { border-bottom: none; }
@@ -685,6 +711,10 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
   /* Catalogue : filtres à gauche */
   .stb-catalogue { display: grid; grid-template-columns: 260px 1fr; gap: var(--stb-e6); align-items: start; }
   .stb-pied__colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--stb-e6); }
+}
+
+@media (min-width: 1200px) {
+  .stb-menu__liste { gap: var(--stb-e5); }
 }
 
 
@@ -781,6 +811,14 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
    Connectée, la gérante voit la barre de WordPress en haut. On remonte le
    bouton flottant pour qu'il ne tombe pas sous la barre d'outils du téléphone. */
 body.admin-bar .stb-flottant { bottom: calc(var(--stb-e4) + 8px); }
+
+/* L'en-tête est collé en haut : connectée, il doit se coller sous la barre de
+   WordPress, sinon il passerait dessous. La barre mesure 32 px à partir de
+   783 px de large ; en dessous elle fait 46 px et défile avec la page, il n'y a
+   donc rien à décaler. */
+@media (min-width: 783px) {
+  body.admin-bar .stb-entete { top: 32px; }
+}
 
 /* 20.5 Liens posés par l'éditeur dans un contenu. */
 .stb-section a:not([class]) { text-decoration: underline; }

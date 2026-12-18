@@ -125,6 +125,9 @@ function stellbags_menu_principal() {
 	}
 
 	$rubriques = array(
+		// « Accueil » en premier, demandé le 19/12/2026 : le logo mène déjà à
+		// l'accueil, mais toutes les visiteuses ne connaissent pas cette convention.
+		array( 'nom' => __( 'Accueil', 'stellbags' ),     'url' => home_url( '/' ),                       'actif' => is_front_page() ),
 		array( 'nom' => __( 'Créations', 'stellbags' ),   'url' => stellbags_lien_catalogue(),            'actif' => is_post_type_archive( 'produit' ) || is_singular( 'produit' ) || is_tax( array( 'categorie-produit', 'couleur' ) ) ),
 		array( 'nom' => __( 'Sur mesure', 'stellbags' ),  'url' => stellbags_lien_page( 'sur-mesure' ),   'actif' => is_page( 'sur-mesure' ) ),
 		array( 'nom' => __( 'Formation', 'stellbags' ),   'url' => stellbags_lien_page( 'formation' ),    'actif' => is_page( 'formation' ) ),

@@ -3,7 +3,7 @@
 Thème WordPress **autonome** du site vitrine STELLBAGS. Écrit à la main, sans
 constructeur de pages, sans framework CSS et sans extension de champs.
 
-- Version 0.2.5 — 19/12/2026 (textes réels de toutes les pages de contenu)
+- Version 0.2.7 — 19/12/2026 (en-tête collé, « Accueil » ajouté au menu)
 - Référence : `docs/architecture.md` v0.3, `docs/charte.md` v0.2, `docs/specifications.md` v0.4
 - Structure HTML et classes : reprises de `maquettes/`, qui fait foi pour le visuel.
 
@@ -41,8 +41,20 @@ catégories, le rôle « Gérante », et il régénère les adresses.
   (pagination, contenu saisi dans l'éditeur, barre d'administration). Une
   correction d'apparence se fait **d'abord dans les maquettes**, puis se reporte
   ici : les maquettes restent la référence visuelle.
-- **Poids mesuré de la feuille** : 23 Ko, soit 5,9 Ko une fois compressée par le
-  serveur. Le budget de la charte était de 25 Ko.
+- **Poids mesuré de la feuille** : 24,9 Ko, soit 6,7 Ko une fois compressée par
+  le serveur, pour un budget de 25 Ko. La marge est mince : avant d'ajouter des
+  styles, regarder d'abord ce qui peut être retiré. Les commentaires ont déjà été
+  resserrés une fois pour cela.
+- **Le menu compte sept entrées** : « Accueil » en premier, puis les six
+  rubriques. Le menu de secours est dans `inc/affichage.php` ; un menu créé dans
+  l'administration le remplace, et il faudra y placer Accueil à la main.
+- **L'en-tête est collé en haut** (`position: sticky`), sans JavaScript. Trois
+  conséquences à connaître : les ancres portent un `scroll-margin-top` égal à la
+  hauteur de l'en-tête, sinon le titre visé passerait dessous ; le menu replié
+  défile tout seul s'il dépasse l'écran ; et connectée, la gérante voit l'en-tête
+  se coller sous la barre de WordPress à partir de 783 px de large. La hauteur est
+  dans la variable `--stb-entete-h` : si la barre change de hauteur, c'est le seul
+  endroit à corriger.
 - **Deux fichiers de police** sont à déposer dans `fonts/` : voir
   `fonts/README.md`. Sans eux le site fonctionne, avec la police du téléphone.
 - **Un produit par coloris.** Un modèle décliné en trois couleurs donne trois

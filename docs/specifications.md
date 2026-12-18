@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
-- **Version** : 0.8
-- **Dernière mise à jour** : 19/12/2026 (textes réels de toutes les pages : L'atelier, Formations, Sur mesure, Réalisations)
+- **Version** : 0.9
+- **Dernière mise à jour** : 19/12/2026 (textes réels de toutes les pages, en-tête collé, « Accueil » dans le menu)
 - **Statut** : rédigé
 - **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
@@ -101,7 +101,8 @@ produit, bouton) sans saisie au clavier [A].
 ## 3. Arborescence des pages
 
 Le plan du CDC annonce « Six rubriques, toutes à un clic de l'accueil ». L'accueil ne compte
-pas parmi les six.
+pas parmi les six, mais il a **sa propre entrée de menu** depuis le 19/12/2026 : le menu
+affiche donc sept liens.
 
 **Les noms viennent de la cliente. Tous les slugs sont des choix de l'analyste [A], car le CDC
 n'en donne aucun : à valider avant mise en ligne (Q1).**
@@ -110,13 +111,13 @@ n'en donne aucun : à valider avant mise en ligne (Q1).**
 
 | Rang dans le menu | Page | Slug [A] | Contenu résumé |
 |---|---|---|---|
-| Hors menu (lien sur le logo) | Accueil | `accueil` (adresse publique : `/`) | Porte d'entrée |
-| 1 | Créations | `creations` | Le catalogue |
-| 2 | Sur mesure | `sur-mesure` | Commande personnalisée, commandes en gros, devis |
-| 3 | Formation | `formation` | Programme, dates, inscription |
-| 4 | Réalisations | `realisations` | Galerie de créations portées |
-| 5 | L'atelier | `atelier` | Histoire, savoir-faire, engagements |
-| 6 | Contact | `contact` | Coordonnées, plan, horaires, livraison |
+| 1 | Accueil | `accueil` (adresse publique : `/`) | Porte d'entrée. **Entrée de menu ajoutée le 19/12/2026** [C] : le logo y menait déjà, mais toutes les visiteuses ne connaissent pas cette convention. Le logo reste cliquable |
+| 2 | Créations | `creations` | Le catalogue |
+| 3 | Sur mesure | `sur-mesure` | Commande personnalisée, commandes en gros, devis |
+| 4 | Formation | `formation` | Programme, dates, inscription |
+| 5 | Réalisations | `realisations` | Galerie de créations portées |
+| 6 | L'atelier | `atelier` | Histoire, savoir-faire, engagements |
+| 7 | Contact | `contact` | Coordonnées, plan, horaires, livraison |
 
 ### 3.2 Catalogue
 
@@ -148,7 +149,7 @@ sur Contact.
 
 ### 3.5 Éléments présents sur toutes les pages
 
-- **En-tête** : logo (lien vers l'accueil) et menu des six rubriques.
+- **En-tête** : logo (lien vers l'accueil) et menu des sept entrées (Accueil, puis les six rubriques). **Collé en haut au défilement** [C, 19/12] : la navigation reste accessible sans remonter la page.
 - **Bouton WhatsApp flottant**, en bas à droite [C].
 - **Pied de page** : réseaux sociaux, mentions légales, données personnelles [C] ; numéro
   WhatsApp et e-mail [A].
@@ -164,7 +165,8 @@ ordinateur (1280 px). « Produit visible » signifie publié et non masqué.
 
 **US-01 — Menu (N1).** En tant que visiteuse, je veux un menu clair afin d'atteindre chaque
 rubrique en un clic.
-- Le menu contient exactement les six rubriques de la section 3.1, dans cet ordre.
+- Le menu contient exactement les sept entrées de la section 3.1, dans cet ordre, « Accueil » en premier.
+- L'en-tête reste visible pendant le défilement, sans JavaScript, et une ancre visée n'est jamais cachée dessous.
 - Chaque rubrique s'ouvre depuis l'accueil en touchant un seul lien (après ouverture du menu sur téléphone).
 - La rubrique en cours est signalée visuellement, et pas seulement par la couleur.
 - Le menu s'ouvre, se parcourt et se ferme au clavier ; l'élément actif reste visible.

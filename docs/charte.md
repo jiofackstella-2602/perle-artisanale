@@ -232,8 +232,8 @@ Classes en BEM, préfixées `stb-`, comme l'impose `CLAUDE.md` section 6.
 
 | Composant | Classe | Points de vigilance |
 |---|---|---|
-| En-tête | `stb-entete` | Logo à gauche, bouton de menu à droite, 56 px de haut sur téléphone |
-| Menu | `stb-menu` | Les six rubriques dans l'ordre. Rubrique active marquée par un **filet doré sous le texte et une graisse plus forte**, pas seulement par la couleur (US-01) |
+| En-tête | `stb-entete` | Logo à gauche, bouton de menu à droite, 56 px de haut sur téléphone. **Collé en haut au défilement** (19/12/2026), hauteur dans `--stb-entete-h` |
+| Menu | `stb-menu` | « Accueil » puis les six rubriques, dans l'ordre (19/12/2026). Rubrique active marquée par un **filet doré sous le texte et une graisse plus forte**, pas seulement par la couleur (US-01) |
 | Bouton principal | `stb-btn` | 48 px de haut, 16 px de texte |
 | Bouton WhatsApp | `stb-btn--whatsapp` | Fond `--stb-whatsapp`, texte blanc, icône à gauche. L'élément le plus visible d'une fiche produit |
 | Bouton WhatsApp flottant | `stb-flottant` | En bas à droite, 56 × 56 px, à 16 px des bords, au-dessus de tout sauf des boutons d'envoi |
@@ -279,7 +279,7 @@ avec `@media (min-width: …)`. Aucune règle `max-width`.
 | base | 360 px | 1 colonne, grille produits à 2 colonnes, menu replié |
 | `--stb-bp1` | 600 px | Grille produits à 3 colonnes, marges à 24 px |
 | `--stb-bp2` | 900 px | Menu déplié en ligne, grille à 4 colonnes, fiche produit en deux colonnes |
-| `--stb-bp3` | 1200 px | Contenu bloqué à 1120 px, centré |
+| `--stb-bp3` | 1200 px | Contenu bloqué à 1120 px, centré. Écart du menu remis à 24 px |
 
 Aucune page ne doit défiler horizontalement à 360 px. C'est le premier test de recette.
 
