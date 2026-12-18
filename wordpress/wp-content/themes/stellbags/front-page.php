@@ -19,7 +19,16 @@ $stb_nouveautes = stellbags_produits( 4 );
 	}
 	?>
 	<div class="stb-conteneur stb-ouverture__texte">
-		<h1><?php bloginfo( 'name' ); ?></h1>
+		<?php
+		// Le logo complet de la cliente s'il a été déposé dans img/ du thème,
+		// sinon le logo simplifié. Dans les deux cas le nom du site reste le
+		// texte de remplacement, donc le titre de la page garde son sens.
+		$stb_logo = stellbags_logo_complet() ? stellbags_logo_complet() : stellbags_logo_marque();
+		?>
+		<h1>
+			<img class="stb-ouverture__logo" src="<?php echo esc_url( $stb_logo ); ?>"
+			     alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+		</h1>
 		<?php // Le slogan est écrit en HTML par-dessus la photo, jamais incrusté dedans (charte 3.3). ?>
 		<?php if ( '' !== stellbags_reglage( 'stb_accroche' ) ) : ?>
 			<p class="stb-accroche"><?php echo esc_html( stellbags_reglage( 'stb_accroche' ) ); ?></p>

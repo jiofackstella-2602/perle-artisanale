@@ -194,3 +194,30 @@ function stellbags_ariane( $etapes ) {
 	}
 	echo '</ol></nav>';
 }
+
+/**
+ * Les logos du thème.
+ * - L'emblème (img/logo-marque.png, 96 px) occupe la barre du haut, à gauche du
+ *   nom. Absent, le dessin SVG livré avec le thème prend sa place.
+ * - Le logo en grand (img/logo-stellbags.png) s'affiche sur l'accueil. Absent,
+ *   c'est l'emblème qui s'affiche : rien ne casse.
+ */
+function stellbags_logo_marque() {
+	if ( file_exists( get_theme_file_path( 'img/logo-marque.png' ) ) ) {
+		return get_theme_file_uri( 'img/logo-marque.png' );
+	}
+	return stellbags_logo_simplifie();
+}
+
+function stellbags_logo_simplifie() {
+	return get_theme_file_uri( 'img/logo-stellbags.svg' );
+}
+
+/** Icône d'onglet : l'emblème, qui est le plus léger des trois fichiers. */
+function stellbags_icone_onglet() {
+	if ( has_site_icon() ) {
+		return; // La gérante en a choisi une dans WordPress : on la laisse faire.
+	}
+	printf( '<link rel="icon" href="%s">' . "\n", esc_url( stellbags_logo_marque() ) );
+}
+add_action( 'wp_head', 'stellbags_icone_onglet', 3 );

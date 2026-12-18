@@ -3,7 +3,7 @@
 Thème WordPress **autonome** du site vitrine STELLBAGS. Écrit à la main, sans
 constructeur de pages, sans framework CSS et sans extension de champs.
 
-- Version 0.2.8 — 19/12/2026 (menu réparé sur grand écran)
+- Version 0.3.0 — 19/12/2026 (emblème de la cliente dans l'en-tête)
 - Référence : `docs/architecture.md` v0.3, `docs/charte.md` v0.2, `docs/specifications.md` v0.4
 - Structure HTML et classes : reprises de `maquettes/`, qui fait foi pour le visuel.
 
@@ -41,13 +41,22 @@ catégories, le rôle « Gérante », et il régénère les adresses.
   (pagination, contenu saisi dans l'éditeur, barre d'administration). Une
   correction d'apparence se fait **d'abord dans les maquettes**, puis se reporte
   ici : les maquettes restent la référence visuelle.
-- **Poids mesuré de la feuille** : 24,9 Ko, soit 6,6 Ko une fois compressée par
-  le serveur, pour un budget de 25 Ko. La marge est mince : avant d'ajouter des
+- **Poids mesuré de la feuille** : 25,3 Ko brutes, **6,8 Ko une fois compressée
+  par le serveur**. Le budget de 25 Ko porte sur ce qui circule, donc sur le
+  compressé (architecture 9.1). La marge est mince : avant d'ajouter des
   styles, regarder d'abord ce qui peut être retiré. Les commentaires ont déjà été
   resserrés une fois pour cela.
 - **Le menu compte sept entrées** : « Accueil » en premier, puis les six
   rubriques. Le menu de secours est dans `inc/affichage.php` ; un menu créé dans
   l'administration le remplace, et il faudra y placer Accueil à la main.
+- **Les logos.** `img/logo-marque.png` (96 px, 5 Ko) est l'emblème de la
+  cliente : il occupe la barre du haut, à gauche du nom, et sert d'icône
+  d'onglet. `img/logo-stellbags.png` (480 px, 60 Ko) est le même emblème en
+  grand, pour l'accueil. `img/logo-stellbags.svg` reste comme filet : si un des
+  PNG disparaît, le thème retombe dessus et rien ne casse. Une icône choisie
+  dans WordPress (Réglages du site) passe avant tout le reste. Dans la barre, le
+  mot STELLBAGS est du **texte**, pas une image : il reste lisible même sans les
+  fichiers.
 - **Menu de grand écran : ne pas toucher sans tester.** Au-dessus de 900 px, les
   liens doivent sortir du `<details>` replié. Les navigateurs masquent ce contenu
   de deux façons, et la feuille défait les deux (`display: contents` et

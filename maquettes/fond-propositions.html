@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois fonds de page — comparaison</title>
+<meta name="description" content="Page de travail : trois couleurs de fond pour le site, avec de vraies cartes produit posées dessus.">
+<link rel="icon" href="images/logo-marque.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Styles propres à cette page de comparaison. Rien n'est ajouté à style.css
+   tant que le choix n'est pas fait. */
+.fnd-bloc { padding: var(--stb-e6) 0 var(--stb-e7); }
+.fnd-a { background: #FBF7F1; }
+.fnd-b { background: #F8F2E9; }
+.fnd-c { background: #F4ECE0; }
+.fnd-etiquette {
+  font-family: var(--stb-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--stb-dore-fonce);
+  margin: 0 0 var(--stb-e2);
+}
+.fnd-etiquette code { font-size: 0.9375rem; }
+.fnd-mesure {
+  font-size: 0.875rem;
+  color: var(--stb-texte-doux);
+  border-left: 3px solid var(--stb-bordure);
+  padding-left: var(--stb-e3);
+  margin-top: var(--stb-e5);
+}
+.fnd-bloc .stb-grille { margin-bottom: var(--stb-e4); }
+</style>
+</head>
+<body>
+
+<a class="stb-evitement" href="#contenu">Aller au contenu</a>
+
+<p class="stb-demo">PAGE DE TRAVAIL — comparaison des trois fonds. Le fond B a été retenu et appliqué au site.</p>
+
+<header class="stb-entete">
+  <div class="stb-conteneur stb-entete__barre">
+    <a class="stb-logo" href="index.html"><img class="stb-logo__marque" src="images/logo-marque.png" width="96" height="96" alt="">STELLBAGS</a>
+    <details class="stb-menu">
+      <summary class="stb-menu__bouton" aria-label="Ouvrir le menu">☰</summary>
+      <nav aria-label="Menu principal">
+        <ul class="stb-menu__liste">
+        <li><a class="stb-menu__lien" href="index.html">Accueil</a></li>
+        <li><a class="stb-menu__lien" href="creations.html">Créations</a></li>
+        <li><a class="stb-menu__lien" href="sur-mesure.html">Sur mesure</a></li>
+        <li><a class="stb-menu__lien" href="formation.html">Formation</a></li>
+        <li><a class="stb-menu__lien" href="realisations.html">Réalisations</a></li>
+        <li><a class="stb-menu__lien" href="atelier.html">L'atelier</a></li>
+        <li><a class="stb-menu__lien" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="stb-section">
+  <div class="stb-conteneur">
+    <h1>Trois fonds de page</h1>
+    <p class="stb-note-maquette"><strong>Choix fait le 19/12 : c'est le fond B, <code>#F8F2E9</code>.</strong> Il est appliqué aux 28 pages et au thème WordPress. Cette page reste comme trace de la comparaison.</p>
+    <p>La même section de catalogue, répétée trois fois, avec un fond différent à chaque fois. Les cartes, les photos et les textes sont identiques : seul le fond change. Fais défiler lentement, c'est en passant de l'un à l'autre que la différence se voit.</p>
+    <p class="stb-note-maquette">Les trois fonds sont <strong>plus clairs que le beige des photos</strong> <code>#EDE4D6</code>. C'est la condition pour que les photos produit se détachent au lieu de se fondre dans la page. Un fond plus foncé que ce beige ferait disparaître le contour des photos, et il faudrait alors changer aussi le fond des photos, donc refaire toutes les prises de vue.</p>
+  </div>
+</section>
+
+<div class="fnd-bloc fnd-a">
+  <div class="stb-conteneur">
+    <p class="fnd-etiquette">A — Crème, le fond actuel <code>#FBF7F1</code></p>
+    <h2>Nos créations</h2>
+    <p>Chaque pièce est montée à la main dans l'atelier, perle après perle. Voici trois exemples posés sur ce fond.</p>
+      <ul class="stb-grille">
+        <li class="stb-carte">
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 01" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 01</h3>
+            <p class="stb-carte__prix">99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-01</p>
+          </div>
+        </li>
+        <li class="stb-carte">
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 02" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 02</h3>
+            <p class="stb-carte__prix">À partir de 99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-02</p>
+          </div>
+        </li>
+        <li class="stb-carte">
+          <p class="stb-etiquette stb-etiquette--epuise">Épuisé</p>
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 03" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 03</h3>
+            <p class="stb-carte__prix">99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-03</p>
+          </div>
+        </li>
+      </ul>
+    <p class="fnd-mesure">Texte courant 10,2:1 · texte secondaire 6,0:1 · doré 5,0:1 · écart carte / fond 1,05:1</p>
+    <p>C'est ce que tu as sous les yeux depuis le début. Presque blanc, très neutre. Avantage : rien ne distrait des photos. Inconvénient : les cartes, qui sont blanc ivoire, se détachent à peine du fond, et c'est leur fin trait de bordure qui fait tout le travail.</p>
+  </div>
+</div>
+<div class="fnd-bloc fnd-b">
+  <div class="stb-conteneur">
+    <p class="fnd-etiquette">B — Crème chaud <code>#F8F2E9</code></p>
+    <h2>Nos créations</h2>
+    <p>Chaque pièce est montée à la main dans l'atelier, perle après perle. Voici trois exemples posés sur ce fond.</p>
+      <ul class="stb-grille">
+        <li class="stb-carte">
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 01" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 01</h3>
+            <p class="stb-carte__prix">99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-01</p>
+          </div>
+        </li>
+        <li class="stb-carte">
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 02" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 02</h3>
+            <p class="stb-carte__prix">À partir de 99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-02</p>
+          </div>
+        </li>
+        <li class="stb-carte">
+          <p class="stb-etiquette stb-etiquette--epuise">Épuisé</p>
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 03" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 03</h3>
+            <p class="stb-carte__prix">99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-03</p>
+          </div>
+        </li>
+      </ul>
+    <p class="fnd-mesure">Texte courant 9,7:1 · texte secondaire 5,7:1 · doré 4,8:1 · écart carte / fond 1,10:1</p>
+    <p>Un cran plus chaud, plus proche du ton des perles nacrées. Les cartes blanches se détachent mieux, la page respire l'atelier plutôt que le bureau. Les trois contrastes de texte restent très confortables.</p>
+  </div>
+</div>
+<div class="fnd-bloc fnd-c">
+  <div class="stb-conteneur">
+    <p class="fnd-etiquette">C — Sable clair <code>#F4ECE0</code></p>
+    <h2>Nos créations</h2>
+    <p>Chaque pièce est montée à la main dans l'atelier, perle après perle. Voici trois exemples posés sur ce fond.</p>
+      <ul class="stb-grille">
+        <li class="stb-carte">
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 01" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 01</h3>
+            <p class="stb-carte__prix">99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-01</p>
+          </div>
+        </li>
+        <li class="stb-carte">
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 02" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 02</h3>
+            <p class="stb-carte__prix">À partir de 99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-02</p>
+          </div>
+        </li>
+        <li class="stb-carte">
+          <p class="stb-etiquette stb-etiquette--epuise">Épuisé</p>
+          <img class="stb-carte__photo" src="img/demo-carte.svg" width="640" height="800" alt="DEMO Sac 03" loading="lazy">
+          <div class="stb-carte__corps">
+            <h3 class="stb-carte__nom">DEMO Sac 03</h3>
+            <p class="stb-carte__prix">99 999 FCFA</p>
+            <p class="stb-carte__ref">Réf. DEMO-03</p>
+          </div>
+        </li>
+      </ul>
+    <p class="fnd-mesure">Texte courant 9,2:1 · texte secondaire 5,4:1 · doré 4,5:1, au seuil · écart carte / fond 1,15:1</p>
+    <p>Le plus chaud des trois, et celui où les cartes ressortent le mieux. En contrepartie il se rapproche du beige des photos : l'écart reste net, mais il se resserre. Et le doré tombe à 4,5:1, c'est-à-dire tout juste au seuil : plus aucune marge si la couleur bouge un jour.</p>
+  </div>
+</div>
+
+<section class="stb-section">
+  <div class="stb-conteneur">
+    <h2>Ce que j'en pense</h2>
+    <p><em>Avis rendu avant le choix.</em> Je recommande <strong>B</strong>. Il réchauffe la page sans rien coûter en lisibilité : tous les textes restent largement au-dessus du seuil, le doré garde de la marge, et les cartes se détachent mieux qu'aujourd'hui sans dépendre de leur bordure.</p>
+    <p><strong>A</strong> est le choix sûr si tu préfères ne rien changer. <strong>C</strong> est le plus joli à l'œil sur un grand écran, mais il met le doré tout juste au seuil de lisibilité et rapproche le fond de page du fond des photos : je ne le prendrais que si tu y tiens vraiment.</p>
+
+    <h2>Ce qui change si tu choisis B ou C</h2>
+    <ul>
+      <li>Une seule ligne de la feuille de style : la variable <code>--stb-creme</code>. Zéro octet ajouté.</li>
+      <li>Les 28 pages suivent automatiquement, le thème WordPress aussi.</li>
+      <li>Aucune police, aucune image, aucun appel extérieur en plus.</li>
+      <li>Le fond des photos produit <code>#EDE4D6</code> ne bouge pas : la consigne de prise de vue envoyée à Stella reste valable.</li>
+    </ul>
+    <p>Fait le 19/12 : la variable <code>--stb-creme</code> vaut maintenant <code>#F8F2E9</code>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="stb-pied">
+  <div class="stb-conteneur stb-pied__colonnes">
+    <div>
+      <h2>STELLBAGS</h2>
+      <p>Atelier de perlage à Yaoundé.<br>Créativité – Élégance – Savoir-faire</p>
+    </div>
+    <div>
+      <h2>Informations</h2>
+      <ul>
+        <li><a href="index.html">Retour à l'accueil</a></li>
+        <li><a href="logo-propositions.html">Les trois écritures du logo</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

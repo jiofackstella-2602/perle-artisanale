@@ -26,7 +26,7 @@ Text Domain: stellbags
 
 :root {
   /* Palette — charte section 1.1 */
-  --stb-creme:         #FBF7F1;
+  --stb-creme:         #F8F2E9;   /* fond de page, choisi le 19/12 */
   --stb-ivoire:        #FFFDF9;
   --stb-chocolat:      #3B2A20;
   --stb-texte:         #4A3A30;
@@ -161,14 +161,23 @@ summary:focus-visible {
 }
 
 .stb-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--stb-e2);
   font-family: var(--stb-serif);
   font-weight: 600;
-  font-size: 1.375rem;
-  letter-spacing: 0.06em;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
   color: var(--stb-chocolat);
   text-decoration: none;
   padding: var(--stb-e2) 0;
 }
+/* Emblème de la cliente + nom écrit en texte : si l'image ne charge pas, le nom
+   reste là, dans le style ci-dessus. Fichier servi à 96 px pour rester net sur
+   les écrans fins. */
+.stb-logo__marque { display: block; width: 32px; height: 32px; flex: none; }
+.stb-ouverture__logo { display: block; height: auto; width: min(280px, 72vw); margin: 0 auto var(--stb-e2); }
 
 /* Menu replié sur téléphone, sans JavaScript : details/summary */
 .stb-menu { position: relative; }
@@ -690,6 +699,10 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
      content-visibility sur ::details-content. On défait les deux. Le bouton ☰
      n'est caché que si ::details-content est connu : ailleurs il reste visible
      et ouvre le menu, plutôt qu'un menu introuvable. */
+  .stb-logo__marque { width: 40px; height: 40px; }
+  .stb-logo { font-size: 1.75rem; }
+  .stb-ouverture__logo { width: min(360px, 50vw); }
+
   .stb-menu { display: contents; }
   .stb-menu::details-content {
     content-visibility: visible;

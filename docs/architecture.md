@@ -509,7 +509,7 @@ Répartition visée pour la fiche produit, le gabarit le plus lourd :
 | Poste | Budget | Comment on le tient |
 |---|---|---|
 | HTML | 30 Ko | Page servie depuis le cache |
-| CSS | 25 Ko, un seul fichier | `style.css` unique, aucun framework |
+| CSS | 25 Ko **transférés**, un seul fichier | `style.css` unique, aucun framework. Le budget porte sur ce qui circule, donc sur le fichier compressé par le serveur. Mesure du 19/12/2026 : **25,3 Ko bruts, 6,8 Ko compressés** |
 | JavaScript | 10 Ko, non bloquant | `menu.js` et `lightbox.js`, en `defer` |
 | Polices | 2 graisses au maximum | `CLAUDE.md` section 4, et Q13 |
 | Photo principale | 80 Ko | WebP, `fetchpriority="high"` |

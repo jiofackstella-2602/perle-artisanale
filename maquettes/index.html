@@ -9,6 +9,7 @@
 <meta property="og:description" content="Atelier de perlage à Yaoundé : sacs en perles, sacs de mariée, porte-clés et accessoires faits main. Commandez sur WhatsApp.">
 <meta property="og:image" content="img/demo-partage.svg">
 <meta property="og:type" content="website">
+<link rel="icon" href="images/logo-marque.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +20,7 @@
 
 <header class="stb-entete">
   <div class="stb-conteneur stb-entete__barre">
-    <a class="stb-logo" href="index.html">STELLBAGS</a>
+    <a class="stb-logo" href="index.html"><img class="stb-logo__marque" src="images/logo-marque.png" width="96" height="96" alt="">STELLBAGS</a>
     <details class="stb-menu">
       <summary class="stb-menu__bouton" aria-label="Ouvrir le menu">☰</summary>
       <nav aria-label="Menu principal">
@@ -43,7 +44,9 @@
     <img class="stb-ouverture__photo" src="img/demo-ouverture.svg" width="1200" height="1500"
          alt="Création STELLBAGS en perles" fetchpriority="high">
     <div class="stb-conteneur stb-ouverture__texte">
-      <h1>STELLBAGS</h1>
+      <!-- Logo de la cliente, version grande. 480 px suffisent : il ne s'affiche
+           jamais plus large que 360 px. -->
+      <h1><img class="stb-ouverture__logo" src="images/logo-stellbags.png" width="480" height="480" alt="STELLBAGS"></h1>
       <p class="stb-accroche">L'art du perlage, au service de votre style !</p>
       <p class="stb-devise">Créativité – Élégance – Savoir-faire</p>
       <a class="stb-btn stb-btn--plein" href="creations.html">Voir les créations</a>

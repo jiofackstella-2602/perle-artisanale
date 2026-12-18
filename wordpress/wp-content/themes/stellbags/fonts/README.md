@@ -16,15 +16,15 @@ déclarer : s'il manque, aucune règle `@font-face` n'est écrite, aucune requê
 n'est lancée vers un fichier absent, et le texte s'affiche dans la police
 système. C'est lisible, simplement moins habillé.
 
-## ACTION HUMAINE REQUISE : récupérer les deux fichiers
+## Les deux fichiers sont en place (19/12/2026)
 
-Les deux familles sont publiées par Google Fonts sous licence SIL Open Font
-License, qui autorise l'hébergement sur son propre serveur. Il faut :
+Récupérés depuis Google Fonts, graisse 600 seulement, sous-ensemble latin, au
+format WOFF2 : 23 Ko pour Cormorant Garamond, 26 Ko pour Dancing Script. Les
+deux familles sont publiées sous licence **SIL Open Font License**, qui
+autorise l'hébergement sur son propre serveur.
 
-1. télécharger chacune des deux familles depuis Google Fonts ;
-2. n'en garder que la graisse 600, au format WOFF2 ;
-3. renommer les fichiers exactement comme dans le tableau ci-dessus ;
-4. les déposer dans ce dossier.
+Pour les remplacer un jour : garder exactement les mêmes noms de fichiers que
+dans le tableau ci-dessus, sinon le thème ne les voit pas.
 
 **Pourquoi les héberger ici plutôt que d'appeler Google** : une requête vers un
 serveur tiers ajoute un temps de connexion que la 3G paie cher, et transmet

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois écritures pour STELLBAGS — comparaison</title>
+<meta name="description" content="Page de travail : trois façons d'écrire le mot STELLBAGS à côté de l'emblème, à comparer avant de choisir.">
+<link rel="icon" href="images/logo-marque.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Styles propres à cette page de comparaison. Rien n'est ajouté à style.css
+   tant que le choix n'est pas fait : la feuille du site est déjà à l'étroit. */
+
+.cmp-barre {
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r1);
+  padding: var(--stb-e2) var(--stb-e4);
+  margin-bottom: var(--stb-e3);
+}
+.cmp-logo { display: flex; align-items: center; gap: var(--stb-e2); text-decoration: none; }
+.cmp-logo img { display: block; width: 32px; height: 32px; flex: none; }
+.cmp-grand img { width: 40px; height: 40px; }
+.cmp-taille { font-size: 0.8125rem; color: var(--stb-texte-doux); margin: 0 0 var(--stb-e1); }
+.cmp-bloc { margin-bottom: var(--stb-e7); }
+.cmp-bloc h2 { margin-bottom: var(--stb-e2); }
+
+/* A — Classique doré : la police des titres, deux teintes. */
+.cmp-a {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--stb-chocolat);
+}
+.cmp-a b { font-weight: 600; color: var(--stb-dore-fonce); }
+.cmp-grand .cmp-a { font-size: 1.75rem; }
+
+/* B — Maison de couture : capitales fines, très espacées. */
+.cmp-b {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.3em;
+  line-height: 1;
+  color: var(--stb-chocolat);
+  padding-left: 0.15em;
+}
+.cmp-grand .cmp-b { font-size: 1.3125rem; letter-spacing: 0.34em; }
+
+/* C — Initiale travaillée : le S repris de l'emblème, le reste en retrait. */
+.cmp-c {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--stb-chocolat);
+  display: inline-flex;
+  align-items: baseline;
+}
+.cmp-c b {
+  font-weight: 600;
+  font-size: 1.9em;
+  color: var(--stb-dore-fonce);
+  letter-spacing: 0.02em;
+}
+.cmp-grand .cmp-c { font-size: 1.3125rem; }
+
+/* Rendu sur fond sombre : juste pour voir si une proposition s'écroule. */
+.cmp-sombre { background: var(--stb-chocolat); border-color: var(--stb-chocolat); }
+.cmp-sombre .cmp-a, .cmp-sombre .cmp-b, .cmp-sombre .cmp-c { color: var(--stb-creme); }
+.cmp-sombre b { color: #D9A84A; }
+</style>
+</head>
+<body>
+
+<a class="stb-evitement" href="#contenu">Aller au contenu</a>
+
+<p class="stb-demo">PAGE DE TRAVAIL — comparaison des trois écritures. La proposition A a été retenue et appliquée au site.</p>
+
+<header class="stb-entete">
+  <div class="stb-conteneur stb-entete__barre">
+    <a class="stb-logo" href="index.html"><img class="stb-logo__marque" src="images/logo-marque.png" width="96" height="96" alt="">STELLBAGS</a>
+    <details class="stb-menu">
+      <summary class="stb-menu__bouton" aria-label="Ouvrir le menu">☰</summary>
+      <nav aria-label="Menu principal">
+        <ul class="stb-menu__liste">
+        <li><a class="stb-menu__lien" href="index.html">Accueil</a></li>
+        <li><a class="stb-menu__lien" href="creations.html">Créations</a></li>
+        <li><a class="stb-menu__lien" href="sur-mesure.html">Sur mesure</a></li>
+        <li><a class="stb-menu__lien" href="formation.html">Formation</a></li>
+        <li><a class="stb-menu__lien" href="realisations.html">Réalisations</a></li>
+        <li><a class="stb-menu__lien" href="atelier.html">L'atelier</a></li>
+        <li><a class="stb-menu__lien" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="stb-section">
+  <div class="stb-conteneur">
+
+    <h1>Trois écritures pour STELLBAGS</h1>
+    <p class="stb-note-maquette"><strong>Choix fait le 19/12 : la proposition A, en une seule couleur.</strong> La typographie et l'interlettrage de A sont appliqués aux 28 pages du site et au thème WordPress, sans la bicolore. La barre du haut de cette page la montre en situation. Cette page reste comme trace de la comparaison.</p>
+    <p>Les trois propositions, chacune montrée à la taille du téléphone (emblème 32 px) puis à celle d'un écran d'ordinateur (emblème 40 px).</p>
+    <p class="stb-note-maquette">Dans les trois cas, STELLBAGS reste du <strong>vrai texte</strong> : il se sélectionne, se copie, se lit par un lecteur d'écran, et s'affiche même si une image ne charge pas. Aucune police supplémentaire n'est téléchargée : c'est Cormorant Garamond, déjà prévue par la charte pour les titres, qui fait tout le travail.</p>
+
+    <div class="cmp-bloc">
+      <h2>A — Classique doré</h2>
+      <p>La police des titres du site, un interlettrage un peu ouvert, et la dernière lettre en doré lisible. C'est la proposition la plus proche de l'esprit actuel du site, et la plus sûre.</p>
+      <p class="stb-note-maquette"><strong>Suite du 19/12 :</strong> la bicolore a été abandonnée. Elle colorait d'abord BAGS en entier, ce qui faisait lire le nom en deux mots, puis seulement la dernière lettre. La cliente préfère <strong>une seule couleur</strong> : le nom s'écrit donc en brun, d'un seul tenant, avec la typographie et l'interlettrage de A. Le bloc ci-dessous montre la version bicolore d'origine, pour mémoire.</p>
+      <p class="cmp-taille">Téléphone, emblème 32 px</p>
+      <div class="cmp-barre"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-a">STELLBAG<b>S</b></span></a></div>
+      <p class="cmp-taille">Ordinateur, emblème 40 px</p>
+      <div class="cmp-barre cmp-grand"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-a">STELLBAG<b>S</b></span></a></div>
+      <p class="cmp-taille">Sur fond sombre, au cas où</p>
+      <div class="cmp-barre cmp-grand cmp-sombre"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-a">STELLBAG<b>S</b></span></a></div>
+    </div>
+
+    <div class="cmp-bloc">
+      <h2>B — Maison de couture</h2>
+      <p>Lettres plus petites mais très espacées, d'une seule teinte. C'est le code visuel des marques de luxe : le mot occupe de la largeur sans crier. Plus distingué que A, un peu moins lisible en marchant.</p>
+      <p class="cmp-taille">Téléphone, emblème 32 px</p>
+      <div class="cmp-barre"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-b">STELLBAGS</span></a></div>
+      <p class="cmp-taille">Ordinateur, emblème 40 px</p>
+      <div class="cmp-barre cmp-grand"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-b">STELLBAGS</span></a></div>
+      <p class="cmp-taille">Sur fond sombre, au cas où</p>
+      <div class="cmp-barre cmp-grand cmp-sombre"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-b">STELLBAGS</span></a></div>
+    </div>
+
+    <div class="cmp-bloc">
+      <h2>C — Initiale travaillée</h2>
+      <p>Le S est agrandi et repris en doré, comme le S de l'emblème ; le reste du mot passe en retrait. C'est la plus marquée des trois, et celle qui fait le plus « signature ». Attention : à côté d'un emblème déjà chargé, deux éléments se disputent le regard.</p>
+      <p class="cmp-taille">Téléphone, emblème 32 px</p>
+      <div class="cmp-barre"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-c"><b>S</b>TELLBAGS</span></a></div>
+      <p class="cmp-taille">Ordinateur, emblème 40 px</p>
+      <div class="cmp-barre cmp-grand"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-c"><b>S</b>TELLBAGS</span></a></div>
+      <p class="cmp-taille">Sur fond sombre, au cas où</p>
+      <div class="cmp-barre cmp-grand cmp-sombre"><a class="cmp-logo" href="index.html"><img src="images/logo-marque.png" width="96" height="96" alt=""><span class="cmp-c"><b>S</b>TELLBAGS</span></a></div>
+    </div>
+
+    <h2>Ce que j'en pense</h2>
+    <p><em>Avis rendu avant le choix.</em> Je recommande <strong>A</strong> pour la barre du haut : elle se lit d'un coup d'œil sur un petit écran, ce qui est le cas de la plupart des visiteuses, et le doré rappelle l'emblème sans le concurrencer. <strong>B</strong> est la plus élégante des trois, mais sur un téléphone tenu à bout de bras les lettres espacées se lisent moins vite. <strong>C</strong> est belle en grand, par exemple sur l'accueil ou sur une carte de visite, et je la trouve chargée dans une barre de 57 px à côté de l'emblème.</p>
+    <p>Rien n'empêche d'en reprendre une autre plus tard, par exemple C en grand sur une carte de visite : les trois tiennent dans quelques lignes de feuille de style.</p>
+
+    <h2>Ce qui est sûr dans les trois cas</h2>
+    <ul>
+      <li>Aucune police téléchargée en plus des deux déjà prévues par la charte.</li>
+      <li>Aucun appel à un serveur extérieur : les polices sont hébergées avec le site.</li>
+      <li>Le brun <code>#3B2A20</code> et le doré foncé <code>#8A6515</code> passent tous les deux le seuil de contraste sur fond ivoire. Le doré clair <code>#B88A2E</code> ne le passe pas : je ne l'ai utilisé pour aucun texte.</li>
+      <li>Le poids ajouté à la feuille de style sera de l'ordre de 200 octets, quelle que soit la proposition retenue.</li>
+    </ul>
+
+  </div>
+</section>
+</main>
+
+<footer class="stb-pied">
+  <div class="stb-conteneur stb-pied__colonnes">
+    <div>
+      <h2>STELLBAGS</h2>
+      <p>Atelier de perlage à Yaoundé.<br>Créativité – Élégance – Savoir-faire</p>
+    </div>
+    <div>
+      <h2>Informations</h2>
+      <ul>
+        <li><a href="index.html">Retour à l'accueil</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

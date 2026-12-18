@@ -25,7 +25,7 @@ modèle tout fait.
 
 | Rôle | Nom technique | Code | Usage |
 |---|---|---|---|
-| Fond de page | `--stb-creme` | `#FBF7F1` | Fond de toutes les pages |
+| Fond de page | `--stb-creme` | `#F8F2E9` | Fond de toutes les pages. Choisi le 19/12/2026 |
 | Surface | `--stb-ivoire` | `#FFFDF9` | Cartes produit, encarts, champs de formulaire |
 | Titres | `--stb-chocolat` | `#3B2A20` | Titres, logo en texte |
 | Texte courant | `--stb-texte` | `#4A3A30` | Paragraphes, libellés |
@@ -37,6 +37,17 @@ modèle tout fait.
 | WhatsApp, décor | `--stb-whatsapp-vif` | `#25D366` | Icône seule, jamais sous du texte |
 | Épuisé | `--stb-alerte` | `#9B2C2C` | Mention « Épuisé », messages d'erreur |
 | Blanc | `--stb-blanc` | `#FFFFFF` | Texte sur fond WhatsApp |
+
+**Le fond de page a été choisi le 19/12/2026 parmi trois propositions**, comparées dans
+`maquettes/fond-propositions.html` : A `#FBF7F1` (l'ancien, presque blanc), **B `#F8F2E9`
+retenu**, C `#F4ECE0` (sable, écarté parce qu'il mettait le doré à 4,5:1, tout juste au
+seuil). Contrastes mesurés sur le fond retenu : texte courant **9,7:1**, texte secondaire
+**5,7:1**, titres **12,3:1**, doré lisible **4,8:1**, mention Épuisé **6,8:1**. Tout passe le
+seuil de 4,5:1.
+
+**Règle à garder : le fond de page doit rester plus clair que le beige des photos produit**
+`#EDE4D6`. En dessous, les photos se fondraient dans la page et il faudrait refaire toutes
+les prises de vue.
 
 ### 1.2 Contrastes mesurés
 
@@ -64,6 +75,39 @@ aucune couleur hors de ce tableau. Si un besoin apparaît, il se discute ici d'a
 
 ---
 
+### 1.4 Les logos (19/12/2026)
+
+Le logo de la cliente est un emblème carré très détaillé : anneau doré, sac en perles,
+silhouette au chapeau. Superbe en grand, **illisible dans une barre de 57 px de haut** si on
+l'y met tel quel. Il sert donc à deux tailles, avec deux fichiers.
+
+| Usage | Fichier | Où il sert | État |
+|---|---|---|---|
+| **Emblème**, 96 px carré | `images/logo-marque.png`, `img/logo-marque.png` dans le thème | Barre du haut de toutes les pages, à gauche du nom. Sert aussi d'icône d'onglet | **Livré** |
+| **Logo en grand**, 480 px carré | `images/logo-stellbags.png`, `img/logo-stellbags.png` dans le thème | Grand sur l'accueil | **Livré** |
+| **Dessin de secours**, SVG | `img/logo-stellbags.svg` dans le thème | Rien, tant que l'emblème est là | Conservé comme filet |
+
+Dans la barre du haut, l'emblème est **décoratif** (`alt` vide) : le mot STELLBAGS à côté est
+du vrai texte, en capitales serif `#5A3E2B`, et reste lisible même si l'image ne charge pas.
+L'emblème s'affiche à 32 px sur téléphone, 40 px à partir de 900 px, mais le fichier fait
+96 px : il reste net sur les écrans fins.
+
+**Écriture du nom, proposition A, choisie par la cliente le 19/12.** Cormorant Garamond 600,
+corps 1,5 rem sur téléphone et 1,75 rem à partir de 900 px, interlettrage 0,08 em. Le mot est
+écrit **en une seule couleur**, le brun `#3B2A20` (12,3:1 sur le fond de page). **STELLBAGS
+s'écrit d'un seul tenant** : deux essais de bicolore ont été écartés le 19/12, l'un qui
+colorait BAGS en entier et faisait lire le nom en deux mots, l'autre qui ne dorait que la
+dernière lettre. Le nom est du texte simple, sans balise à l'intérieur ni espace : il se
+copie d'un bloc. Deux autres propositions avaient été comparées
+dans `maquettes/logo-propositions.html`, qui reste comme trace : B capitales très espacées,
+C initiale S agrandie. Dans le thème, c'est `stellbags_nom_logo()` qui met BAGS en doré, et
+qui affiche le nom d'un seul tenant si le nom du site ne contient pas « bags ».
+
+L'emblème a été détouré (le fichier d'origine avait un halo de découpe autour) puis son
+contraste a été relevé pour la petite taille. **À 32 px, le chapeau et la silhouette ne se
+voient plus** : il reste un anneau doré autour d'un sac clair. C'est assumé, c'est le propre
+d'un emblème réduit, et le nom écrit à côté porte la reconnaissance.
+
 ## 2. Typographie
 
 ### 2.1 Les trois rôles, deux fichiers téléchargés
@@ -76,9 +120,14 @@ manuscrite pour les phrases d'accroche, et un texte courant très lisible. `CLAU
 
 | Rôle | Police | Graisse | Poids du fichier | Téléchargé |
 |---|---|---|---|---|
-| Titres et logo | **Cormorant Garamond** | 600 | ~22 Ko en WOFF2 | oui |
-| Phrase d'accroche | **Dancing Script** | 600 | ~18 Ko en WOFF2 | oui |
+| Titres et logo | **Cormorant Garamond** | 600 | 23 Ko en WOFF2 | oui |
+| Phrase d'accroche | **Dancing Script** | 600 | 26 Ko en WOFF2 | oui |
 | Texte courant | pile système | 400 et 600 | 0 Ko | **non** |
+
+**Les deux fichiers sont en place depuis le 19/12/2026**, sous-ensemble latin, licence SIL
+Open Font License, hébergés avec le site et non chez Google. Ils sont dans
+`themes/stellbags/fonts/` et dans `maquettes/fonts/`. Le thème ne déclare une police que si
+son fichier est là, donc le site reste lisible même si l'un disparaît.
 
 La pile système est : `-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`.
 Elle utilise la police déjà installée sur le téléphone, ce qui veut dire zéro
@@ -232,7 +281,7 @@ Classes en BEM, préfixées `stb-`, comme l'impose `CLAUDE.md` section 6.
 
 | Composant | Classe | Points de vigilance |
 |---|---|---|
-| En-tête | `stb-entete` | Logo à gauche, bouton de menu à droite, 56 px de haut sur téléphone. **Collé en haut au défilement** (19/12/2026), hauteur dans `--stb-entete-h` |
+| En-tête | `stb-entete` | Logo à gauche, bouton de menu à droite, 56 px de haut sur téléphone. **Collé en haut au défilement** (19/12/2026), hauteur dans `--stb-entete-h`. **Emblème** `images/logo-marque.png` suivi du nom en écriture A (STELL brun, BAGS doré) : emblème 32 px sur téléphone, 40 px à partir de 900 px |
 | Menu | `stb-menu` | « Accueil » puis les six rubriques, dans l'ordre (19/12/2026). Rubrique active marquée par un **filet doré sous le texte et une graisse plus forte**, pas seulement par la couleur (US-01) |
 | Bouton principal | `stb-btn` | 48 px de haut, 16 px de texte |
 | Bouton WhatsApp | `stb-btn--whatsapp` | Fond `--stb-whatsapp`, texte blanc, icône à gauche. L'élément le plus visible d'une fiche produit |
