@@ -3,7 +3,7 @@
 Thème WordPress **autonome** du site vitrine STELLBAGS. Écrit à la main, sans
 constructeur de pages, sans framework CSS et sans extension de champs.
 
-- Version 0.2.2 — 19/12/2026 (texte réel de la page « L'atelier », version courte)
+- Version 0.2.5 — 19/12/2026 (textes réels de toutes les pages de contenu)
 - Référence : `docs/architecture.md` v0.3, `docs/charte.md` v0.2, `docs/specifications.md` v0.4
 - Structure HTML et classes : reprises de `maquettes/`, qui fait foi pour le visuel.
 
@@ -55,7 +55,34 @@ catégories, le rôle « Gérante », et il régénère les adresses.
 - **Le texte de « L'atelier » est du contenu réel**, fourni par la cliente, dans
   la version courte retenue le 19/12/2026 (trois paragraphes). Une première
   version plus longue, à la première personne, a été écartée : ne pas y revenir.
-  Le site parle au nom de l'atelier (« nous »). Il est posé comme contenu de départ de la page à
+  Le site parle au nom de l'atelier (« nous »).
+- **Le texte de « Formations au perlage » est du contenu réel**, fourni et validé
+  le 19/12/2026 : programme, durée (un mois, 49 heures), lieu, groupe de 15
+  personnes maximum, montants et accueil des associations. Posé lui aussi comme
+  contenu de départ de la page. **Aucune date n'est annoncée**, c'est un choix de
+  la cliente : le bloc « Prochaines dates » ne s'affiche que si des sessions sont
+  publiées dans l'administration.
+- **Une seule formation, donc pas de choix de niveau.** Le formulaire
+  d'inscription n'affiche le champ « Niveau souhaité » qu'à partir de deux
+  formations publiées ; avec une seule il part en champ caché, avec aucune le
+  champ n'existe pas. Le formulaire reste affiché dans tous les cas. La
+  vérification côté serveur suit la même règle.
+- **Le texte de « Sur mesure » est du contenu réel**, fourni et validé le
+  19/12/2026 : les cinq étapes, ce qui est réalisé sur commande, la fourchette
+  de 15 000 à 45 000 FCFA, le premier versement d'un tiers et le délai de deux à
+  trois semaines. Les étapes et le bloc « Commandes en gros et cadeaux » qui
+  étaient écrits en dur dans `page-sur-mesure.php` ont été retirés : le texte de
+  la cliente les remplace. L'adresse directe `#commandes-en-gros` n'existe donc
+  plus ; le bouton de la catégorie Porte-clés mène à `#devis`.
+- **Le texte de « Réalisations » est du contenu réel**, fourni et validé le
+  19/12/2026. Il dit que les créations montrées **ne sont plus disponibles** :
+  c'est ce qui distingue cette page du catalogue, ne pas le retirer. L'encart
+  « Vous voulez la même, à votre façon ? » a été retiré du gabarit, le texte de
+  la cliente le dit déjà ; seul le bouton vers la demande sur mesure reste.
+- **Titre de la page Formation.** À l'activation, la page est créée sous le titre
+  « Formations au perlage ». Sur un site déjà installé avant le 19/12, la page
+  s'appelle encore « Formation » : la renommer à la main dans l'administration.
+  L'entrée du menu reste « Formation », plus courte sur un téléphone. Il est posé comme contenu de départ de la page à
   l'activation du thème (`inc/setup.php`, `stellbags_contenu_page`). Ne pas le
   réécrire, ne pas le confondre avec du texte de démonstration. L'activation
   n'écrase jamais une page déjà remplie dans l'administration : elle ne complète

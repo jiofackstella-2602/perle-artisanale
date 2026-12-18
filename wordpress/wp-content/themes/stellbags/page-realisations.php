@@ -58,12 +58,15 @@ $stb_photos = get_posts(
 	<?php endif; ?>
 </section>
 
+<?php
+/*
+ * L'encart « Vous voulez la même, à votre façon ? » a été retiré le 19/12/2026 :
+ * le texte fourni par la cliente dit déjà qu'une création peut en inspirer une
+ * autre. Seul l'appel à l'action est conservé, sinon la page le disait deux fois.
+ */
+?>
 <section class="stb-section stb-conteneur">
-	<div class="stb-encart">
-		<h2><?php esc_html_e( 'Vous voulez la même, à votre façon ?', 'stellbags' ); ?></h2>
-		<p><?php esc_html_e( 'Chaque création peut être adaptée : couleur, taille, prénom, assortiment à une tenue.', 'stellbags' ); ?></p>
-		<a class="stb-btn" href="<?php echo esc_url( stellbags_lien_page( 'sur-mesure' ) . '#devis' ); ?>"><?php esc_html_e( 'Demander une création sur mesure', 'stellbags' ); ?></a>
-	</div>
+	<a class="stb-btn stb-btn--plein" href="<?php echo esc_url( stellbags_lien_page( 'sur-mesure' ) . '#devis' ); ?>"><?php esc_html_e( 'Demander une création sur mesure', 'stellbags' ); ?></a>
 </section>
 <?php
 get_footer();

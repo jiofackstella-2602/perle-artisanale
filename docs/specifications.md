@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
-- **Version** : 0.5
-- **Dernière mise à jour** : 19/12/2026 (texte réel de la page « L'atelier », version courte retenue)
+- **Version** : 0.8
+- **Dernière mise à jour** : 19/12/2026 (textes réels de toutes les pages : L'atelier, Formations, Sur mesure, Réalisations)
 - **Statut** : rédigé
 - **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
@@ -143,7 +143,7 @@ catégorie et un produit ne doivent jamais pouvoir se retrouver à la même adre
 
 ### 3.4 Ancres internes [A]
 
-`#commandes-en-gros` et `#devis` sur Sur mesure, `#inscription` sur Formation, `#livraison`
+`#devis` sur Sur mesure, `#inscription` sur Formation, `#livraison`
 sur Contact.
 
 ### 3.5 Éléments présents sur toutes les pages
@@ -303,20 +303,43 @@ demander un avis à une proche.
 
 | # | Bloc | Contenu | Appel à l'action |
 |---|---|---|---|
-| 1 | Introduction | À COMPLÉTER : texte | Demander un devis |
-| 2 | Les étapes | Idée, devis, acompte, fabrication, livraison [C] | Aucun |
-| 3 | Commandes en gros et cadeaux (`#commandes-en-gros`) | Commandes en quantité pour événements et entreprises | Demander un devis |
+| 1 | Introduction | **Fourni le 19/12** [C] | Aucun |
+| 2 | Comment ça se passe | Cinq étapes fournies par la cliente [C] | Aucun |
+| 2 bis | Ce que nous réalisons sur commande | Sacs en perles, sacs de cérémonie, porte-clés en série pour événements [C] | Aucun |
+| 2 ter | Prix | Fourchette pour un sac, devis selon quantité pour les porte-clés [C] | Aucun |
+| 2 quater | Commander | Invitation à écrire sur WhatsApp [C] | Écrire sur WhatsApp, puis Demander un devis |
+| 3 | ~~Commandes en gros et cadeaux (`#commandes-en-gros`)~~ | Supprimé le 19/12 : le texte fourni par la cliente traite les porte-clés en série dans « Ce que nous réalisons sur commande ». Le bouton « Commandes en gros » de la catégorie Porte-clés pointe désormais vers `#devis` | Demander un devis |
 | 4 | Formulaire de devis (`#devis`) | Champs de la section 5.4 | Envoyer ma demande |
+
+**Texte reçu et validé le 19/12/2026 [C].** Repris mot pour mot dans la maquette
+`maquettes/sur-mesure.html` et dans le contenu de départ de la page créé par le thème
+(`inc/setup.php`, fonction `stellbags_contenu_page`). Ne pas le réécrire. Les étapes et le bloc
+« commandes en gros » qui étaient écrits en dur dans le gabarit ont été retirés : le texte de la
+cliente les remplace, et les laisser aurait affiché la même chose deux fois.
+
+**Ce que ce texte fixe [C]**
+
+| Donnée | Valeur |
+|---|---|
+| Réalisé sur commande | Sacs en perles, sacs de cérémonie, porte-clés en série pour événements : mariages, baptêmes, cadeaux d'entreprise |
+| Prix d'un sac en perles | **De 15 000 à 45 000 FCFA**, selon la taille et les matériaux |
+| Porte-clés pour événement | Chiffrés selon la quantité |
+| Devis | Le prix exact est donné avant de commencer, **sans engagement** |
+| Premier versement | **Un tiers du prix**, qui déclenche la réalisation |
+| Suite du paiement | **Progressive, jusqu'à la livraison** |
+| Délai | **Deux à trois semaines** |
+| Entrée en relation | WhatsApp |
 
 **US-40 — Comprendre la démarche (N1).** En tant que future mariée, je veux connaître les étapes
 afin de savoir comment se passe ma commande.
-- Les cinq étapes apparaissent dans l'ordre : idée, devis, acompte, fabrication, livraison.
-- Aucun moyen de payer l'acompte n'est proposé sur le site.
+- Les cinq étapes fournies par la cliente apparaissent dans l'ordre, sans modification.
+- Le premier versement d'un tiers, le paiement progressif et le délai de deux à trois semaines sont annoncés sur la page.
+- Aucun moyen de payer n'est proposé sur le site : les versements se règlent directement avec l'atelier.
 
-**US-41 — Commander en quantité (N1).** En tant qu'organisatrice d'événements, je veux une
-partie qui parle de commandes en gros afin de savoir que l'atelier en accepte.
-- Un bloc identifié par son propre titre traite des commandes en gros et cadeaux.
-- Il possède une adresse directe et mène au formulaire de devis.
+**US-41 — Commander en quantité (N1).** En tant qu'organisatrice d'événements, je veux savoir
+que l'atelier accepte les commandes en quantité.
+- Le paragraphe « Ce que nous réalisons sur commande » cite les porte-clés en série pour les événements.
+- La page mène au formulaire de devis. L'ancienne adresse directe `#commandes-en-gros` n'existe plus : le bouton de la catégorie Porte-clés pointe vers `#devis` [A, 19/12].
 
 **US-42 — Demander un devis (N1).** En tant que visiteuse, je veux envoyer mon projet avec une
 photo d'inspiration afin de recevoir un devis.
@@ -330,31 +353,107 @@ photo d'inspiration afin de recevoir un devis.
 
 ### 4.6 Formation
 
-**Blocs dans l'ordre** [A] : introduction ; niveaux proposés (initiation, perfectionnement [C]) ;
-programme ; durée, tarif et matériel fourni ; prochaines dates ; formulaire d'inscription
-(`#inscription`).
+Titre de la page : **Formations au perlage** [C]. L'entrée du menu reste « Formation », plus
+courte sur un téléphone [A].
+
+**Blocs dans l'ordre** [C] : introduction ; ce que vous apprendrez ; en pratique (durée, format,
+groupe) ; tarif ; comment se passe la formation en ligne ; associations et groupes ; s'inscrire,
+avec le bouton WhatsApp. Puis le formulaire d'inscription (`#inscription`) [A].
+
+**Texte reçu et validé le 19/12/2026 [C].** Repris mot pour mot dans la maquette
+`maquettes/formation.html` et dans le contenu de départ de la page créé par le thème
+(`inc/setup.php`, fonction `stellbags_contenu_page`). Ne pas le réécrire.
+
+**Ce que ce texte fixe [C]**
+
+| Donnée | Valeur |
+|---|---|
+| Public | Celles qui veulent apprendre le perlage, débutantes comprises |
+| Programme | Bases du montage, choix des perles et des fils, finitions |
+| Travaux emportés | Deux sacs complets, emportés à la fin |
+| En complément | Apprentissage des porte-clés, offert |
+| Durée | Un mois, soit 49 heures de pratique |
+| Format | **En présentiel** à l'atelier de Yaoundé, **en ligne**, ou **dans la ville de l'élève** : l'atelier se déplace partout au Cameroun pour les formations de groupe et celles organisées par une association [C, 19/12] |
+| Groupe | 15 personnes maximum, **en ligne comme en présentiel** [C, 19/12] |
+| Frais d'inscription | 5 000 FCFA, à régler pour réserver sa place |
+| Prix de la formation | 70 000 FCFA, matériel compris, payable en deux fois : 40 000 FCFA à l'inscription, puis 30 000 FCFA dans la première semaine |
+| Total | 75 000 FCFA, inscription comprise |
+| Tarif en ligne | **Identique au présentiel** [C, 19/12] |
+| Durée en ligne | **Identique** : un mois, 49 heures de pratique [C, 19/12] |
+| Déroulé en ligne | Séances en **appel vidéo ou appel WhatsApp**, seule ou en petit groupe. Démonstration, puis un travail à faire, puis une nouvelle séance quelques jours plus tard. **Entre deux séances, l'apprenante peut écrire dès qu'elle bloque** [C, 19/12] |
+| Déplacement hors de Yaoundé | Session organisée par l'atelier : **l'atelier prend ses frais à sa charge**. Session organisée par une association : **elle prend en charge déplacement, logement et repas**, selon accord [C, 19/12] |
+| Matériel, formation en ligne | **Préparé une semaine avant le début** : l'élève envoie la part du tarif correspondant au matériel, l'atelier l'achète, puis l'expédie ou convient d'un point de rencontre. **Aucun supplément** : le matériel est compris dans les 70 000 FCFA [C, 19/12] |
+| Associations et groupes | Jusqu'à 50 personnes, programme construit avec l'atelier |
+| Dates | **Aucune date annoncée sur la page**, par choix de la cliente. La visiteuse écrit sur WhatsApp |
+
+**Les frais d'inscription et le prix de la formation sont deux montants distincts [C].** Les
+5 000 FCFA réservent la place ; les 70 000 FCFA sont le prix de la formation, réglé en deux
+fois. 5 000 + 70 000 = 75 000 FCFA. Les 40 000 FCFA « à l'inscription » sont le premier
+versement des 70 000, pas les frais d'inscription : à ne pas confondre quand ces montants
+sont repris ailleurs.
+
+**Le matériel est compris dans les 70 000 FCFA [C, tranché le 19/12/2026].** Ce que l'élève
+envoie une semaine avant une formation en ligne est **la part des 70 000 qui sert à acheter son
+matériel**, pas un supplément. Le total de 75 000 FCFA reste donc exact. La phrase de la page a
+été précisée en conséquence : « vous nous envoyez la part du tarif qui correspond au matériel »,
+suivie de « Rien à payer en plus : le matériel est déjà compris dans les 70 000 FCFA ». Les
+montants n'ont pas bougé.
+
+**Les frais de déplacement ne sont pas détaillés sur la page [A].** Elle porte une seule phrase :
+« Pour une session organisée hors de Yaoundé par une association, les conditions de déplacement
+sont convenues ensemble. » Le détail, qui paie quoi selon qui organise, se discute de vive voix
+et n'a pas sa place sur une page vitrine. Il est consigné dans le tableau ci-dessus pour que
+l'atelier et le projet s'en souviennent.
+
+**Un seul niveau de formation [C], alors que le CDC en annonçait deux (initiation,
+perfectionnement).** Le texte fourni décrit une seule formation. Le site suit le texte fourni.
+À confirmer auprès de la cliente si un second niveau revient un jour : la structure du thème
+sait déjà en afficher plusieurs.
 
 **US-50 — S'informer sur la formation (N1).** En tant que personne qui veut apprendre, je veux
-connaître programme, durée, tarif, matériel et dates afin de décider.
-- Chaque niveau publié affiche son programme, sa durée, son tarif et le matériel fourni.
-- Les dates à venir s'affichent de la plus proche à la plus lointaine.
-- Une session dont la date de début est passée n'apparaît plus, sans intervention de la gérante [A].
-- Sans date à venir, le texte T6 s'affiche et le contact WhatsApp est proposé.
+connaître programme, durée, tarif, matériel et lieu afin de décider.
+- La page affiche le texte fourni par la cliente, sans modification.
+- Les montants y figurent tels qu'elle les a donnés, frais d'inscription et prix de la formation séparés, avec le total.
+- Le bloc « Prochaines dates » ne s'affiche **que si** des sessions sont publiées. Tant qu'il n'y en a pas, la page n'en parle pas : c'est le texte de la cliente qui invite à écrire sur WhatsApp. Le texte T6 n'est donc plus affiché.
+- Si des sessions sont publiées un jour, elles s'affichent de la plus proche à la plus lointaine, et une session dont la date de début est passée disparaît sans intervention de la gérante [A].
 
 **US-51 — S'inscrire (N1).** En tant que personne qui veut apprendre, je veux m'inscrire en
 ligne afin de réserver mon intérêt pour une session.
 - Les champs sont ceux de la section 5.5, **provisoires** jusqu'à la réponse à Q8.
+- Le choix du niveau n'apparaît qu'à partir de **deux** formations publiées. Avec une seule, il est envoyé sans être demandé ; avec aucune, le champ n'existe pas. La vérification côté serveur suit la même règle [A].
+- Le choix de la session n'apparaît que si des sessions sont publiées [A].
+- Le formulaire reste affiché même sans formation publiée, sinon la page perdrait son inscription [A].
 - Les critères de validation, d'erreur, d'échec, de double envoi et d'information sur les données de US-42 s'appliquent, hors photo.
 - Un envoi valide affiche la confirmation T4 et envoie un e-mail à l'atelier.
 - La confirmation ne promet pas de place réservée et n'encaisse rien.
 
 ### 4.7 Réalisations
 
-**Blocs dans l'ordre** [A] : titre et introduction ; galerie ; invitation à demander une
-création sur mesure.
+**Blocs dans l'ordre** : introduction [C] ; galerie ; bouton vers la demande sur mesure [A].
+
+**Texte reçu et validé le 19/12/2026 [C].** Deux paragraphes, repris mot pour mot dans la
+maquette `maquettes/realisations.html` et dans le contenu de départ de la page créé par le thème
+(`inc/setup.php`, fonction `stellbags_contenu_page`). Ne pas le réécrire.
+
+**Ce que ce texte fixe [C]**
+
+| Donnée | Valeur |
+|---|---|
+| Ce que montre la page | Sacs de mariée, pièces de cérémonie, commandes spéciales |
+| Statut des pièces | **Plus disponibles** : elles appartiennent déjà à quelqu'un. La page n'est donc pas un catalogue |
+| Rôle de la page | Inspirer une commande sur mesure |
+
+**Le texte dit lui-même que ces créations ne sont plus à vendre [C].** C'est ce qui sépare cette
+page du catalogue, et cela évite à la visiteuse de demander une pièce qui n'existe plus en
+double. À ne pas retirer.
+
+L'encart « Vous voulez la même, à votre façon ? », écrit en dur dans le gabarit, a été retiré :
+le second paragraphe de la cliente dit la même chose. Seul le bouton « Demander une création sur
+mesure » est conservé [A, 19/12].
 
 **US-60 — Voir des créations portées (N1).** En tant que future mariée, je veux voir des
 créations portées afin de me projeter.
+- La page affiche les deux paragraphes fournis par la cliente, sans modification.
 - La galerie affiche les photos publiées ; chacune peut être agrandie et refermée au toucher et au clavier.
 - Les photos situées sous le premier écran ne se chargent qu'à l'approche du défilement.
 - Sans photo publiée, le texte T7 s'affiche avec un lien vers le catalogue.
@@ -534,7 +633,7 @@ Valeurs de la colonne « Obligatoire » [A] :
 
 | Champ | Type | Obligatoire | Remarque |
 |---|---|---|---|
-| Niveau | Texte court | Oui | « Initiation » et « perfectionnement » [C] |
+| Niveau | Texte court | Oui | Le CDC citait « initiation » et « perfectionnement » [C], mais le texte fourni le 19/12 ne décrit **qu'une seule formation** [C]. Le champ reste en place si un second niveau revient (voir 4.6) |
 | Programme | Texte long | Oui | [C] |
 | Durée | Texte court | Oui | [C] |
 | Tarif | Montant en FCFA | Oui | [C] |
@@ -639,7 +738,7 @@ développement et à faire valider.
 | T3 | Devis envoyé | « Merci, votre demande a bien été envoyée. Nous vous répondrons sur WhatsApp. » |
 | T4 | Inscription envoyée | « Merci, votre demande d'inscription a bien été envoyée. Nous vous contacterons sur WhatsApp pour la confirmer. » |
 | T5 | Échec d'envoi | « Votre demande n'a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp. » |
-| T6 | Aucune date de formation | « Les prochaines dates seront bientôt annoncées. Écrivez-nous sur WhatsApp pour être informée. » |
+| T6 | Aucune date de formation | « Les prochaines dates seront bientôt annoncées. Écrivez-nous sur WhatsApp pour être informée. » — **plus affiché** depuis le 19/12 : la page n'annonce pas de dates et le texte de la cliente invite déjà à écrire. Conservé au cas où des sessions seraient publiées |
 | T7 | Galerie vide | « Nos réalisations arrivent bientôt. » |
 | T8 | Sous les formulaires | « Vos informations servent uniquement à répondre à votre demande. » et lien vers Données personnelles |
 
@@ -660,7 +759,7 @@ S8. La date de début de S1 est inconnue (Q30).
 | Photos des produits, « environ 40 à 60 au départ » | Catalogue, fiches, accueil | Stella | S4 pour un premier lot, S6 pour le reste | À COMPLÉTER : photos (Q3) |
 | Liste des produits : nom, prix, dimensions, couleurs | Fiches | Stella | S4 | À COMPLÉTER : liste |
 | Présentation de l'atelier et histoire | L'atelier | Stella | S6 | **Fourni et validé le 19/12/2026** (version courte, trois paragraphes repris tels quels ; voir 4.8) |
-| Programme et tarifs de la formation | Formation | Stella | S6 | À COMPLÉTER : texte et montants |
+| Programme et tarifs de la formation | Formation | Stella | S6 | **Fourni et validé le 19/12/2026** (texte, durée, lieu, groupe et montants ; voir 4.6) |
 | Numéros, e-mail, liens des réseaux | Contact, pied de page | Stella | S4 | WhatsApp et e-mail connus ; À COMPLÉTER : réseaux et autre téléphone éventuel |
 
 ### 7.2 Contenus nécessaires mais absents de la liste de la cliente
@@ -673,8 +772,8 @@ S8. La date de début de S1 est inconnue (Q30).
 | Liste des couleurs (Q6) | Filtre, fiches | Stella | S4 |
 | Grande photo d'ouverture | Accueil | Stella, choix avec le design | S2 |
 | Texte sur la personnalisation et les délais de cérémonie | Catégorie Cérémonie | Stella | S6 |
-| Textes d'introduction de Sur mesure, commandes en gros, Formation et Réalisations | Pages concernées | Stella | S6 |
-| Durée, matériel fourni et dates des sessions | Formation | Stella | S6 |
+| ~~Textes d'introduction de Sur mesure, Formation et Réalisations~~ | Pages concernées | Stella | **Tous fournis le 19/12/2026** |
+| ~~Durée, matériel fourni et dates des sessions~~ | Formation | Stella | **Fourni le 19/12** : un mois / 49 heures, matériel compris. Pas de dates sur la page, par choix |
 | Photos de créations portées, avec accord des personnes | Réalisations | Stella | S6 |
 | Photo de Stella | L'atelier | Stella | S6 |
 | Quartier, emplacement sur la carte, horaires (Q24) | Contact | Stella | S6 |
@@ -790,3 +889,5 @@ mais ne vaut pas validation.
 | Q29 | Les photos réelles arriveront plus tard : on reste sur les produits de démonstration du 7.4 (confirmé le 18/12/2026). La liste de démonstration convient-elle en l'état ? |
 | Q30 | À COMPLÉTER : date de début de S1 et date limite liée à la saison des mariages. Le CDC indique seulement « 8 semaines environ ». |
 | Q31 | Sous quelle forme la cliente recueille-t-elle l'accord des personnes photographiées (écrit, message WhatsApp) ? Cas particulier des enfants à prévoir. |
+| Q32 | ~~Tarif identique en ligne et en présentiel ?~~ **Répondu le 19/12 : oui, le tarif est le même.** |
+| Q33 | ~~Formation en ligne : matériel, durée, groupe, frais de déplacement~~ **Close le 19/12.** Matériel compris dans les 70 000 FCFA ; un mois et 49 heures à distance aussi ; **plafond de 15 personnes valable en ligne** ; déplacement à la charge de l'atelier s'il organise, à la charge de l'association si c'est elle, selon accord. Déroulé à distance décrit sur la page. Voir 4.6. |

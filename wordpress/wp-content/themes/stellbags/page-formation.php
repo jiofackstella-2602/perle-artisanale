@@ -46,8 +46,15 @@ $stb_sessions = stellbags_sessions_a_venir();
 		</div>
 	<?php endforeach; ?>
 
-	<h2><?php esc_html_e( 'Prochaines dates', 'stellbags' ); ?></h2>
+	<?php
+	/*
+	 * Les dates ne sont pas annoncées sur la page : c'est un choix de la cliente
+	 * (19/12/2026). Le texte de la page invite à écrire sur WhatsApp. Ce bloc ne
+	 * s'affiche donc que si des sessions ont été publiées dans l'administration.
+	 */
+	?>
 	<?php if ( $stb_sessions ) : ?>
+		<h2><?php esc_html_e( 'Prochaines dates', 'stellbags' ); ?></h2>
 		<table class="stb-tableau">
 			<tbody>
 				<?php foreach ( $stb_sessions as $stb_session ) : ?>
@@ -65,20 +72,17 @@ $stb_sessions = stellbags_sessions_a_venir();
 		</table>
 		<a class="stb-btn stb-btn--plein" href="#inscription"><?php esc_html_e( 'S\'inscrire', 'stellbags' ); ?></a>
 	<?php else : ?>
-		<div class="stb-vide">
-			<p><?php echo esc_html( stellbags_texte( 'T6' ) ); ?></p>
-			<p>
-				<a class="stb-btn stb-btn--whatsapp" href="<?php echo stellbags_lien_whatsapp(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
-					<?php stellbags_icone_whatsapp(); ?>
-					<?php esc_html_e( 'Être prévenue', 'stellbags' ); ?>
-				</a>
-			</p>
-		</div>
+		<p>
+			<a class="stb-btn stb-btn--whatsapp" href="<?php echo stellbags_lien_whatsapp(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
+				<?php stellbags_icone_whatsapp(); ?>
+				<?php esc_html_e( 'Écrire sur WhatsApp', 'stellbags' ); ?>
+			</a>
+		</p>
 	<?php endif; ?>
 </section>
 
 <section class="stb-section stb-conteneur" id="inscription">
-	<h2><?php esc_html_e( 'S\'inscrire à une session', 'stellbags' ); ?></h2>
+	<h2><?php esc_html_e( "Formulaire d'inscription", 'stellbags' ); ?></h2>
 	<p class="stb-form__aide"><?php esc_html_e( 'L\'inscription transmet une demande : elle ne réserve pas de place et n\'encaisse rien.', 'stellbags' ); ?></p>
 	<?php get_template_part( 'gabarits/formulaire-inscription' ); ?>
 </section>

@@ -543,6 +543,18 @@ summary:focus-visible {
   text-align: center;
 }
 
+/* 13 bis. Listes et textes rédigés.
+   Les pages de contenu (atelier, formations, mentions) contiennent des listes
+   simples, sans classe : sur le site elles viendront de l'éditeur de WordPress.
+   Il faut donc les habiller ici aussi, sinon la maquette ne montre pas ce que
+   la visiteuse verra. */
+.stb-section ul:not([class]),
+.stb-section ol:not([class]) {
+  margin: 0 0 var(--stb-e4);
+  padding-left: var(--stb-e5);
+}
+.stb-section li { margin-bottom: var(--stb-e2); }
+
 /* 14. Formulaires --------------------------------------------------------- */
 
 .stb-form { background: var(--stb-ivoire); border: 1px solid var(--stb-bordure); border-radius: var(--stb-r2); padding: var(--stb-e5) var(--stb-e4); }
@@ -707,14 +719,9 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
 
 /* 20.3 Contenu saisi dans l'éditeur.
    La gérante écrit ses textes dans WordPress : il faut habiller ce qu'elle
-   peut produire, sans qu'elle ait à s'en occuper. */
-.stb-section ul:not([class]),
-.stb-section ol:not([class]) {
-  margin: 0 0 var(--stb-e4);
-  padding-left: var(--stb-e5);
-}
-.stb-section li { margin-bottom: var(--stb-e2); }
-
+   peut produire, sans qu'elle ait à s'en occuper. Les listes simples sont
+   traitées plus haut, en section 13 bis, pour que les maquettes les montrent
+   exactement pareil. */
 .stb-section img:not([class]),
 .stb-section .wp-block-image img,
 .stb-section figure img {

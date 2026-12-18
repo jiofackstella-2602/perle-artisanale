@@ -39,10 +39,6 @@ $stb_sessions = stellbags_sessions_a_venir();
 	</div>
 <?php endif; ?>
 
-<?php if ( ! $stb_niveaux ) : ?>
-	<p class="stb-form__aide"><?php esc_html_e( 'Le formulaire apparaîtra dès qu\'un niveau de formation sera publié.', 'stellbags' ); ?></p>
-	<?php return; ?>
-<?php endif; ?>
 
 <?php if ( 'ok' !== ( $stb_resultat['etat'] ?? '' ) ) : ?>
 <form class="stb-form" method="post" action="#inscription" novalidate>
@@ -62,33 +58,45 @@ $stb_sessions = stellbags_sessions_a_venir();
 		<?php $stb_erreur( 'telephone' ); ?>
 	</div>
 
-	<div class="stb-form__groupe">
-		<label class="stb-form__libelle" for="insc-niveau"><?php esc_html_e( 'Niveau souhaité', 'stellbags' ); ?> <span class="stb-form__obligatoire" aria-hidden="true">*</span></label>
-		<select class="<?php echo esc_attr( $stb_classe( 'niveau' ) ); ?>" id="insc-niveau" name="niveau" required>
-			<option value=""><?php esc_html_e( 'Choisissez', 'stellbags' ); ?></option>
-			<?php foreach ( $stb_niveaux as $stb_niveau ) : ?>
-				<option value="<?php echo esc_attr( $stb_niveau->ID ); ?>" <?php selected( (int) $stb_valeur( 'niveau' ), $stb_niveau->ID ); ?>>
-					<?php echo esc_html( get_the_title( $stb_niveau ) ); ?>
-				</option>
-			<?php endforeach; ?>
-		</select>
-		<?php $stb_erreur( 'niveau' ); ?>
-	</div>
+	<?php
+	/*
+	 * L'atelier ne propose pour l'instant qu'une seule formation (19/12/2026) :
+	 * demander un niveau n'aurait pas de sens. Le choix n'apparaît qu'à partir de
+	 * deux niveaux publiés. Avec un seul, il part en champ caché ; avec aucun,
+	 * le formulaire se passe de ce champ.
+	 */
+	?>
+	<?php if ( count( $stb_niveaux ) > 1 ) : ?>
+		<div class="stb-form__groupe">
+			<label class="stb-form__libelle" for="insc-niveau"><?php esc_html_e( 'Niveau souhaité', 'stellbags' ); ?> <span class="stb-form__obligatoire" aria-hidden="true">*</span></label>
+			<select class="<?php echo esc_attr( $stb_classe( 'niveau' ) ); ?>" id="insc-niveau" name="niveau" required>
+				<option value=""><?php esc_html_e( 'Choisissez', 'stellbags' ); ?></option>
+				<?php foreach ( $stb_niveaux as $stb_niveau ) : ?>
+					<option value="<?php echo esc_attr( $stb_niveau->ID ); ?>" <?php selected( (int) $stb_valeur( 'niveau' ), $stb_niveau->ID ); ?>>
+						<?php echo esc_html( get_the_title( $stb_niveau ) ); ?>
+					</option>
+				<?php endforeach; ?>
+			</select>
+			<?php $stb_erreur( 'niveau' ); ?>
+		</div>
+	<?php elseif ( 1 === count( $stb_niveaux ) ) : ?>
+		<input type="hidden" name="niveau" value="<?php echo esc_attr( $stb_niveaux[0]->ID ); ?>">
+	<?php endif; ?>
 
-	<div class="stb-form__groupe">
-		<label class="stb-form__libelle" for="insc-session"><?php esc_html_e( 'Session souhaitée', 'stellbags' ); ?></label>
-		<select class="stb-champ" id="insc-session" name="session">
-			<option value="0"><?php esc_html_e( 'Pas encore décidé', 'stellbags' ); ?></option>
-			<?php foreach ( $stb_sessions as $stb_session ) : ?>
-				<option value="<?php echo esc_attr( $stb_session->ID ); ?>" <?php selected( (int) $stb_valeur( 'session' ), $stb_session->ID ); ?>>
-					<?php echo esc_html( get_the_title( $stb_session ) ); ?>
-				</option>
-			<?php endforeach; ?>
-		</select>
-		<?php if ( ! $stb_sessions ) : ?>
-			<p class="stb-form__aide"><?php esc_html_e( 'Aucune session à venir pour le moment.', 'stellbags' ); ?></p>
-		<?php endif; ?>
-	</div>
+	<?php /* Pas de dates annoncées, donc pas de session à choisir : le champ n'apparaît que si des sessions sont publiées. */ ?>
+	<?php if ( $stb_sessions ) : ?>
+		<div class="stb-form__groupe">
+			<label class="stb-form__libelle" for="insc-session"><?php esc_html_e( 'Session souhaitée', 'stellbags' ); ?></label>
+			<select class="stb-champ" id="insc-session" name="session">
+				<option value="0"><?php esc_html_e( 'Pas encore décidé', 'stellbags' ); ?></option>
+				<?php foreach ( $stb_sessions as $stb_session ) : ?>
+					<option value="<?php echo esc_attr( $stb_session->ID ); ?>" <?php selected( (int) $stb_valeur( 'session' ), $stb_session->ID ); ?>>
+						<?php echo esc_html( get_the_title( $stb_session ) ); ?>
+					</option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+	<?php endif; ?>
 
 	<div class="stb-form__groupe">
 		<label class="stb-form__libelle" for="insc-message"><?php esc_html_e( 'Message', 'stellbags' ); ?></label>

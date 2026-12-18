@@ -536,6 +536,18 @@ summary:focus-visible {
   text-align: center;
 }
 
+/* 13 bis. Listes et textes rédigés.
+   Les pages de contenu (atelier, formations, mentions) contiennent des listes
+   simples, sans classe : sur le site elles viendront de l'éditeur de WordPress.
+   Il faut donc les habiller ici aussi, sinon la maquette ne montre pas ce que
+   la visiteuse verra. */
+.stb-section ul:not([class]),
+.stb-section ol:not([class]) {
+  margin: 0 0 var(--stb-e4);
+  padding-left: var(--stb-e5);
+}
+.stb-section li { margin-bottom: var(--stb-e2); }
+
 /* 14. Formulaires --------------------------------------------------------- */
 
 .stb-form { background: var(--stb-ivoire); border: 1px solid var(--stb-bordure); border-radius: var(--stb-r2); padding: var(--stb-e5) var(--stb-e4); }

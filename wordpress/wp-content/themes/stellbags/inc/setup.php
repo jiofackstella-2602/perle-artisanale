@@ -37,7 +37,7 @@ function stellbags_pages_obligatoires() {
 	return array(
 		'accueil'             => __( 'Accueil', 'stellbags' ),
 		'sur-mesure'          => __( 'Sur mesure', 'stellbags' ),
-		'formation'           => __( 'Formation', 'stellbags' ),
+		'formation'           => __( 'Formations au perlage', 'stellbags' ),
 		'realisations'        => __( 'Réalisations', 'stellbags' ),
 		'atelier'             => __( "L'atelier", 'stellbags' ),
 		'contact'             => __( 'Contact', 'stellbags' ),
@@ -50,29 +50,133 @@ function stellbags_pages_obligatoires() {
  * Le contenu de départ d'une page, quand il est déjà connu et validé par la cliente.
  * Renvoie une chaîne vide pour les pages dont le texte reste à fournir.
  *
- * CONTENU RÉEL : le texte de « L'atelier » a été fourni par la cliente et la version
- * courte a été retenue le 19/12/2026. Ce n'est pas du texte de démonstration :
- * ne pas le réécrire, et ne pas revenir à la version longue de la veille.
- * Le texte parle au nom de l'atelier (« nous »), pas à la première personne.
- * Les pages Formation et Sur mesure attendent encore leur texte.
+ * CONTENU RÉEL, fourni et validé par la cliente le 19/12/2026 : « L'atelier »
+ * (version courte, ne pas revenir à la version longue de la veille) et
+ * « Formations au perlage », « Sur mesure » et « Réalisations ». Ce n'est pas du texte de
+ * démonstration : ne pas le réécrire. Le texte parle au nom de l'atelier (« nous »).
+ * Les dates de formation ne figurent pas sur la page : c'est volontaire.
  */
 function stellbags_contenu_page( $slug ) {
-	if ( 'atelier' !== $slug ) {
-		return '';
+	if ( 'atelier' === $slug ) {
+		return stellbags_blocs(
+			array(
+				array( 'p', "STELLBAGS est un atelier de perlage fondé à Yaoundé en 2026, né d'une passion devenue savoir-faire." ),
+				array( 'p', "Chaque sac, chaque pièce de mariée, chaque accessoire est monté à la main, perle après perle. Pas de production en série : des pièces uniques." ),
+				array( 'p', "Nous créons sur mesure, et nous transmettons ce métier à travers nos formations au perlage." ),
+			)
+		);
 	}
 
-	$paragraphes = array(
-		__( "STELLBAGS est un atelier de perlage fondé à Yaoundé en 2026, né d'une passion devenue savoir-faire.", 'stellbags' ),
-		__( "Chaque sac, chaque pièce de mariée, chaque accessoire est monté à la main, perle après perle. Pas de production en série : des pièces uniques.", 'stellbags' ),
-		__( "Nous créons sur mesure, et nous transmettons ce métier à travers nos formations au perlage.", 'stellbags' ),
-	);
-
-	$blocs = array();
-	foreach ( $paragraphes as $paragraphe ) {
-		$blocs[] = "<!-- wp:paragraph -->\n<p>" . $paragraphe . "</p>\n<!-- /wp:paragraph -->";
+	if ( 'formation' === $slug ) {
+		return stellbags_blocs(
+			array(
+				array( 'p', "L'atelier ouvre ses portes à celles qui veulent apprendre le perlage, débutantes comprises. Vous repartez avec vos créations et une technique en main." ),
+				array( 'h2', 'Ce que vous apprendrez' ),
+				array( 'p', "Les bases du montage, le choix des perles et des fils, les finitions. Au fil de la formation, vous réalisez deux sacs complets, que vous emportez à la fin. L'apprentissage des porte-clés est offert en complément." ),
+				array( 'h2', 'En pratique' ),
+				array(
+					'ul',
+					array(
+						'Durée : un mois, soit 49 heures de pratique',
+						"Format : en présentiel à l'atelier de Yaoundé, en ligne, ou dans votre ville — nous nous déplaçons partout au Cameroun pour les formations de groupe et les formations organisées par une association.",
+						'Groupe : 15 personnes maximum, pour que chacune soit suivie',
+					),
+				),
+				array( 'h2', 'Tarif' ),
+				array(
+					'ul',
+					array(
+						"Inscription : 5\u{a0}000\u{a0}FCFA, à régler pour réserver sa place",
+						"Formation : 70\u{a0}000\u{a0}FCFA, matériel compris, payable en deux fois",
+						"40\u{a0}000\u{a0}FCFA à l'inscription, puis 30\u{a0}000\u{a0}FCFA dans la première semaine de formation",
+						"Soit 75\u{a0}000\u{a0}FCFA au total, inscription comprise",
+					),
+				),
+				array( 'p', "Le tarif est le même en présentiel et en ligne." ),
+				array( 'p', "Pour une formation en ligne, le matériel est préparé une semaine avant le début : vous nous envoyez la part du tarif qui correspond au matériel, nous l'achetons pour vous, puis nous vous l'expédions ou nous convenons d'un point de rencontre. Rien à payer en plus : le matériel est déjà compris dans les 70\u{a0}000\u{a0}FCFA." ),
+				array( 'h2', 'Comment se passe la formation en ligne' ),
+				array( 'p', "Les séances se font en appel vidéo ou en appel WhatsApp, seule ou en petit groupe, 15 personnes au maximum. Nous vous montrons la technique, vous repartez avec un travail à faire, et nous nous retrouvons quelques jours plus tard. Entre deux séances, vous pouvez nous écrire dès que vous bloquez : nous débloquons ensemble." ),
+				array( 'h2', 'Associations et groupes' ),
+				array( 'p', "Nous accueillons jusqu'à 50 personnes pour les formations organisées par une association ou financées par un don. Écrivez-nous pour construire le programme ensemble." ),
+				array( 'p', "Pour une session organisée hors de Yaoundé par une association, les conditions de déplacement sont convenues ensemble." ),
+				array( 'h2', "S'inscrire" ),
+				array( 'p', "Écrivez-nous sur WhatsApp pour connaître les prochaines dates et réserver votre place." ),
+			)
+		);
 	}
 
-	return implode( "\n\n", $blocs );
+	if ( 'sur-mesure' === $slug ) {
+		return stellbags_blocs(
+			array(
+				array( 'p', "Vous avez une idée en tête, une tenue à assortir, une occasion à honorer ? Nous créons la pièce qui vous ressemble." ),
+				array( 'h2', "Comment ça se passe" ),
+				array(
+					'ol',
+					array(
+						"Vous nous écrivez sur WhatsApp avec votre idée, et une photo si vous en avez une.",
+						"Nous vous proposons un modèle, ou nous partons du vôtre, et nous vous donnons le prix.",
+						"Vous versez un tiers du prix, et la réalisation commence.",
+						"Le reste se règle progressivement, jusqu'à la livraison.",
+						"Votre pièce est prête en deux à trois semaines.",
+					),
+				),
+				array( 'h2', 'Ce que nous réalisons sur commande' ),
+				array( 'p', "Sacs en perles et sacs de cérémonie, mais aussi des porte-clés en série pour vos événements : mariages, baptêmes, cadeaux d'entreprise." ),
+				array( 'h2', 'Prix' ),
+				array( 'p', "De 15\u{a0}000 à 45\u{a0}000\u{a0}FCFA pour un sac en perles, selon la taille et les matériaux. Les commandes de porte-clés pour événement sont chiffrées selon la quantité. Le prix exact vous est donné avant de commencer, sans engagement." ),
+				array( 'h2', 'Commander' ),
+				array( 'p', "Écrivez-nous sur WhatsApp pour nous parler de votre projet." ),
+			)
+		);
+	}
+
+	if ( 'realisations' === $slug ) {
+		return stellbags_blocs(
+			array(
+				array( 'p', "Voici ce qui sort de l'atelier : sacs de mariée, pièces de cérémonie, commandes spéciales. Ces créations ne sont plus disponibles, elles appartiennent déjà à quelqu'un." ),
+				array( 'p', "Mais chacune peut en inspirer une autre. Dites-nous ce qui vous plaît, nous créons la vôtre." ),
+			)
+		);
+	}
+
+	return '';
+}
+
+/**
+ * Transforme une liste de blocs simples en contenu d'éditeur WordPress.
+ * Ces textes ne passent pas par __() : ce n'est pas de l'interface, c'est le
+ * contenu de la cliente, qu'elle modifie ensuite dans l'administration.
+ * Chaque entrée est array( type, texte ) : p, h2, ou ul / ol avec un tableau de lignes.
+ * Le texte est écrit tel que la cliente l'a fourni : on ne fait que l'habiller.
+ */
+function stellbags_blocs( $blocs ) {
+	$sortie = array();
+
+	foreach ( $blocs as $bloc ) {
+		list( $type, $contenu ) = $bloc;
+
+		if ( 'ul' === $type || 'ol' === $type ) {
+			$lignes = '';
+			foreach ( $contenu as $ligne ) {
+				$lignes .= "<!-- wp:list-item -->\n<li>" . $ligne . "</li>\n<!-- /wp:list-item -->\n";
+			}
+			$ouverture = ( 'ol' === $type ) ? '<!-- wp:list {"ordered":true} -->' . "\n" . '<ol>' : '<!-- wp:list -->' . "\n" . '<ul>';
+			$fermeture = ( 'ol' === $type ) ? '</ol>' . "\n" . '<!-- /wp:list -->' : '</ul>' . "\n" . '<!-- /wp:list -->';
+			$sortie[]  = $ouverture . "\n" . $lignes . $fermeture;
+			continue;
+		}
+
+		$texte = $contenu;
+
+		if ( 'h2' === $type ) {
+			$sortie[] = "<!-- wp:heading -->\n<h2>" . $texte . "</h2>\n<!-- /wp:heading -->";
+			continue;
+		}
+
+		$sortie[] = "<!-- wp:paragraph -->\n<p>" . $texte . "</p>\n<!-- /wp:paragraph -->";
+	}
+
+	return implode( "\n\n", $sortie );
 }
 
 /**

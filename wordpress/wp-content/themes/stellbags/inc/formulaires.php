@@ -211,9 +211,21 @@ function stellbags_traiter_inscription() {
 
 	list( $nom, $tel ) = stellbags_valider_contact( $erreurs, $valeurs );
 
+	/*
+	 * Le niveau n'est demandé que si l'atelier publie plusieurs formations.
+	 * Avec une seule formation, le gabarit l'envoie en champ caché ; avec aucune,
+	 * il n'y a rien à choisir et le champ est absent. La vérification suit la
+	 * même règle, sinon le formulaire serait refusé sans que la visiteuse
+	 * comprenne pourquoi.
+	 */
+	$niveaux_publies = (int) wp_count_posts( 'formation' )->publish;
+
 	$niveau = isset( $_POST['niveau'] ) ? absint( $_POST['niveau'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 	$valeurs['niveau'] = $niveau;
-	if ( ! $niveau || 'formation' !== get_post_type( $niveau ) ) {
+	if ( $niveau && 'formation' !== get_post_type( $niveau ) ) {
+		$niveau = 0;
+	}
+	if ( ! $niveau && $niveaux_publies > 1 ) {
 		$erreurs['niveau'] = __( 'Merci de choisir un niveau.', 'stellbags' );
 	}
 
@@ -238,10 +250,15 @@ function stellbags_traiter_inscription() {
 	$lignes = array(
 		__( 'Nom', 'stellbags' )                => $nom,
 		__( 'Téléphone WhatsApp', 'stellbags' ) => $tel,
-		__( 'Niveau souhaité', 'stellbags' )    => get_the_title( $niveau ),
-		__( 'Session souhaitée', 'stellbags' )  => $session ? get_the_title( $session ) : __( 'Pas encore décidé', 'stellbags' ),
 		__( 'Message', 'stellbags' )            => $message,
 	);
+
+	if ( $niveau ) {
+		$lignes[ __( 'Niveau souhaité', 'stellbags' ) ] = get_the_title( $niveau );
+	}
+	if ( $session ) {
+		$lignes[ __( 'Session souhaitée', 'stellbags' ) ] = get_the_title( $session );
+	}
 
 	if ( stellbags_envoyer_demande( 'inscription', $nom, $lignes ) ) {
 		stellbags_resultat( 'inscription', array( 'etat' => 'ok' ) );
