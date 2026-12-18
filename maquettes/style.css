@@ -1,0 +1,662 @@
+/* ==========================================================================
+   STELLBAGS — maquettes statiques
+   Applique docs/charte.md v0.2. Mobile-first strict : le style de base est
+   celui d'un téléphone de 360 px, on élargit ensuite avec min-width.
+   Écrit à la main, aucun framework. Préfixe stb-, classes en BEM.
+   ========================================================================== */
+
+/* 1. Variables ----------------------------------------------------------- */
+
+:root {
+  /* Palette — charte section 1.1 */
+  --stb-creme:         #FBF7F1;
+  --stb-ivoire:        #FFFDF9;
+  --stb-chocolat:      #3B2A20;
+  --stb-texte:         #4A3A30;
+  --stb-texte-doux:    #6E5C50;
+  --stb-dore:          #B88A2E;   /* décoratif seulement, contraste 2,9:1 */
+  --stb-dore-fonce:    #8A6515;   /* version lisible, 4,9:1 */
+  --stb-bordure:       #E6DCCB;
+  --stb-whatsapp:      #0E7C6B;
+  --stb-whatsapp-vif:  #25D366;
+  --stb-alerte:        #9B2C2C;
+  --stb-blanc:         #FFFFFF;
+  --stb-photo-fond:    #EDE4D6;   /* fond des photos produit */
+
+  /* Espacements — charte section 4.1 */
+  --stb-e1: 4px;  --stb-e2: 8px;  --stb-e3: 12px; --stb-e4: 16px;
+  --stb-e5: 24px; --stb-e6: 32px; --stb-e7: 48px; --stb-e8: 64px;
+
+  /* Rayons et ombre — charte sections 4.2 et 4.3 */
+  --stb-r1: 4px;
+  --stb-r2: 8px;
+  --stb-r3: 999px;
+  --stb-ombre: 0 1px 3px rgba(59, 42, 32, 0.08);
+
+  /* Typographie — charte section 2 */
+  --stb-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --stb-script: "Dancing Script", "Brush Script MT", cursive;
+  --stb-systeme: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --stb-marge: var(--stb-e4);
+  --stb-largeur-max: 1120px;
+}
+
+/* 2. Base ---------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--stb-creme);
+  color: var(--stb-texte);
+  font-family: var(--stb-systeme);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;   /* garde-fou : aucune page ne défile horizontalement */
+}
+
+h1, h2, h3 {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  color: var(--stb-chocolat);
+  margin: 0 0 var(--stb-e3);
+}
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.375rem; line-height: 1.25; margin-top: var(--stb-e6); }
+h3 { font-size: 1.0625rem; line-height: 1.3; }
+
+p { margin: 0 0 var(--stb-e4); }
+
+a { color: var(--stb-dore-fonce); }
+a:hover { color: var(--stb-chocolat); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Focus clavier — jamais supprimé (charte section 6) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--stb-dore-fonce);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* 3. Utilitaires de structure -------------------------------------------- */
+
+.stb-conteneur {
+  width: 100%;
+  max-width: var(--stb-largeur-max);
+  margin: 0 auto;
+  padding: 0 var(--stb-marge);
+}
+
+.stb-section { padding: var(--stb-e6) 0; }
+
+/* Réserve basse pour que le bouton flottant ne recouvre aucun bouton d'envoi
+   (US-02, charte section 5.1) */
+.stb-page--avec-action { padding-bottom: 88px; }
+
+.stb-evitement {
+  position: absolute;
+  left: -9999px;
+  background: var(--stb-chocolat);
+  color: var(--stb-blanc);
+  padding: var(--stb-e3);
+  z-index: 100;
+}
+.stb-evitement:focus { left: var(--stb-e4); top: var(--stb-e2); }
+
+.stb-demo {
+  background: #FFF4D6;
+  border: 1px dashed var(--stb-dore);
+  color: var(--stb-chocolat);
+  font-size: 0.875rem;
+  padding: var(--stb-e2) var(--stb-e3);
+  margin: 0;
+  text-align: center;
+}
+
+/* 4. En-tête et menu ------------------------------------------------------ */
+
+.stb-entete {
+  background: var(--stb-ivoire);
+  border-bottom: 1px solid var(--stb-bordure);
+}
+
+.stb-entete__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+.stb-logo {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 1.375rem;
+  letter-spacing: 0.06em;
+  color: var(--stb-chocolat);
+  text-decoration: none;
+  padding: var(--stb-e2) 0;
+}
+
+/* Menu replié sur téléphone, sans JavaScript : balise details/summary */
+.stb-menu { position: relative; }
+
+.stb-menu__bouton {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  color: var(--stb-chocolat);
+  font-size: 1.5rem;
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r1);
+  background: var(--stb-creme);
+}
+.stb-menu__bouton::-webkit-details-marker { display: none; }
+
+.stb-menu__liste {
+  list-style: none;
+  margin: 0;
+  padding: var(--stb-e2) 0 var(--stb-e4);
+}
+.stb-menu__liste li { border-bottom: 1px solid var(--stb-bordure); }
+
+.stb-menu__lien {
+  display: block;
+  min-height: 44px;
+  padding: var(--stb-e3) var(--stb-e1);
+  color: var(--stb-chocolat);
+  text-decoration: none;
+  transition: color 150ms;
+}
+.stb-menu__lien:hover { color: var(--stb-dore-fonce); }
+
+/* Rubrique active : filet doré + graisse, pas seulement la couleur (US-01) */
+.stb-menu__lien--actif {
+  font-weight: 600;
+  border-bottom: 3px solid var(--stb-dore);
+}
+
+/* 5. Boutons -------------------------------------------------------------- */
+
+.stb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stb-e2);
+  min-height: 48px;
+  padding: 0 var(--stb-e5);
+  border: 1px solid var(--stb-chocolat);
+  border-radius: var(--stb-r1);
+  background: transparent;
+  color: var(--stb-chocolat);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms, color 150ms;
+}
+.stb-btn:hover { background: var(--stb-chocolat); color: var(--stb-ivoire); }
+
+.stb-btn--plein {
+  background: var(--stb-chocolat);
+  color: var(--stb-ivoire);
+}
+.stb-btn--plein:hover { background: var(--stb-texte); color: var(--stb-ivoire); }
+
+.stb-btn--whatsapp {
+  background: var(--stb-whatsapp);
+  border-color: var(--stb-whatsapp);
+  color: var(--stb-blanc);
+  width: 100%;
+}
+.stb-btn--whatsapp:hover { background: #0B6356; border-color: #0B6356; color: var(--stb-blanc); }
+
+.stb-btn__icone { width: 20px; height: 20px; flex: 0 0 auto; }
+
+/* Bouton WhatsApp flottant (US-02) */
+.stb-flottant {
+  position: fixed;
+  right: var(--stb-e4);
+  bottom: var(--stb-e4);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--stb-r3);
+  background: var(--stb-whatsapp);
+  color: var(--stb-blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(59, 42, 32, 0.25);
+  z-index: 50;
+}
+.stb-flottant svg { width: 28px; height: 28px; }
+
+/* 6. Photo d'ouverture ---------------------------------------------------- */
+
+.stb-ouverture { background: var(--stb-ivoire); }
+.stb-ouverture__photo { width: 100%; background: var(--stb-photo-fond); }
+.stb-ouverture__texte { padding: var(--stb-e5) 0 var(--stb-e6); text-align: center; }
+
+.stb-accroche {
+  font-family: var(--stb-script);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.3;
+  color: var(--stb-chocolat);
+  margin: 0 0 var(--stb-e3);
+}
+
+.stb-devise {
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stb-texte-doux);
+  margin: 0 0 var(--stb-e5);
+}
+
+/* 7. Grille et cartes produit --------------------------------------------- */
+
+.stb-grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--stb-e3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stb-carte {
+  position: relative;
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r2);
+  overflow: hidden;
+  box-shadow: var(--stb-ombre);
+}
+
+/* Toute la carte est cliquable (US-20) : le lien du nom est étendu à la carte */
+.stb-carte__lien { text-decoration: none; color: inherit; }
+.stb-carte__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;   /* passe au-dessus de l'étiquette « Épuisé » : toute la carte reste cliquable */
+}
+
+.stb-carte__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--stb-photo-fond);
+  object-fit: cover;
+}
+
+.stb-carte__corps { padding: var(--stb-e3); }
+
+.stb-carte__nom {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--stb-chocolat);
+  margin: 0 0 var(--stb-e1);
+}
+
+.stb-carte__prix {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--stb-dore-fonce);
+  margin: 0;
+}
+
+.stb-carte__ref {
+  font-size: 0.8125rem;
+  color: var(--stb-texte-doux);
+  margin: var(--stb-e1) 0 0;
+}
+
+/* 8. Étiquettes ----------------------------------------------------------- */
+
+.stb-etiquette {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: var(--stb-e1) var(--stb-e2);
+  border-radius: var(--stb-r1);
+  border: 1px solid currentColor;
+}
+.stb-etiquette--epuise { color: var(--stb-alerte); background: #FBEDED; }
+.stb-etiquette--perso  { color: var(--stb-dore-fonce); background: #FBF3E2; }
+
+.stb-carte .stb-etiquette--epuise {
+  position: absolute;
+  top: var(--stb-e2);
+  left: var(--stb-e2);
+  background: var(--stb-ivoire);
+  z-index: 1;
+}
+
+/* 9. Filtres -------------------------------------------------------------- */
+
+.stb-filtres {
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r2);
+  padding: var(--stb-e4);
+  margin-bottom: var(--stb-e4);
+}
+
+.stb-filtres__ligne { margin-bottom: var(--stb-e3); }
+.stb-filtres__ligne:last-child { margin-bottom: 0; }
+
+.stb-filtres__libelle {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: var(--stb-e2);
+  color: var(--stb-chocolat);
+}
+
+.stb-champ {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--stb-e2) var(--stb-e3);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r1);
+  background: var(--stb-blanc);
+  color: var(--stb-texte);
+  font: inherit;
+}
+
+.stb-puces { display: flex; flex-wrap: wrap; gap: var(--stb-e2); list-style: none; margin: 0 0 var(--stb-e3); padding: 0; }
+
+.stb-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stb-e2);
+  padding-left: var(--stb-e3);
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-dore);
+  border-radius: var(--stb-r3);
+  font-size: 0.875rem;
+  color: var(--stb-chocolat);
+}
+
+/* La croix fait bien 44 × 44 px (RG-33) */
+.stb-puce__retirer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--stb-chocolat);
+  text-decoration: none;
+  font-size: 1.125rem;
+}
+
+.stb-resultats { font-size: 0.9375rem; color: var(--stb-texte-doux); margin-bottom: var(--stb-e3); }
+
+/* 10. Message de vide ----------------------------------------------------- */
+
+.stb-vide {
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r2);
+  padding: var(--stb-e6) var(--stb-e4);
+  text-align: center;
+}
+
+/* 11. Fiche produit ------------------------------------------------------- */
+
+.stb-fiche__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--stb-photo-fond);
+  object-fit: cover;
+  border-radius: var(--stb-r2);
+}
+
+.stb-fiche__miniatures {
+  display: flex;
+  gap: var(--stb-e2);
+  list-style: none;
+  margin: var(--stb-e2) 0 var(--stb-e5);
+  padding: 0;
+  overflow-x: auto;
+}
+.stb-fiche__miniatures img {
+  width: 64px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--stb-photo-fond);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r1);
+}
+
+.stb-fiche__ref { font-size: 0.875rem; color: var(--stb-texte-doux); margin: 0 0 var(--stb-e3); }
+
+.stb-fiche__prix {
+  font-family: var(--stb-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--stb-dore-fonce);
+  margin: 0 0 var(--stb-e3);
+}
+
+.stb-fiche__etiquettes { display: flex; flex-wrap: wrap; gap: var(--stb-e2); margin-bottom: var(--stb-e3); }
+
+.stb-fiche__delai { font-size: 0.9375rem; color: var(--stb-texte-doux); margin: 0 0 var(--stb-e4); }
+
+/* Le bouton WhatsApp est placé avant la description : il doit rester visible
+   avec au plus un écran de défilement à 360 × 640 px (US-32) */
+.stb-fiche__action { margin: 0 0 var(--stb-e6); }
+
+.stb-tableau { width: 100%; border-collapse: collapse; margin: 0 0 var(--stb-e5); }
+.stb-tableau th, .stb-tableau td {
+  text-align: left;
+  padding: var(--stb-e2) 0;
+  border-bottom: 1px solid var(--stb-bordure);
+  font-size: 0.9375rem;
+  vertical-align: top;
+}
+.stb-tableau th { width: 45%; font-weight: 600; color: var(--stb-chocolat); }
+
+/* 12. Étapes numérotées --------------------------------------------------- */
+
+.stb-etapes { list-style: none; counter-reset: etape; margin: 0 0 var(--stb-e5); padding: 0; }
+.stb-etapes li {
+  counter-increment: etape;
+  position: relative;
+  padding: 0 0 var(--stb-e4) var(--stb-e7);
+  min-height: 40px;
+}
+.stb-etapes li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--stb-r3);
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-dore);
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  color: var(--stb-chocolat);
+}
+
+/* 13. Encarts et cartes de contenu ---------------------------------------- */
+
+.stb-encart {
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-bordure);
+  border-left: 3px solid var(--stb-dore);
+  border-radius: var(--stb-r2);
+  padding: var(--stb-e5) var(--stb-e4);
+  margin: 0 0 var(--stb-e5);
+}
+
+.stb-liste-gammes { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--stb-e3); list-style: none; margin: 0; padding: 0; }
+
+.stb-gamme {
+  position: relative;
+  display: block;
+  background: var(--stb-ivoire);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r2);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--stb-chocolat);
+}
+.stb-gamme img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--stb-photo-fond); }
+.stb-gamme__nom {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  padding: var(--stb-e3);
+  margin: 0;
+  text-align: center;
+}
+
+/* 14. Formulaires --------------------------------------------------------- */
+
+.stb-form { background: var(--stb-ivoire); border: 1px solid var(--stb-bordure); border-radius: var(--stb-r2); padding: var(--stb-e5) var(--stb-e4); }
+
+.stb-form__groupe { margin-bottom: var(--stb-e4); }
+
+.stb-form__libelle {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--stb-chocolat);
+  margin-bottom: var(--stb-e2);
+}
+
+.stb-form__obligatoire { color: var(--stb-alerte); }
+
+.stb-form__aide { font-size: 0.875rem; color: var(--stb-texte-doux); margin: var(--stb-e1) 0 0; }
+
+.stb-form__erreur {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--stb-alerte);
+  margin: var(--stb-e1) 0 0;
+}
+.stb-champ--erreur { border-color: var(--stb-alerte); border-width: 2px; }
+
+textarea.stb-champ { min-height: 120px; resize: vertical; }
+
+/* Pot de miel : masqué aux yeux, pas aux lecteurs d'écran qui l'ignorent via aria-hidden */
+.stb-pot-de-miel { position: absolute; left: -9999px; }
+
+.stb-mention-donnees { font-size: 0.875rem; color: var(--stb-texte-doux); margin-top: var(--stb-e4); }
+
+.stb-message { border-radius: var(--stb-r2); padding: var(--stb-e4); margin-bottom: var(--stb-e4); }
+.stb-message--ok { background: #EEF6F0; border: 1px solid #BBD9C4; }
+.stb-message--ko { background: #FBEDED; border: 1px solid #E4BFBF; }
+
+/* 15. Galerie ------------------------------------------------------------- */
+
+.stb-galerie { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--stb-e2); list-style: none; margin: 0; padding: 0; }
+.stb-galerie img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--stb-photo-fond); border-radius: var(--stb-r2); }
+.stb-galerie figcaption { font-size: 0.875rem; color: var(--stb-texte-doux); padding-top: var(--stb-e1); }
+.stb-galerie figure { margin: 0; }
+
+/* 16. Pagination ---------------------------------------------------------- */
+
+.stb-pagination { display: flex; flex-wrap: wrap; gap: var(--stb-e2); list-style: none; margin: var(--stb-e5) 0 0; padding: 0; justify-content: center; }
+.stb-pagination a, .stb-pagination span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--stb-e2);
+  border: 1px solid var(--stb-bordure);
+  border-radius: var(--stb-r1);
+  background: var(--stb-ivoire);
+  text-decoration: none;
+  color: var(--stb-chocolat);
+}
+.stb-pagination [aria-current="page"] { border-color: var(--stb-dore); font-weight: 600; }
+
+/* 17. Fil d'ariane -------------------------------------------------------- */
+
+.stb-ariane { font-size: 0.875rem; color: var(--stb-texte-doux); padding: var(--stb-e3) 0 0; }
+.stb-ariane ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--stb-e2); margin: 0; padding: 0; }
+.stb-ariane li::after { content: "›"; margin-left: var(--stb-e2); color: var(--stb-dore); }
+.stb-ariane li:last-child::after { content: ""; }
+
+/* 18. Pied de page -------------------------------------------------------- */
+
+.stb-pied {
+  background: var(--stb-ivoire);
+  border-top: 1px solid var(--stb-bordure);
+  padding: var(--stb-e6) 0 var(--stb-e8);
+  margin-top: var(--stb-e7);
+  font-size: 0.9375rem;
+}
+.stb-pied h2 { font-size: 1.0625rem; margin-top: 0; }
+.stb-pied ul { list-style: none; margin: 0 0 var(--stb-e5); padding: 0; }
+.stb-pied li { margin-bottom: var(--stb-e1); }
+.stb-pied a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--stb-chocolat); }
+.stb-pied__legal { color: var(--stb-texte-doux); font-size: 0.875rem; }
+
+/* 19. Points de rupture --------------------------------------------------- */
+
+@media (min-width: 600px) {
+  :root { --stb-marge: var(--stb-e5); }
+  h1 { font-size: 2rem; }
+  .stb-grille, .stb-liste-gammes { grid-template-columns: repeat(3, 1fr); gap: var(--stb-e4); }
+  .stb-galerie { grid-template-columns: repeat(3, 1fr); }
+  .stb-accroche { font-size: 2rem; }
+  .stb-btn--whatsapp { width: auto; min-width: 280px; }
+}
+
+@media (min-width: 900px) {
+  body { font-size: 1.0625rem; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.75rem; }
+  .stb-accroche { font-size: 2.375rem; }
+
+  /* Le menu se déplie. Un <details> fermé masque ses enfants quoi qu'on mette sur
+     la liste : display:contents retire la boîte du details, et la liste réapparaît,
+     toujours sans JavaScript. */
+  .stb-menu { display: contents; }
+  .stb-menu__bouton { display: none; }
+  .stb-menu__liste {
+    display: flex;
+    gap: var(--stb-e5);
+    padding: 0;
+  }
+  .stb-menu__liste li { border-bottom: none; }
+  .stb-menu__lien { padding: var(--stb-e2) 0; }
+
+  .stb-grille, .stb-liste-gammes { grid-template-columns: repeat(4, 1fr); }
+  .stb-galerie { grid-template-columns: repeat(4, 1fr); }
+
+  /* Fiche produit en deux colonnes */
+  .stb-fiche { display: grid; grid-template-columns: 1fr 1fr; gap: var(--stb-e7); align-items: start; }
+
+  /* Catalogue : filtres à gauche */
+  .stb-catalogue { display: grid; grid-template-columns: 260px 1fr; gap: var(--stb-e6); align-items: start; }
+  .stb-pied__colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--stb-e6); }
+}

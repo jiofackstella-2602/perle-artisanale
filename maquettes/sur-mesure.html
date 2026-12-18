@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sur mesure et commandes en gros — STELLBAGS</title>
+<meta name="description" content="Créations en perles sur mesure, et commandes en quantité pour événements et entreprises. Demandez un devis à STELLBAGS, Yaoundé.">
+<meta property="og:title" content="Sur mesure et commandes en gros — STELLBAGS">
+<meta property="og:description" content="Créations en perles sur mesure, et commandes en quantité pour événements et entreprises. Demandez un devis à STELLBAGS, Yaoundé.">
+<meta property="og:image" content="img/demo-partage.svg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="stb-page--avec-action">
+
+<a class="stb-evitement" href="#contenu">Aller au contenu</a>
+
+<p class="stb-demo">MAQUETTE — contenus et images de démonstration. Ne jamais mettre en ligne en l'état.</p>
+
+<header class="stb-entete">
+  <div class="stb-conteneur stb-entete__barre">
+    <a class="stb-logo" href="index.html">STELLBAGS</a>
+    <details class="stb-menu">
+      <summary class="stb-menu__bouton" aria-label="Ouvrir le menu">☰</summary>
+      <nav aria-label="Menu principal">
+        <ul class="stb-menu__liste">
+        <li><a class="stb-menu__lien" href="creations.html">Créations</a></li>
+        <li><a class="stb-menu__lien stb-menu__lien--actif" href="sur-mesure.html" aria-current="page">Sur mesure</a></li>
+        <li><a class="stb-menu__lien" href="formation.html">Formation</a></li>
+        <li><a class="stb-menu__lien" href="realisations.html">Réalisations</a></li>
+        <li><a class="stb-menu__lien" href="atelier.html">L'atelier</a></li>
+        <li><a class="stb-menu__lien" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section class="stb-section stb-conteneur">
+    <h1>Sur mesure</h1>
+    <p>À COMPLÉTER : texte d'introduction de la cliente.</p>
+    <a class="stb-btn stb-btn--plein" href="#devis">Demander un devis</a>
+
+    <h2>Comment se passe une commande</h2>
+    <ol class="stb-etapes">
+      <li><strong>Votre idée.</strong> Vous nous décrivez ce que vous voulez, avec une photo d'inspiration si vous en avez une.</li>
+      <li><strong>Le devis.</strong> Nous vous répondons sur WhatsApp avec un prix et un délai.</li>
+      <li><strong>L'acompte.</strong> Vous versez un acompte pour lancer la fabrication.</li>
+      <li><strong>La fabrication.</strong> La pièce est montée à la main à l'atelier.</li>
+      <li><strong>La livraison.</strong> Vous récupérez votre création ou nous vous l'expédions.</li>
+    </ol>
+    <p class="stb-form__aide">Aucun paiement ne se fait sur ce site : l'acompte se règle directement avec l'atelier.</p>
+  </section>
+
+  <section class="stb-section stb-conteneur" id="commandes-en-gros">
+    <div class="stb-encart">
+      <h2>Commandes en gros et cadeaux</h2>
+      <p>Porte-clés et petits cadeaux en quantité pour un mariage, un séminaire ou une entreprise.
+         À COMPLÉTER : texte de la cliente, quantité minimale et remises éventuelles.</p>
+      <a class="stb-btn" href="#devis">Demander un devis</a>
+    </div>
+  </section>
+
+  <section class="stb-section stb-conteneur" id="devis">
+    <h2>Demander un devis</h2>
+
+    <form class="stb-form" method="post" action="#" enctype="multipart/form-data" novalidate>
+      <p class="stb-form__aide">Les champs suivis d'une étoile sont obligatoires.</p>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="nom">Votre nom <span class="stb-form__obligatoire" aria-hidden="true">*</span></label>
+        <input class="stb-champ" type="text" id="nom" name="nom" maxlength="100" required autocomplete="name">
+      </div>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="tel">Téléphone WhatsApp <span class="stb-form__obligatoire" aria-hidden="true">*</span></label>
+        <input class="stb-champ" type="tel" id="tel" name="telephone" required autocomplete="tel"
+               aria-describedby="aide-tel">
+        <p class="stb-form__aide" id="aide-tel">8 à 15 chiffres. Les numéros étrangers sont acceptés.</p>
+      </div>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="type">Type de création <span class="stb-form__obligatoire" aria-hidden="true">*</span></label>
+        <select class="stb-champ" id="type" name="type" required>
+          <option value="">Choisissez</option>
+          <option>Sacs</option>
+          <option>Cérémonie</option>
+          <option>Porte-clés</option>
+          <option>Accessoires</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="couleurs">Couleurs souhaitées</label>
+        <input class="stb-champ" type="text" id="couleurs" name="couleurs" maxlength="200">
+      </div>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="quantite">Quantité <span class="stb-form__obligatoire" aria-hidden="true">*</span></label>
+        <input class="stb-champ" type="number" id="quantite" name="quantite" min="1" value="1" required>
+      </div>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="date">Date de l'événement</label>
+        <input class="stb-champ" type="date" id="date" name="date">
+      </div>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="photo">Photo d'inspiration</label>
+        <input class="stb-champ" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp"
+               aria-describedby="aide-photo">
+        <p class="stb-form__aide" id="aide-photo">Une image JPEG, PNG ou WebP, 8 Mo au maximum.</p>
+      </div>
+
+      <div class="stb-form__groupe">
+        <label class="stb-form__libelle" for="message">Votre projet <span class="stb-form__obligatoire" aria-hidden="true">*</span></label>
+        <textarea class="stb-champ" id="message" name="message" maxlength="2000" required></textarea>
+        <p class="stb-form__erreur">Exemple d'erreur affichée : merci de décrire votre projet.</p>
+      </div>
+
+      <p class="stb-pot-de-miel" aria-hidden="true">
+        <label for="site">Ne pas remplir</label>
+        <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+      </p>
+
+      <button class="stb-btn stb-btn--plein" type="submit">Envoyer ma demande</button>
+
+      <p class="stb-mention-donnees">Vos informations servent uniquement à répondre à votre demande.
+        <a href="donnees-personnelles.html">En savoir plus</a>.</p>
+    </form>
+
+    <div class="stb-message stb-message--ok" style="margin-top:24px">
+      <p><strong>État « envoyé » (maquette)</strong> — Merci, votre demande a bien été envoyée. Nous vous répondrons sur WhatsApp.</p>
+    </div>
+    <div class="stb-message stb-message--ko">
+      <p><strong>État « échec » (maquette)</strong> — Votre demande n'a pas pu être envoyée.
+         Réessayez ou <a href="https://wa.me/237681701156?text=Bonjour%20STELLBAGS%2C%20je%20vous%20%C3%A9cris%20depuis%20le%20site.">écrivez-nous sur WhatsApp</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="stb-pied">
+  <div class="stb-conteneur stb-pied__colonnes">
+    <div>
+      <h2>STELLBAGS</h2>
+      <p>Atelier de perlage à Yaoundé.<br>Créativité – Élégance – Savoir-faire</p>
+    </div>
+    <div>
+      <h2>Nous suivre</h2>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+      <p class="stb-pied__legal">À COMPLÉTER : adresses réelles des comptes (Q26). Un réseau sans adresse n'affiche aucun lien.</p>
+    </div>
+    <div>
+      <h2>Informations</h2>
+      <ul>
+        <li><a href="https://wa.me/237681701156?text=Bonjour%20STELLBAGS%2C%20je%20vous%20%C3%A9cris%20depuis%20le%20site.">WhatsApp : +237 6 81 70 11 56</a></li>
+        <li><a href="mailto:jiofackstella@gmail.com">jiofackstella@gmail.com</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="donnees-personnelles.html">Données personnelles</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<a class="stb-flottant" href="https://wa.me/237681701156?text=Bonjour%20STELLBAGS%2C%20je%20vous%20%C3%A9cris%20depuis%20le%20site." aria-label="Écrire à STELLBAGS sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.6 3a9.9 9.9 0 0 0 4.3 4.7c1.5.7 2.4.8 3.2.7.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+</body>
+</html>

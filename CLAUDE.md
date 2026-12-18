@@ -31,7 +31,12 @@ Décision prise et validée. Un agent qui propose autre chose sort du périmètr
 
 - **WordPress** sur un **hébergement mutualisé**, parce que Stella doit pouvoir
   gérer ses produits seule depuis son téléphone et rester propriétaire du site.
-- **Thème enfant léger**, écrit à la main. Pas de constructeur de pages
+- **Thème autonome léger**, écrit à la main, dans
+  `wordpress/wp-content/themes/stellbags/`. Décision de la direction de projet du
+  18/12/2026 : pas de thème enfant, parce qu'un thème parent nous ferait charger sa
+  feuille de style entière et dépendre de ses mises à jour, ce qui coûte directement
+  sur le budget de 3 secondes en 3G. Voir `docs/architecture.md` section 1.3.
+  Pas de constructeur de pages
   (pas d'Elementor, Divi, WPBakery…). Pas de framework CSS lourd.
 - **Custom Post Type** `produit` + taxonomies **catégorie de produit** et **couleur**.
 - **Formulaires** : envoi par e-mail uniquement, pas de base de données tierce.

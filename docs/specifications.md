@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
-- **Version** : 0.2
-- **Dernière mise à jour** : 18/12/2026
+- **Version** : 0.3
+- **Dernière mise à jour** : 18/12/2026 (retouches R1 à R7 de la revue de la direction de projet)
 - **Statut** : rédigé
 - **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
@@ -43,11 +43,11 @@ Objectifs de la cliente, dans son ordre de priorité [C] :
 ### 1.2 Indicateurs de réussite
 
 Les trois premiers viennent de la cliente. Elle n'a fixé aucun objectif chiffré ni donné sa
-situation de départ (Q27).
+situation de départ (Q28).
 
 | Indicateur | Origine | Comment on le mesure | Cible |
 |---|---|---|---|
-| Messages WhatsApp venant du site | [C] | Messages reçus contenant « sur le site » ou « depuis le site » (RG-11, RG-12, RG-14) | À COMPLÉTER : cible mensuelle |
+| Messages WhatsApp venant du site | [C] indicateur, [A] méthode | Comptage manuel par la gérante, dans WhatsApp : messages reçus contenant « sur le site » ou « depuis le site » (RG-11, RG-12, RG-14). Le site ne mesure pas les messages reçus. | À COMPLÉTER : cible mensuelle |
 | Inscriptions à la formation par le formulaire | [C] | E-mails d'inscription reçus | À COMPLÉTER : cible par session |
 | Être trouvée avec « sac en perles Yaoundé » sur Google | [C] | Position du site sur cette recherche | À COMPLÉTER : position et échéance |
 | Nombre de visites | [C] | Outil de statistiques | À COMPLÉTER : cible mensuelle |
@@ -444,7 +444,19 @@ correctement décrite afin d'apparaître dans les recherches locales.
 - Les expressions « sac en perles Yaoundé », « sac de mariée Cameroun » et « formation perlage Yaoundé » [C] sont visées respectivement par l'accueil ou Créations, la catégorie Cérémonie et Formation [A], dans le titre ou la description.
 - La position sur Google est un indicateur, pas un critère de recette.
 
-### 4.13 Niveau 2 : à ne pas développer sans accord
+### 4.13 Exploitation
+
+Ces trois exigences du CDC sont portées par RG-42. Elles ne se vérifient pas dans une page,
+mais elles doivent être recettées : la recette revient à l'**Agent DevOps**, qui fournit la
+preuve de chaque point.
+
+**US-120 — Site exploitable et sauvegardé (N1).** En tant que gérante, je veux un site sûr
+et sauvegardé afin de ne pas tout perdre et de ne pas faire fuir mes clientes.
+- Toute adresse du site en `http` renvoie vers la même adresse en `https`, et le certificat est valide : aucun avertissement du navigateur sur l'accueil, une fiche produit et une page de formulaire.
+- Une sauvegarde complète (fichiers et base de données) se déclenche automatiquement au moins une fois par semaine, et une restauration a été faite au moins une fois pour prouver qu'elle fonctionne [A].
+- L'outil de statistiques est installé et enregistre une visite et un clic WhatsApp de test, visibles par la gérante le jour même (US-105).
+
+### 4.14 Niveau 2 : à ne pas développer sans accord
 
 **US-200 — Avis clientes (N2).** En tant que visiteuse, je veux lire des avis réels afin d'être
 rassurée.
@@ -477,7 +489,7 @@ Valeurs de la colonne « Obligatoire » [A] :
 | Nom | Texte court | Oui | [C]. Repris dans le message WhatsApp et l'aperçu de partage. Voir Q5 si le nom commence par « Sac ». |
 | Référence | Texte court, unique | Oui | [C]. Format et attribution : Q2. Doublon refusé. |
 | Catégorie | Choix parmi 4 | Oui | [C]. Une seule par produit [A] (Q4). |
-| Photos | Images ordonnées | Oui : 1 au minimum | [C] demande 3 à 6 photos. Moins de 3 : avertissement, sans blocage [A]. Plus de 6 : refusé. La première est la photo principale. |
+| Photos | Images ordonnées | Oui : 1 au minimum à la publication | [C] demande 3 à 6 photos. Moins de 3 : avertissement, sans blocage [A]. Plus de 6 : refusé. La première est la photo principale. Le minimum d'une photo n'est contrôlé qu'au moment de la publication : une photo peut être retirée ensuite, et un produit publié peut donc se retrouver sans aucune photo. Ce cas est couvert par US-30 (visuel neutre de remplacement) et testé par le produit DEMO-13 [A]. |
 | Texte alternatif de photo | Texte court, par photo | Non | [P]. Si vide, le nom du produit est utilisé [A]. |
 | Mode de prix | Choix : prix fixe, « à partir de » | Oui | [C]. « Prix fixe » par défaut [A]. |
 | Montant | Nombre entier en FCFA, supérieur à 0 | Oui | [C]. Autre devise : Q22. |
@@ -512,7 +524,7 @@ Valeurs de la colonne « Obligatoire » [A] :
 
 ### 5.4 Formulaire de devis
 
-Les huit champs sont ceux du CDC. Leur caractère obligatoire est un choix [A] (Q31).
+Les huit champs sont ceux du CDC. Leur caractère obligatoire est un choix [A] (Q23).
 
 | Champ | Type | Obligatoire | Validation |
 |---|---|---|---|
@@ -568,7 +580,7 @@ Texte, prénom, ville : tous obligatoires [C].
 
 ### 6.3 Formulaires
 
-- **RG-20** — Les demandes arrivent par e-mail [C], à l'adresse de contact du projet jiofackstella@gmail.com [P], en attendant une éventuelle adresse professionnelle (Q24).
+- **RG-20** — Les demandes arrivent par e-mail [C], à l'adresse de contact du projet jiofackstella@gmail.com [P], en attendant une éventuelle adresse professionnelle (Q25).
 - **RG-21** — L'objet de l'e-mail distingue un devis d'une inscription et contient le nom de la personne [A].
 - **RG-22** — Les données servent uniquement à répondre à la demande [C] : jamais d'ajout automatique à une liste de diffusion.
 - **RG-23** — Aucune donnée n'est confiée à une base de données tierce [P].
@@ -594,6 +606,7 @@ Texte, prénom, ville : tous obligatoires [C].
 - **RG-42** — Site servi en https [C], sauvegardé automatiquement au moins une fois par semaine [C].
 - **RG-43** — Le domaine, l'hébergement et tous les accès sont au nom de la cliente ou de STELLBAGS [C].
 - **RG-44** — La première version doit pouvoir accueillir plus tard le paiement en ligne et une boutique sans ressaisir les produits ni changer leurs adresses [A], pour répondre au « sans tout refaire » [C].
+- **RG-45** — Aucune dépendance à un outil propriétaire du développeur [C]. Tout ce qui fait tourner le site doit pouvoir être repris par un autre développeur : code versionné et lisible, extensions publiques et maintenues, aucun service hébergé par le prestataire, aucun compte à son nom. Cette règle contraint directement l'Architecte et le DevOps.
 
 ### 6.7 Textes d'interface proposés
 
@@ -617,7 +630,7 @@ développement et à faire valider.
 
 Le CDC ne fixe pas de date de remise. Les échéances ci-dessous sont proposées [A] d'après son
 planning : cadrage S1, maquette S2-3, développement S4-6, contenus et tests S7, mise en ligne
-S8. La date de début de S1 est inconnue (Q29).
+S8. La date de début de S1 est inconnue (Q30).
 
 ### 7.1 Contenus que la cliente s'est engagée à fournir [C]
 
@@ -645,9 +658,9 @@ S8. La date de début de S1 est inconnue (Q29).
 | Durée, matériel fourni et dates des sessions | Formation | Stella | S6 |
 | Photos de créations portées, avec accord des personnes | Réalisations | Stella | S6 |
 | Photo de Stella | L'atelier | Stella | S6 |
-| Quartier, emplacement sur la carte, horaires (Q23) | Contact | Stella | S6 |
-| Conditions de livraison : Yaoundé, autres villes, international (Q23) | Contact | Stella | S6 |
-| Informations légales de l'entreprise et de l'hébergeur (Q26) | Mentions légales | Stella | S6 |
+| Quartier, emplacement sur la carte, horaires (Q24) | Contact | Stella | S6 |
+| Conditions de livraison : Yaoundé, autres villes, international (Q24) | Contact | Stella | S6 |
+| Informations légales de l'entreprise et de l'hébergeur (Q27) | Mentions légales | Stella | S6 |
 | Avis réels, avec prénom et ville (N2) | Accueil | Stella | Si l'option est retenue |
 
 ### 7.3 Citations de la cliente utilisables telles quelles [C]
@@ -662,7 +675,8 @@ S8. La date de début de S1 est inconnue (Q29).
 ### 7.4 Produits de démonstration [A]
 
 En attendant la liste de la cliente, 14 produits génériques permettent de tester tous les cas.
-Leurs noms suivent le modèle `DEMO Sac 01` et leurs références `DEMO-01` à `DEMO-14`. Tous
+Leurs noms suivent le modèle `DEMO <Catégorie> NN` et leurs références `DEMO-01` à `DEMO-14`.
+Exemples : `DEMO Sac 01`, `DEMO Ceremonie 07`, `DEMO Porte-cles 10`, `DEMO Accessoire 14`. Tous
 affichent le montant fictif de 99 999 FCFA, sans rapport avec les prix réels.
 
 | Références | Catégorie | Cas à tester |
@@ -699,6 +713,8 @@ La cliente les attend, mais elles ne relèvent pas des agents de développement 
 - séance de prise en main d'au moins 1 h 30 et guide écrit ou vidéo ;
 - correction gratuite des erreurs pendant au moins 3 mois ;
 - liste écrite des frais annuels et de leurs dates de renouvellement ;
+- remise des fichiers sources du design, c'est-à-dire des maquettes (CDC, section 9) ;
+- remise au propre du logo, si l'option est commandée (CDC, sections 6 et 9) ;
 - ACTION HUMAINE REQUISE : achat du domaine et de l'hébergement au nom de la cliente ;
 - ACTION HUMAINE REQUISE : création ou mise à jour de la fiche Google Business Profile ;
 - ACTION HUMAINE REQUISE : création de l'adresse e-mail professionnelle, si retenue.
@@ -741,17 +757,17 @@ mais ne vaut pas validation.
 | Q20 | Le CDC réserve 500 000 à 800 000 FCFA au niveau 1, hors frais annuels. `CLAUDE.md` parle de « budget projet » sans cette précision. | Lecture du CDC |
 | Q21 | L'accueil doit montrer « les 4 gammes », mais le tableau des gammes (CDC, section 1) en compte cinq avec la formation. | 4 catégories, et formation dans son encart |
 | Q22 | Faut-il afficher les prix en euros pour la diaspora ? | FCFA seulement |
-| Q31 | Quels champs du devis sont obligatoires ? Le CDC ne le précise pas. Faut-il ajouter un e-mail, utile à la diaspora et aux entreprises ? | Tableau du 5.4, sans e-mail |
+| Q23 | Quels champs du devis sont obligatoires ? Le CDC ne le précise pas. Faut-il ajouter un e-mail, utile à la diaspora et aux entreprises ? | Tableau du 5.4, sans e-mail |
 
 ### 9.3 Informations à obtenir
 
 | N° | Information manquante |
 |---|---|
-| Q23 | À COMPLÉTER : quartier, emplacement exact, horaires, conditions, tarifs et délais de livraison. L'adresse précise peut-elle être publiée, ou reçoit-on sur rendez-vous ? |
-| Q24 | À COMPLÉTER : nom de domaine (stellbags.com et stellbags.cm sont cités comme exemples), hébergeur, adresse e-mail professionnelle éventuelle. |
-| Q25 | À COMPLÉTER : adresses des comptes Facebook, Instagram et TikTok, « selon mes comptes ». |
-| Q26 | À COMPLÉTER : statut et immatriculation de l'entreprise, responsable de publication, hébergeur, durée de conservation des données. Droit applicable, au Cameroun et pour les visiteuses d'Europe : à vérifier par un juriste. |
-| Q27 | À COMPLÉTER : cibles chiffrées des indicateurs et niveau actuel (messages et inscriptions par mois). |
-| Q28 | La liste des produits de démonstration du 7.4 convient-elle, ou la cliente peut-elle fournir quelques vrais produits dès le début ? |
-| Q29 | À COMPLÉTER : date de début de S1 et date limite liée à la saison des mariages. Le CDC indique seulement « 8 semaines environ ». |
-| Q30 | Sous quelle forme la cliente recueille-t-elle l'accord des personnes photographiées (écrit, message WhatsApp) ? Cas particulier des enfants à prévoir. |
+| Q24 | À COMPLÉTER : quartier, emplacement exact, horaires, conditions, tarifs et délais de livraison. L'adresse précise peut-elle être publiée, ou reçoit-on sur rendez-vous ? |
+| Q25 | À COMPLÉTER : nom de domaine (stellbags.com et stellbags.cm sont cités comme exemples), hébergeur, adresse e-mail professionnelle éventuelle. |
+| Q26 | À COMPLÉTER : adresses des comptes Facebook, Instagram et TikTok, « selon mes comptes ». |
+| Q27 | À COMPLÉTER : statut et immatriculation de l'entreprise, responsable de publication, hébergeur, durée de conservation des données. Droit applicable, au Cameroun et pour les visiteuses d'Europe : à vérifier par un juriste. |
+| Q28 | À COMPLÉTER : cibles chiffrées des indicateurs et niveau actuel (messages et inscriptions par mois). |
+| Q29 | La liste des produits de démonstration du 7.4 convient-elle, ou la cliente peut-elle fournir quelques vrais produits dès le début ? |
+| Q30 | À COMPLÉTER : date de début de S1 et date limite liée à la saison des mariages. Le CDC indique seulement « 8 semaines environ ». |
+| Q31 | Sous quelle forme la cliente recueille-t-elle l'accord des personnes photographiées (écrit, message WhatsApp) ? Cas particulier des enfants à prévoir. |
