@@ -3,7 +3,7 @@
 Thème WordPress **autonome** du site vitrine STELLBAGS. Écrit à la main, sans
 constructeur de pages, sans framework CSS et sans extension de champs.
 
-- Version 0.2.7 — 19/12/2026 (en-tête collé, « Accueil » ajouté au menu)
+- Version 0.2.8 — 19/12/2026 (menu réparé sur grand écran)
 - Référence : `docs/architecture.md` v0.3, `docs/charte.md` v0.2, `docs/specifications.md` v0.4
 - Structure HTML et classes : reprises de `maquettes/`, qui fait foi pour le visuel.
 
@@ -41,13 +41,19 @@ catégories, le rôle « Gérante », et il régénère les adresses.
   (pagination, contenu saisi dans l'éditeur, barre d'administration). Une
   correction d'apparence se fait **d'abord dans les maquettes**, puis se reporte
   ici : les maquettes restent la référence visuelle.
-- **Poids mesuré de la feuille** : 24,9 Ko, soit 6,7 Ko une fois compressée par
+- **Poids mesuré de la feuille** : 24,9 Ko, soit 6,6 Ko une fois compressée par
   le serveur, pour un budget de 25 Ko. La marge est mince : avant d'ajouter des
   styles, regarder d'abord ce qui peut être retiré. Les commentaires ont déjà été
   resserrés une fois pour cela.
 - **Le menu compte sept entrées** : « Accueil » en premier, puis les six
   rubriques. Le menu de secours est dans `inc/affichage.php` ; un menu créé dans
   l'administration le remplace, et il faudra y placer Accueil à la main.
+- **Menu de grand écran : ne pas toucher sans tester.** Au-dessus de 900 px, les
+  liens doivent sortir du `<details>` replié. Les navigateurs masquent ce contenu
+  de deux façons, et la feuille défait les deux (`display: contents` et
+  `content-visibility` sur `::details-content`). Le bouton ☰ n'est caché que si
+  le navigateur connaît `::details-content` : ailleurs il reste visible et ouvre
+  le menu. Toute modification de ce bloc se vérifie sur Firefox **et** Chrome.
 - **L'en-tête est collé en haut** (`position: sticky`), sans JavaScript. Trois
   conséquences à connaître : les ancres portent un `scroll-margin-top` égal à la
   hauteur de l'en-tête, sinon le titre visé passerait dessous ; le menu replié
