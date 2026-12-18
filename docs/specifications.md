@@ -1,50 +1,757 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
-> **GABARIT À REMPLIR.** Ce document est produit par l'**Agent Analyste**.
-> Tant qu'il est à l'état de gabarit, aucun agent ne doit écrire de code en
-> s'appuyant dessus. Les sections ci-dessous sont l'ordre attendu : l'Analyste
-> remplace chaque `À COMPLÉTER` par du contenu réel.
+- **Version** : 0.2
+- **Dernière mise à jour** : 18/12/2026
+- **Statut** : rédigé
+- **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
-- **Version** : 0.1 (gabarit)
-- **Dernière mise à jour** : À COMPLÉTER
-- **Statut** : à rédiger
+## Comment lire ce document
+
+**Origine de chaque information**
+
+| Marque | Signification |
+|---|---|
+| [C] | Dit par la cliente dans le CDC. Les citations exactes sont entre guillemets. |
+| [P] | Règle permanente du projet (`CLAUDE.md`). |
+| [A] | Choix ou proposition de l'analyste, **à valider par la cliente**. À appliquer en attendant. |
+| Q1, Q2… | Renvoi à une question ouverte de la section 9. |
+
+**Niveaux de priorité** [C] : **N1** obligatoire dans la première version ; **N2** souhaité,
+chiffré à part, à ne pas développer sans accord de la cliente ; **N3** plus tard, hors
+première version.
+
+**Contenu manquant** : `À COMPLÉTER` signale une information que seule la cliente détient ;
+`DEMO` signale un contenu provisoire, interdit en production.
 
 ---
 
 ## 1. Objectif du site et indicateurs de réussite
-À COMPLÉTER
+
+### 1.1 Objectif
+
+Montrer le savoir-faire de l'atelier et déclencher une prise de contact par WhatsApp.
+Le site est une vitrine : la commande continue de se faire sur WhatsApp [C].
+
+Objectifs de la cliente, dans son ordre de priorité [C] :
+
+1. Être prise au sérieux, avec une vraie adresse web à partager.
+2. Montrer tout le catalogue au même endroit.
+3. Recevoir plus de demandes : un bouton WhatsApp pré-rempli par produit (nom, référence).
+4. Remplir les sessions de formation : programme, dates, formulaire d'inscription.
+5. Toucher de nouvelles clientes (diaspora, organisatrices de mariages) par Google et les réseaux.
+
+### 1.2 Indicateurs de réussite
+
+Les trois premiers viennent de la cliente. Elle n'a fixé aucun objectif chiffré ni donné sa
+situation de départ (Q27).
+
+| Indicateur | Origine | Comment on le mesure | Cible |
+|---|---|---|---|
+| Messages WhatsApp venant du site | [C] | Messages reçus contenant « sur le site » ou « depuis le site » (RG-11, RG-12, RG-14) | À COMPLÉTER : cible mensuelle |
+| Inscriptions à la formation par le formulaire | [C] | E-mails d'inscription reçus | À COMPLÉTER : cible par session |
+| Être trouvée avec « sac en perles Yaoundé » sur Google | [C] | Position du site sur cette recherche | À COMPLÉTER : position et échéance |
+| Nombre de visites | [C] | Outil de statistiques | À COMPLÉTER : cible mensuelle |
+| Clics sur les boutons WhatsApp | [C] | Outil de statistiques | À COMPLÉTER : cible mensuelle |
+| Affichage de l'accueil et d'une fiche produit | [C] accueil, [P] fiche | Protocole de la règle RG-30 | Moins de 3 secondes |
+
+---
 
 ## 2. Personas et parcours principal
-À COMPLÉTER — le parcours clé est : accueil → catalogue → fiche produit → WhatsApp.
+
+### 2.1 Personas
+
+Les cinq publics et leurs attentes viennent du CDC, section 3. Aucun prénom, âge ou revenu
+n'est donné : ils ne sont pas inventés ici.
+
+| Persona | Ce qu'elle cherche [C] | Ce que le site lui donne [C] | Entrée principale [A] |
+|---|---|---|---|
+| **P1. Femme active** à Yaoundé ou Douala | Un sac original, bien fini, « pas cher pour la qualité » | Catalogue, prix ou « à partir de », bouton WhatsApp | Créations |
+| **P2. Future mariée, famille** | Un sac et des bijoux assortis pour le mariage ou la dot | Page dédiée cérémonie, personnalisation, délais | Catégorie Cérémonie |
+| **P3. Organisatrice d'événements, entreprise** | Porte-clés ou cadeaux en quantité | Commandes en gros et cadeaux, formulaire de devis | Sur mesure |
+| **P4. Diaspora** (France, Belgique, etc.) | Offrir ou se faire envoyer une création | Infos de livraison à l'international, contact facile | Créations, puis Contact |
+| **P5. Personne qui veut apprendre** | Une formation sérieuse | Programme, tarifs, dates, inscription | Formation |
+
+**P6. La gérante (Stella)** administre le site seule, depuis son téléphone si possible [C].
+Elle dit ne pas être technicienne.
+
+**Contexte commun** : téléphone d'abord, souvent avec une connexion moyenne. La cliente en
+fait « le point le plus important de tout ce cahier des charges » [C].
+
+### 2.2 Parcours principal : accueil → catalogue → fiche produit → WhatsApp
+
+| Étape | Ce que la visiteuse voit | Action | Résultat attendu |
+|---|---|---|---|
+| 1. Accueil | Grande photo, slogan, 4 gammes, nouveautés | Touche une gamme | Catalogue ouvert sur cette catégorie |
+| 1 bis. Accueil | Nouveautés | Touche un produit | Fiche produit, sans passer par le catalogue |
+| 2. Catalogue | Grille de produits, filtres catégorie et couleur | Filtre, puis touche une carte | Fiche produit |
+| 3. Fiche produit | Photos, prix, délai, détails | Touche « Commander sur WhatsApp » | WhatsApp s'ouvre |
+| 4. WhatsApp | Message déjà écrit (nom, référence) | Envoie le message | La conversation commence avec l'atelier |
+
+Le parcours est réussi si, depuis l'accueil, WhatsApp s'ouvre en **3 touches** (gamme,
+produit, bouton) sans saisie au clavier [A].
+
+### 2.3 Parcours secondaires
+
+- **Devis** : accueil → Sur mesure → formulaire de devis → confirmation → e-mail reçu par l'atelier.
+- **Formation** : accueil → Formation → formulaire d'inscription → confirmation → e-mail reçu par l'atelier.
+- **Arrivée directe** : lien de fiche produit partagé sur WhatsApp ou Facebook → fiche → WhatsApp.
+
+---
 
 ## 3. Arborescence des pages
-6 rubriques prévues au cahier des charges.
-À COMPLÉTER — liste exacte, avec le slug de chaque page.
+
+Le plan du CDC annonce « Six rubriques, toutes à un clic de l'accueil ». L'accueil ne compte
+pas parmi les six.
+
+**Les noms viennent de la cliente. Tous les slugs sont des choix de l'analyste [A], car le CDC
+n'en donne aucun : à valider avant mise en ligne (Q1).**
+
+### 3.1 Accueil et six rubriques
+
+| Rang dans le menu | Page | Slug [A] | Contenu résumé |
+|---|---|---|---|
+| Hors menu (lien sur le logo) | Accueil | `accueil` (adresse publique : `/`) | Porte d'entrée |
+| 1 | Créations | `creations` | Le catalogue |
+| 2 | Sur mesure | `sur-mesure` | Commande personnalisée, commandes en gros, devis |
+| 3 | Formation | `formation` | Programme, dates, inscription |
+| 4 | Réalisations | `realisations` | Galerie de créations portées |
+| 5 | L'atelier | `atelier` | Histoire, savoir-faire, engagements |
+| 6 | Contact | `contact` | Coordonnées, plan, horaires, livraison |
+
+### 3.2 Catalogue
+
+| Catégorie | Slug [A] | Contenu d'après le CDC |
+|---|---|---|
+| Sacs | `sacs` | Sacs à main, sacs seau à cordon, sacs carrés |
+| Cérémonie | `ceremonie` | Sacs de mariée et de cérémonie, blancs et ivoire, finitions dorées |
+| Porte-clés | `porte-cles` | Cœurs, oursons, formes sur mesure |
+| Accessoires | `accessoires` | Colliers multi-rangs, bracelets, bijoux de tête |
+
+**Fiche produit** : une page par produit, slug dérivé du nom du produit (minuscules, tirets,
+sans accent).
+
+L'imbrication des adresses (catégorie ou produit sous `creations`) relève de l'Architecte. Une
+catégorie et un produit ne doivent jamais pouvoir se retrouver à la même adresse.
+
+### 3.3 Pages hors menu principal
+
+| Page | Slug [A] | Accès |
+|---|---|---|
+| Mentions légales | `mentions-legales` | Pied de page |
+| Données personnelles | `donnees-personnelles` | Pied de page et sous chaque formulaire |
+| Page introuvable (404) | aucun | Toute adresse inexistante |
+
+### 3.4 Ancres internes [A]
+
+`#commandes-en-gros` et `#devis` sur Sur mesure, `#inscription` sur Formation, `#livraison`
+sur Contact.
+
+### 3.5 Éléments présents sur toutes les pages
+
+- **En-tête** : logo (lien vers l'accueil) et menu des six rubriques.
+- **Bouton WhatsApp flottant**, en bas à droite [C].
+- **Pied de page** : réseaux sociaux, mentions légales, données personnelles [C] ; numéro
+  WhatsApp et e-mail [A].
+
+---
 
 ## 4. User stories par rubrique
-Format : « En tant que <rôle>, je veux <action> afin de <bénéfice> », suivi des
-critères d'acceptation observables.
 
-À COMPLÉTER
+Sauf mention contraire, chaque critère se vérifie sur un écran de 360 px de large, puis sur
+ordinateur (1280 px). « Produit visible » signifie publié et non masqué.
+
+### 4.1 Toutes les pages
+
+**US-01 — Menu (N1).** En tant que visiteuse, je veux un menu clair afin d'atteindre chaque
+rubrique en un clic.
+- Le menu contient exactement les six rubriques de la section 3.1, dans cet ordre.
+- Chaque rubrique s'ouvre depuis l'accueil en touchant un seul lien (après ouverture du menu sur téléphone).
+- La rubrique en cours est signalée visuellement, et pas seulement par la couleur.
+- Le menu s'ouvre, se parcourt et se ferme au clavier ; l'élément actif reste visible.
+- Aucune page ne défile horizontalement à 360 px.
+
+**US-02 — WhatsApp flottant (N1).** En tant que visiteuse, je veux joindre l'atelier depuis
+n'importe quelle page afin de poser ma question sans chercher.
+- Le bouton est visible en bas à droite sur toutes les pages, 404 et pages légales comprises, et reste visible au défilement.
+- Il ouvre une conversation avec le +237 6 81 70 11 56.
+- Sa zone cliquable fait au moins 44 × 44 px et il porte un nom lisible par un lecteur d'écran.
+- Il ne recouvre ni le bouton « Commander sur WhatsApp », ni un bouton d'envoi de formulaire, une fois la page défilée jusqu'à eux.
+
+**US-03 — Pied de page et réseaux (N1).** En tant que visiteuse, je veux retrouver les réseaux
+et les informations légales afin de vérifier le sérieux de l'atelier.
+- Le pied de page contient les liens Mentions légales et Données personnelles sur toutes les pages.
+- Facebook, Instagram et TikTok ne s'affichent que si leur adresse est renseignée ; aucun lien vide ou factice.
+- Chaque lien de réseau ouvre le compte de STELLBAGS.
+
+**US-04 — Page introuvable (N1).** En tant que visiteuse arrivée sur une mauvaise adresse, je
+veux être réorientée afin de poursuivre ma visite.
+- Une adresse inexistante renvoie le code de réponse 404 et une page à la charte du site, en français.
+- La page propose un lien vers le catalogue, un lien vers l'accueil et le bouton WhatsApp.
+
+### 4.2 Accueil
+
+**Blocs dans l'ordre** (contenu [C], ordre [A] d'après l'énumération du CDC)
+
+| # | Bloc | Contenu | Appel à l'action |
+|---|---|---|---|
+| 1 | Ouverture | Une grande photo forte et le slogan (Q16) | Voir les créations |
+| 2 | Les 4 gammes | Sacs, Cérémonie, Porte-clés, Accessoires | Ouvrir la catégorie |
+| 3 | Dernières nouveautés | Produits les plus récents | Ouvrir la fiche |
+| 4 | Encart formation | Présentation courte | Voir la formation |
+| 5 | Avis clientes | **N2** : absent en N1 (Q10) | Aucun |
+| 6 | Contact | Invitation à écrire | Écrire sur WhatsApp |
+
+**US-10 — Comprendre l'atelier (N1).** En tant que visiteuse, je veux voir tout de suite ce que
+fait STELLBAGS afin de décider de rester.
+- Sans défiler, à 360 × 640 px, on voit le logo ou le nom STELLBAGS, tout ou partie de la photo d'ouverture et le slogan.
+- L'ouverture n'est ni un carrousel ni une vidéo.
+
+**US-11 — Accéder aux gammes (N1).** En tant que visiteuse, je veux voir les quatre gammes afin
+d'aller directement à ce qui m'intéresse.
+- Les quatre gammes sont présentes, chacune avec son nom et un visuel.
+- Toucher une gamme affiche uniquement les produits visibles de cette catégorie.
+
+**US-12 — Voir les nouveautés (N1).** En tant que visiteuse régulière, je veux voir les
+dernières créations afin de découvrir ce qui est nouveau.
+- Le bloc affiche au maximum 4 produits visibles, du plus récemment publié au plus ancien [A] (Q17).
+- Un produit masqué n'y apparaît jamais.
+- S'il n'existe aucun produit visible, le bloc entier disparaît, titre compris.
+
+**US-13 — Découvrir la formation (N1).** En tant que personne qui veut apprendre, je veux un
+accès à la formation depuis l'accueil afin de ne pas la manquer.
+- L'encart mène à la rubrique Formation en un clic.
+
+### 4.3 Créations (catalogue)
+
+**Blocs dans l'ordre** [A] : titre et introduction courte ; filtres ; nombre de résultats ;
+grille de produits ; pagination ; rappel du sur-mesure avec lien vers Sur mesure.
+
+**Page de la catégorie Cérémonie** : elle répond à la « page dédiée cérémonie » du CDC. Elle
+ajoute au-dessus de la grille un texte sur la personnalisation et les délais, et un lien vers le
+formulaire de devis [A] (Q11).
+
+**US-20 — Parcourir le catalogue (N1).** En tant que visiteuse, je veux voir toutes les
+créations dans une grille afin de choisir sans demander de photos.
+- Tous les produits visibles sont accessibles depuis la page, du plus récent au plus ancien [A].
+- Chaque carte affiche la photo principale, le nom, le prix ou « à partir de » et, le cas échéant, « Épuisé ».
+- Toute la carte ou, au minimum, la photo et le nom mènent à la fiche produit.
+- Au-delà de 12 produits, la suite est accessible par une pagination [A].
+- Les produits masqués n'apparaissent pas.
+
+**US-21 — Filtrer (N1).** En tant que visiteuse, je veux filtrer par catégorie et par couleur
+afin de trouver plus vite.
+- Les filtres proposent les quatre catégories et la liste des couleurs utilisées par au moins un produit visible.
+- Les deux filtres se combinent : seuls les produits répondant aux deux critères s'affichent.
+- On choisit une catégorie et une couleur à la fois au maximum [A].
+- Le filtre actif est visible et peut être retiré en une touche.
+- Une vue filtrée a sa propre adresse : la rouvrir dans un autre navigateur donne le même résultat.
+- Les filtres restent utilisables si le JavaScript est désactivé.
+
+**US-22 — Aucun résultat (N1).** En tant que visiteuse, je veux être orientée quand rien ne
+correspond afin de ne pas rester bloquée.
+- Une catégorie vide ou un filtre sans résultat affiche le texte T2 (section 6.7), un lien vers tout le catalogue et un lien vers le sur-mesure.
+- La page ne montre ni grille vide, ni message technique.
+
+### 4.4 Fiche produit
+
+C'est « la page qui doit déclencher la prise de contact ; elle mérite le plus de soin » [C].
+
+**Blocs dans l'ordre** [A] : photos ; nom et référence ; prix ; disponibilité et mention
+« personnalisable » ; délai de fabrication ; bouton « Commander sur WhatsApp » ; couleurs et
+dimensions ; description ; lien vers les conditions de livraison ; produits similaires.
+
+**US-30 — Voir les photos (N1).** En tant que visiteuse, je veux voir le produit de près afin de
+juger les finitions.
+- La fiche affiche toutes les photos enregistrées, 3 à 6 par produit [C].
+- Chaque photo peut être agrandie au toucher, et la vue agrandie se ferme au toucher et au clavier.
+- Sans aucune photo, un visuel neutre aux couleurs du site s'affiche à sa place ; jamais d'image cassée.
+- Avec une seule photo, aucune miniature ni flèche inutile n'apparaît.
+
+**US-31 — Lire les informations (N1).** En tant que visiteuse, je veux connaître prix,
+dimensions, couleurs et délai afin de savoir si le produit me convient.
+- Les champs remplis de la section 5.1 s'affichent avec la valeur saisie par la gérante.
+- Un champ facultatif vide ne laisse ni libellé seul, ni espace vide, ni message d'erreur.
+- Le prix suit la règle RG-04.
+- « Personnalisable » n'apparaît que si la gérante l'a indiqué.
+
+**US-32 — Commander sur WhatsApp (N1).** En tant que visiteuse, je veux ouvrir WhatsApp avec un
+message déjà écrit afin de demander le produit sans rien taper.
+- Le bouton porte exactement le texte « Commander sur WhatsApp » [C].
+- Il ouvre une conversation avec le 237681701156, message rempli selon RG-10 à RG-13.
+- Le nom et la référence du message sont identiques à ceux de la fiche, accents, apostrophes et esperluettes compris.
+- Le bouton est visible avec au plus un écran de défilement à 360 × 640 px [A], et sa zone fait au moins 44 px de haut.
+- Testé sur Android et iPhone avec WhatsApp installé, ainsi que sur ordinateur.
+
+**US-33 — Produit épuisé (N1).** En tant que visiteuse, je veux savoir qu'un produit est épuisé
+afin de ne pas attendre pour rien.
+- « Épuisé » s'affiche en toutes lettres sur la carte et sur la fiche.
+- La fiche reste accessible et le bouton WhatsApp reste actif [A] (Q7).
+
+**US-34 — Produits similaires (N1).** En tant que visiteuse, je veux voir des créations proches
+afin de poursuivre ma recherche.
+- Le bloc affiche au maximum 4 autres produits visibles de la même catégorie [A], jamais le produit en cours.
+- S'il n'y en a aucun, le bloc entier disparaît.
+
+**US-35 — Partager une fiche (N1).** En tant que visiteuse, je veux partager un produit afin de
+demander un avis à une proche.
+- Le lien d'une fiche envoyé sur WhatsApp ou Facebook affiche un aperçu avec la photo principale et le nom du produit [C].
+- Pour un produit sans photo, l'aperçu utilise l'image par défaut du site.
+
+### 4.5 Sur mesure
+
+**Blocs dans l'ordre** (contenu [C], ordre [A])
+
+| # | Bloc | Contenu | Appel à l'action |
+|---|---|---|---|
+| 1 | Introduction | À COMPLÉTER : texte | Demander un devis |
+| 2 | Les étapes | Idée, devis, acompte, fabrication, livraison [C] | Aucun |
+| 3 | Commandes en gros et cadeaux (`#commandes-en-gros`) | Commandes en quantité pour événements et entreprises | Demander un devis |
+| 4 | Formulaire de devis (`#devis`) | Champs de la section 5.4 | Envoyer ma demande |
+
+**US-40 — Comprendre la démarche (N1).** En tant que future mariée, je veux connaître les étapes
+afin de savoir comment se passe ma commande.
+- Les cinq étapes apparaissent dans l'ordre : idée, devis, acompte, fabrication, livraison.
+- Aucun moyen de payer l'acompte n'est proposé sur le site.
+
+**US-41 — Commander en quantité (N1).** En tant qu'organisatrice d'événements, je veux une
+partie qui parle de commandes en gros afin de savoir que l'atelier en accepte.
+- Un bloc identifié par son propre titre traite des commandes en gros et cadeaux.
+- Il possède une adresse directe et mène au formulaire de devis.
+
+**US-42 — Demander un devis (N1).** En tant que visiteuse, je veux envoyer mon projet avec une
+photo d'inspiration afin de recevoir un devis.
+- Le formulaire contient tous les champs de la section 5.4, avec les champs obligatoires signalés.
+- Un envoi valide affiche la confirmation T3 et envoie un seul e-mail à l'atelier, avec tous les champs remplis et la photo.
+- Avec un champ obligatoire vide ou incorrect, aucun e-mail ne part ; l'erreur s'affiche près du champ et les autres saisies sont conservées.
+- Un fichier qui n'est pas une image acceptée, ou trop lourd, est refusé avec un message donnant les formats et la taille maximale.
+- Si l'envoi échoue, le message T5 s'affiche avec un lien WhatsApp ; la confirmation ne s'affiche pas.
+- Un double appui sur le bouton n'envoie qu'une demande.
+- L'utilisation des données est expliquée sous le formulaire, avec un lien vers Données personnelles.
+
+### 4.6 Formation
+
+**Blocs dans l'ordre** [A] : introduction ; niveaux proposés (initiation, perfectionnement [C]) ;
+programme ; durée, tarif et matériel fourni ; prochaines dates ; formulaire d'inscription
+(`#inscription`).
+
+**US-50 — S'informer sur la formation (N1).** En tant que personne qui veut apprendre, je veux
+connaître programme, durée, tarif, matériel et dates afin de décider.
+- Chaque niveau publié affiche son programme, sa durée, son tarif et le matériel fourni.
+- Les dates à venir s'affichent de la plus proche à la plus lointaine.
+- Une session dont la date de début est passée n'apparaît plus, sans intervention de la gérante [A].
+- Sans date à venir, le texte T6 s'affiche et le contact WhatsApp est proposé.
+
+**US-51 — S'inscrire (N1).** En tant que personne qui veut apprendre, je veux m'inscrire en
+ligne afin de réserver mon intérêt pour une session.
+- Les champs sont ceux de la section 5.5, **provisoires** jusqu'à la réponse à Q8.
+- Les critères de validation, d'erreur, d'échec, de double envoi et d'information sur les données de US-42 s'appliquent, hors photo.
+- Un envoi valide affiche la confirmation T4 et envoie un e-mail à l'atelier.
+- La confirmation ne promet pas de place réservée et n'encaisse rien.
+
+### 4.7 Réalisations
+
+**Blocs dans l'ordre** [A] : titre et introduction ; galerie ; invitation à demander une
+création sur mesure.
+
+**US-60 — Voir des créations portées (N1).** En tant que future mariée, je veux voir des
+créations portées afin de me projeter.
+- La galerie affiche les photos publiées ; chacune peut être agrandie et refermée au toucher et au clavier.
+- Les photos situées sous le premier écran ne se chargent qu'à l'approche du défilement.
+- Sans photo publiée, le texte T7 s'affiche avec un lien vers le catalogue.
+
+### 4.8 L'atelier
+
+**Blocs dans l'ordre** : mon histoire ; ma photo ; le savoir-faire ; nos engagements (qualité,
+finitions, personnalisation, écoute) [C] ; bouton WhatsApp [A].
+
+**US-70 — Connaître l'atelier (N1).** En tant que visiteuse de la diaspora, je veux savoir qui
+fabrique les créations afin d'avoir confiance avant de commander à distance.
+- La page contient l'histoire, la photo de Stella, le savoir-faire et les quatre engagements cités.
+- Aucun texte `DEMO` ou `À COMPLÉTER` n'est visible en production.
+
+### 4.9 Contact
+
+**Blocs dans l'ordre** (contenu [C], ordre [A]) : WhatsApp, téléphone et e-mail ; ville et
+quartier, avec carte Google Maps ; horaires ; conditions de livraison (`#livraison`).
+
+**US-80 — Joindre l'atelier (N1).** En tant que visiteuse, je veux toutes les coordonnées afin de
+choisir comment contacter l'atelier.
+- Toucher le numéro WhatsApp ouvre WhatsApp, toucher le téléphone lance l'appel, toucher l'e-mail ouvre la messagerie.
+- La page affiche la ville, le quartier et les horaires saisis par la gérante.
+- Cette page ne contient pas de formulaire : le CDC n'en demande pas.
+
+**US-81 — Situer l'atelier (N1).** En tant que cliente de Yaoundé, je veux une carte afin de
+trouver l'atelier.
+- Une carte Google Maps ou son aperçu mène à l'emplacement de l'atelier.
+- Si la carte ne se charge pas, le quartier en texte et un lien vers Google Maps restent disponibles.
+
+**US-82 — Connaître la livraison (N1).** En tant que cliente de la diaspora, je veux les
+conditions de livraison afin de savoir si je peux recevoir une création.
+- Trois cas distincts sont traités : Yaoundé, autres villes, international.
+- Chaque fiche produit comporte un lien direct vers ces conditions [A].
+
+### 4.10 Pages légales
+
+**US-90 — Être informée (N1).** En tant que visiteuse, je veux savoir comment mes données sont
+utilisées afin d'envoyer un formulaire en confiance.
+- Les deux pages existent, sont remplies et sont accessibles depuis toutes les pages.
+- La page Données personnelles indique les données collectées par chaque formulaire, leur usage (« uniquement à répondre aux demandes » [C]), leur durée de conservation et le contact pour demander leur suppression.
+
+### 4.11 Administration par la gérante
+
+**US-100 — Gérer un produit (N1).** En tant que gérante, je veux ajouter et modifier un produit
+seule depuis mon téléphone afin de garder le catalogue à jour.
+- Sur un téléphone de 360 px de large, un compte gérante peut créer un produit complet, avec photos prises au téléphone, sans écrire de code.
+- L'écran est en français et chaque champ a un libellé compréhensible.
+- Si un champ bloquant manque, le produit n'est pas publié et un message nomme ce champ.
+- Un changement de prix est visible sur le site public en 5 minutes au plus [A].
+- La taille d'affichage des photos est gérée par le site : la gérante ne recadre et ne convertit rien.
+
+**US-101 — Masquer ou marquer épuisé (N1).** En tant que gérante, je veux masquer un produit ou
+le marquer « épuisé » afin d'afficher une offre juste.
+- Les deux réglages sont distincts et réversibles, sans supprimer le produit ni perdre ses informations.
+- Un produit masqué disparaît du catalogue, de l'accueil, des produits similaires et du plan de site destiné à Google ; son adresse directe affiche la page 404.
+- Un produit épuisé suit US-33.
+
+**US-102 — Gérer la formation (N1).** En tant que gérante, je veux modifier les dates, les tarifs
+et le programme afin d'annoncer mes sessions.
+- Ajouter, modifier ou retirer une date se fait sans toucher au reste de la page.
+- La date est visible sur la page, et dans le choix de session du formulaire, en 5 minutes au plus [A].
+
+**US-103 — Gérer la galerie (N1).** En tant que gérante, je veux ajouter et retirer des photos de
+réalisations afin de montrer mes travaux récents.
+- Ajouter ou retirer une photo se fait depuis un téléphone.
+- Une photo n'est publiée que si la gérante a confirmé l'accord de la personne photographiée [A].
+
+**US-104 — Modifier les informations pratiques (N1) [A].** En tant que gérante, je veux changer
+horaires, coordonnées et liens de réseaux afin de ne pas dépendre d'un développeur.
+- Chaque information se modifie à un seul endroit et change partout où elle apparaît.
+
+**US-105 — Suivre les résultats (N1).** En tant que gérante, je veux voir les visites et les
+clics WhatsApp afin de savoir si le site fonctionne.
+- La gérante peut consulter le nombre de visites et le nombre de clics WhatsApp sur une période choisie.
+- Un clic de test sur « Commander sur WhatsApp » et un clic sur le bouton flottant sont comptés séparément [A].
+- Les visites de la gérante connectée ne sont pas comptées [A].
+
+### 4.12 Référencement
+
+**US-110 — Être trouvée sur Google (N1).** En tant que gérante, je veux que chaque page soit
+correctement décrite afin d'apparaître dans les recherches locales.
+- Chaque page publique a un titre et une description uniques, en français.
+- Chaque page a un seul titre principal, et chaque image porteuse de sens a un texte alternatif.
+- Les adresses sont lisibles, en minuscules et sans accent.
+- Le plan de site destiné à Google contient toutes les pages publiques et aucun produit masqué.
+- Les expressions « sac en perles Yaoundé », « sac de mariée Cameroun » et « formation perlage Yaoundé » [C] sont visées respectivement par l'accueil ou Créations, la catégorie Cérémonie et Formation [A], dans le titre ou la description.
+- La position sur Google est un indicateur, pas un critère de recette.
+
+### 4.13 Niveau 2 : à ne pas développer sans accord
+
+**US-200 — Avis clientes (N2).** En tant que visiteuse, je veux lire des avis réels afin d'être
+rassurée.
+- La gérante saisit elle-même l'avis, avec prénom et ville [C].
+- Sans avis publié, le bloc de l'accueil disparaît entièrement.
+- Aucun avis fictif n'est publié, même provisoirement.
+
+**US-201 — Liste de diffusion (N2).** En tant que visiteuse, je veux m'inscrire à une liste
+WhatsApp ou e-mail afin de connaître les nouveautés et les sessions de formation.
+- L'inscription demande un accord explicite, distinct des autres formulaires (Q18).
+- La personne sait comment se désinscrire.
+
+**US-202 — Version anglaise (N2).** En tant que cliente anglophone, je veux lire le site en
+anglais afin de commander plus facilement.
+- Un choix de langue est visible sur chaque page et conserve la page en cours (Q19).
+
+---
 
 ## 5. Modèle fonctionnel du produit
-4 catégories de produits prévues au cahier des charges.
+
+### 5.1 Champs d'un produit
+
+Valeurs de la colonne « Obligatoire » [A] :
+- **Oui** : bloquant, le produit ne peut pas être publié sans ce champ.
+- **Attendu** : demandé par la cliente, mais son absence ne bloque pas la publication.
+- **Non** : facultatif.
 
 | Champ | Type | Obligatoire | Remarque |
 |---|---|---|---|
-| À COMPLÉTER | | | |
+| Nom | Texte court | Oui | [C]. Repris dans le message WhatsApp et l'aperçu de partage. Voir Q5 si le nom commence par « Sac ». |
+| Référence | Texte court, unique | Oui | [C]. Format et attribution : Q2. Doublon refusé. |
+| Catégorie | Choix parmi 4 | Oui | [C]. Une seule par produit [A] (Q4). |
+| Photos | Images ordonnées | Oui : 1 au minimum | [C] demande 3 à 6 photos. Moins de 3 : avertissement, sans blocage [A]. Plus de 6 : refusé. La première est la photo principale. |
+| Texte alternatif de photo | Texte court, par photo | Non | [P]. Si vide, le nom du produit est utilisé [A]. |
+| Mode de prix | Choix : prix fixe, « à partir de » | Oui | [C]. « Prix fixe » par défaut [A]. |
+| Montant | Nombre entier en FCFA, supérieur à 0 | Oui | [C]. Autre devise : Q22. |
+| Description | Texte long | Attendu | [C]. |
+| Dimensions | Texte court | Attendu | [C]. Unité : centimètres [A]. Texte libre, car un collier ne se mesure pas comme un sac. |
+| Couleurs disponibles | Choix multiple dans une liste | Attendu | [C]. Sert au filtre. Liste : Q6. Sans couleur, le produit n'apparaît pas dans un filtre couleur. |
+| Délai de fabrication | Texte court | Attendu | [C]. Exemple de forme : `DEMO : X jours`. |
+| Personnalisable | Oui ou non | Attendu | [C]. « Non » par défaut [A]. |
+| Épuisé | Oui ou non | Attendu | [C]. « Non » par défaut [A]. Saisi à la main, sans quantité. |
+| Masqué | Oui ou non | Attendu | [C]. « Non » par défaut [A]. |
+| Date de publication | Date | Automatique | [A]. Sert à l'ordre du catalogue et aux nouveautés. |
+
+### 5.2 Champs d'une photo de réalisation
+
+| Champ | Type | Obligatoire | Remarque |
+|---|---|---|---|
+| Photo | Image | Oui | [C] |
+| Accord de la personne | Case à cocher | Oui | Accord exigé par [C], case proposée par [A]. Jamais affiché sur le site public. |
+| Texte alternatif | Texte court | Attendu | [P] |
+| Légende | Texte court | Non | [A]. Aucun nom de cliente sans son accord. |
+
+### 5.3 Champs de la formation
+
+| Champ | Type | Obligatoire | Remarque |
+|---|---|---|---|
+| Niveau | Texte court | Oui | « Initiation » et « perfectionnement » [C] |
+| Programme | Texte long | Oui | [C] |
+| Durée | Texte court | Oui | [C] |
+| Tarif | Montant en FCFA | Oui | [C] |
+| Matériel fourni | Texte | Attendu | [C] |
+| Prochaines dates | Liste de sessions : date de début, niveau | Non | [C] pour les dates, [A] pour le rattachement à un niveau |
+
+### 5.4 Formulaire de devis
+
+Les huit champs sont ceux du CDC. Leur caractère obligatoire est un choix [A] (Q31).
+
+| Champ | Type | Obligatoire | Validation |
+|---|---|---|---|
+| Nom | Texte court | Oui | Non vide, 100 caractères au maximum |
+| Téléphone WhatsApp | Téléphone | Oui | 8 à 15 chiffres ; `+`, espaces et tirets acceptés ; numéros étrangers acceptés |
+| Type de produit | Liste | Oui | Les 4 catégories et « Autre » [A] |
+| Couleurs | Texte court | Non | 200 caractères au maximum |
+| Quantité | Nombre entier | Oui | 1 ou plus ; 1 par défaut |
+| Date de l'événement | Date | Non | Aujourd'hui ou plus tard |
+| Photo d'inspiration | 1 image | Non | JPEG, PNG ou WebP ; 8 Mo au maximum [A] (Q9) |
+| Message | Texte long | Oui | Non vide, 2 000 caractères au maximum |
+
+Le CDC ne prévoit pas d'e-mail de la visiteuse : l'atelier répond donc par WhatsApp, et aucun
+accusé de réception n'est envoyé par e-mail.
+
+### 5.5 Formulaire d'inscription à la formation
+
+**Le CDC ne détaille pas ces champs.** Voici une proposition minimale [A], à valider (Q8).
+
+| Champ | Type | Obligatoire | Validation |
+|---|---|---|---|
+| Nom | Texte court | Oui | Comme au 5.4 |
+| Téléphone WhatsApp | Téléphone | Oui | Comme au 5.4 |
+| Niveau souhaité | Liste | Oui | Niveaux publiés |
+| Session souhaitée | Liste | Non | Sessions à venir, et « Pas encore décidé » |
+| Message | Texte long | Non | 2 000 caractères au maximum |
+
+### 5.6 Champs d'un avis (N2)
+
+Texte, prénom, ville : tous obligatoires [C].
+
+---
 
 ## 6. Règles métier
-À COMPLÉTER
+
+### 6.1 Catalogue et prix
+
+- **RG-01** — Quatre catégories exactement : Sacs, Cérémonie, Porte-clés, Accessoires [C].
+- **RG-02** — Un produit masqué n'est visible nulle part sur le site public [C].
+- **RG-03** — « Épuisé » est une mention posée à la main. Le site ne compte aucune quantité [C] [P].
+- **RG-04** — Le prix s'affiche en FCFA, sans décimale, avec une espace insécable entre les milliers et avant « FCFA », précédé de « À partir de » si ce mode est choisi.
+- **RG-05** — Si le montant manque malgré le blocage (donnée importée, par exemple), la fiche affiche « Prix sur demande » [A], jamais « 0 FCFA ».
+- **RG-06** — Aucun panier, paiement ou bouton « Acheter » [C].
+
+### 6.2 Message WhatsApp
+
+- **RG-10** — Numéro unique : +237 6 81 70 11 56, soit `https://wa.me/237681701156` [C] [P].
+- **RG-11** — Catégories Sacs et Cérémonie, texte exact de la cliente [C] : « Bonjour STELLBAGS, je suis intéressée par le sac [nom] (réf. [X]) vu sur le site. »
+- **RG-12** — Catégories Porte-clés et Accessoires, « le sac » serait faux. Texte provisoire [A] (Q5) : « Bonjour STELLBAGS, je suis intéressée par la création [nom] (réf. [X]) vue sur le site. »
+- **RG-13** — Si la référence manque, la parenthèse entière est retirée ; le message ne contient jamais « réf. » seul [A].
+- **RG-14** — Bouton flottant, message général provisoire [A] : « Bonjour STELLBAGS, je vous écris depuis le site. »
+- **RG-15** — Le site n'envoie jamais le message lui-même : c'est la visiteuse qui l'envoie.
+
+### 6.3 Formulaires
+
+- **RG-20** — Les demandes arrivent par e-mail [C], à l'adresse de contact du projet jiofackstella@gmail.com [P], en attendant une éventuelle adresse professionnelle (Q24).
+- **RG-21** — L'objet de l'e-mail distingue un devis d'une inscription et contient le nom de la personne [A].
+- **RG-22** — Les données servent uniquement à répondre à la demande [C] : jamais d'ajout automatique à une liste de diffusion.
+- **RG-23** — Aucune donnée n'est confiée à une base de données tierce [P].
+- **RG-24** — La protection contre les envois automatiques ne demande ni énigme ni effort à la visiteuse [A].
+
+### 6.4 Photos
+
+- **RG-25** — Une photo où une personne est reconnaissable exige son accord [C].
+- **RG-26** — Les photos sont allégées « sans perte visible de qualité » [C] et servies en format léger, aux dimensions de la charte.
+- **RG-27** — Pas de texte incrusté dans les photos, pas de fond sombre, peu d'animations et de dégradés [C].
+
+### 6.5 Performance et compatibilité
+
+- **RG-30** — L'accueil et la fiche produit s'affichent en moins de 3 secondes en 3G [P]. Protocole proposé [A] (Q14) : première visite sans cache navigateur, écran mobile, débit de 1,6 Mbit/s et latence de 150 ms, médiane de 3 mesures ; le plus grand élément visible du premier écran doit être affiché avant 3 secondes.
+- **RG-31** — Les images sous la ligne de flottaison se chargent progressivement [C]. Pas de vidéo lourde en accueil [C].
+- **RG-32** — Recette sur Android d'entrée de gamme et iPhone, avec Chrome, Safari et Samsung Internet [C].
+- **RG-33** — Contrastes d'au moins 4,5:1 pour le texte courant [A], zones cliquables d'au moins 44 × 44 px, navigation possible au clavier [P].
+
+### 6.6 Contenus et exploitation
+
+- **RG-40** — Tout contenu de démonstration porte `DEMO` dans son titre ou son nom de fichier [P]. Une recherche de « DEMO » et de « À COMPLÉTER » ne doit rien trouver avant la mise en ligne.
+- **RG-41** — Les textes de la cliente sont corrigés en orthographe et en mise en forme, « sans changer le fond » [C].
+- **RG-42** — Site servi en https [C], sauvegardé automatiquement au moins une fois par semaine [C].
+- **RG-43** — Le domaine, l'hébergement et tous les accès sont au nom de la cliente ou de STELLBAGS [C].
+- **RG-44** — La première version doit pouvoir accueillir plus tard le paiement en ligne et une boutique sans ressaisir les produits ni changer leurs adresses [A], pour répondre au « sans tout refaire » [C].
+
+### 6.7 Textes d'interface proposés
+
+Ces textes sont rédigés par l'analyste [A], pas par la cliente. Ils sont utilisables en
+développement et à faire valider.
+
+| Code | Situation | Texte |
+|---|---|---|
+| T1 | Page 404 | « Cette page n'existe pas ou n'est plus disponible. » |
+| T2 | Aucun produit trouvé | « Aucune création ne correspond à votre recherche pour le moment. » |
+| T3 | Devis envoyé | « Merci, votre demande a bien été envoyée. Nous vous répondrons sur WhatsApp. » |
+| T4 | Inscription envoyée | « Merci, votre demande d'inscription a bien été envoyée. Nous vous contacterons sur WhatsApp pour la confirmer. » |
+| T5 | Échec d'envoi | « Votre demande n'a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp. » |
+| T6 | Aucune date de formation | « Les prochaines dates seront bientôt annoncées. Écrivez-nous sur WhatsApp pour être informée. » |
+| T7 | Galerie vide | « Nos réalisations arrivent bientôt. » |
+| T8 | Sous les formulaires | « Vos informations servent uniquement à répondre à votre demande. » et lien vers Données personnelles |
+
+---
 
 ## 7. Contenus et textes à fournir par la cliente
-À COMPLÉTER — préciser pour chacun : qui le fournit et quand.
+
+Le CDC ne fixe pas de date de remise. Les échéances ci-dessous sont proposées [A] d'après son
+planning : cadrage S1, maquette S2-3, développement S4-6, contenus et tests S7, mise en ligne
+S8. La date de début de S1 est inconnue (Q29).
+
+### 7.1 Contenus que la cliente s'est engagée à fournir [C]
+
+| Contenu | Où il sert | Fourni par | Échéance [A] | État |
+|---|---|---|---|---|
+| Logo (fichier) | Toutes les pages | Stella | S1 | À COMPLÉTER : fichier |
+| Flyers actuels | Charte graphique | Stella | S1 | À COMPLÉTER : fichiers |
+| Photos des produits, « environ 40 à 60 au départ » | Catalogue, fiches, accueil | Stella | S4 pour un premier lot, S6 pour le reste | À COMPLÉTER : photos (Q3) |
+| Liste des produits : nom, prix, dimensions, couleurs | Fiches | Stella | S4 | À COMPLÉTER : liste |
+| Présentation de l'atelier et histoire | L'atelier | Stella | S6 | À COMPLÉTER : texte |
+| Programme et tarifs de la formation | Formation | Stella | S6 | À COMPLÉTER : texte et montants |
+| Numéros, e-mail, liens des réseaux | Contact, pied de page | Stella | S4 | WhatsApp et e-mail connus ; À COMPLÉTER : réseaux et autre téléphone éventuel |
+
+### 7.2 Contenus nécessaires mais absents de la liste de la cliente
+
+À lui demander explicitement.
+
+| Contenu | Où il sert | Fourni par | Échéance [A] |
+|---|---|---|---|
+| Référence, description, délai, caractère personnalisable de chaque produit (Q2) | Fiches | Stella | S4 |
+| Liste des couleurs (Q6) | Filtre, fiches | Stella | S4 |
+| Grande photo d'ouverture | Accueil | Stella, choix avec le design | S2 |
+| Texte sur la personnalisation et les délais de cérémonie | Catégorie Cérémonie | Stella | S6 |
+| Textes d'introduction de Sur mesure, commandes en gros, Formation et Réalisations | Pages concernées | Stella | S6 |
+| Durée, matériel fourni et dates des sessions | Formation | Stella | S6 |
+| Photos de créations portées, avec accord des personnes | Réalisations | Stella | S6 |
+| Photo de Stella | L'atelier | Stella | S6 |
+| Quartier, emplacement sur la carte, horaires (Q23) | Contact | Stella | S6 |
+| Conditions de livraison : Yaoundé, autres villes, international (Q23) | Contact | Stella | S6 |
+| Informations légales de l'entreprise et de l'hébergeur (Q26) | Mentions légales | Stella | S6 |
+| Avis réels, avec prénom et ville (N2) | Accueil | Stella | Si l'option est retenue |
+
+### 7.3 Citations de la cliente utilisables telles quelles [C]
+
+| Usage | Citation exacte |
+|---|---|
+| Devise | « Créativité – Élégance – Savoir-faire » |
+| Phrase d'accroche | « L'art du perlage, au service de votre style ! » |
+| Bouton de la fiche produit | « Commander sur WhatsApp » |
+| Message WhatsApp | « Bonjour STELLBAGS, je suis intéressée par le sac [nom] (réf. [X]) vu sur le site. » |
+
+### 7.4 Produits de démonstration [A]
+
+En attendant la liste de la cliente, 14 produits génériques permettent de tester tous les cas.
+Leurs noms suivent le modèle `DEMO Sac 01` et leurs références `DEMO-01` à `DEMO-14`. Tous
+affichent le montant fictif de 99 999 FCFA, sans rapport avec les prix réels.
+
+| Références | Catégorie | Cas à tester |
+|---|---|---|
+| DEMO-01 à DEMO-06 | Sacs | Complets ; 02 « à partir de » ; 03 épuisé ; 04 masqué ; 05 avec 6 photos ; 06 avec un nom très long |
+| DEMO-07 à DEMO-09 | Cérémonie | Complets et personnalisables ; 08 avec une seule photo |
+| DEMO-10 à DEMO-13 | Porte-clés | Complets ; 11 sans champ facultatif ; 12 avec accents, apostrophe et `&` dans le nom ; 13 sans photo (photo retirée après publication) |
+| DEMO-14 | Accessoires | Seul de sa catégorie : aucun produit similaire |
+
+---
 
 ## 8. Hors périmètre
+
+### 8.1 Exclu de la première version
+
 - Pas de boutique en ligne : ni panier, ni paiement, ni compte client, ni stock.
-- À COMPLÉTER
+- Pas de paiement Orange Money ou MTN MoMo, ni d'acompte en ligne (N3).
+- Pas de commande ni de suivi de commande en ligne (N3).
+- Pas de réservation ferme de place en formation : le formulaire transmet une demande.
+- Pas de réponse automatique ni de robot sur WhatsApp.
+- Pas de calcul automatique de devis ou de frais de livraison.
+- Pas d'avis déposés directement par les visiteuses, même en N2.
+- Pas de blog, de moteur de recherche interne ni de liste de favoris : non demandés dans le CDC.
+
+### 8.2 Options à chiffrer à part, non développées sans accord
+
+- Avis clientes, liste WhatsApp ou e-mail, version anglaise (N2).
+- Remise au propre du logo, séance photo des produits.
+- Contrat de maintenance mensuel.
+
+### 8.3 Prestations du projet qui ne sont pas des fonctions du site
+
+La cliente les attend, mais elles ne relèvent pas des agents de développement :
+- séance de prise en main d'au moins 1 h 30 et guide écrit ou vidéo ;
+- correction gratuite des erreurs pendant au moins 3 mois ;
+- liste écrite des frais annuels et de leurs dates de renouvellement ;
+- ACTION HUMAINE REQUISE : achat du domaine et de l'hébergement au nom de la cliente ;
+- ACTION HUMAINE REQUISE : création ou mise à jour de la fiche Google Business Profile ;
+- ACTION HUMAINE REQUISE : création de l'adresse e-mail professionnelle, si retenue.
+
+---
 
 ## 9. À COMPLÉTER : questions ouvertes
-- Liste exacte des 6 rubriques et des 4 catégories
-- Liste des produits de démonstration
-- À COMPLÉTER
+
+La colonne « En attendant » donne l'hypothèse de travail. Elle évite de bloquer les agents,
+mais ne vaut pas validation.
+
+### 9.1 À trancher en priorité : effet sur l'architecture
+
+| N° | Question ou contradiction | En attendant |
+|---|---|---|
+| Q1 | Le CDC ne donne aucun slug. Ceux de la section 3 conviennent-ils ? Les changer après la mise en ligne casserait les liens partagés. | Slugs de la section 3 |
+| Q2 | La fiche demande référence, description, délai et « personnalisable », mais la liste que la cliente fournira ne contient que nom, prix, dimensions et couleurs. Qui crée les références, et sous quelle forme ? | Référence saisie à la main, unique |
+| Q3 | « 40 à 60 » désigne des **photos**. À 3 à 6 photos par fiche, cela ne couvre que 7 à 20 produits environ. Est-ce le nombre voulu, ou s'agit-il de 40 à 60 produits ? | Pagination par 12, valable dans les deux cas |
+| Q4 | Un produit peut-il être dans plusieurs catégories ? La mariée cherche « un sac et des bijoux assortis », mais les bijoux sont classés dans Accessoires, pas dans Cérémonie. | Une seule catégorie par produit |
+| Q5 | Le message type dit « le sac [nom] », ce qui est faux pour un porte-clés ou un collier. Autre risque : « le sac Sac… » si le nom commence par « Sac ». Enfin, « intéressée » suppose une femme. Quels textes retenir ? | RG-11 et RG-12 ; éviter « Sac » en tête du nom |
+| Q6 | Quelle est la liste des couleurs du filtre ? Le CDC ne la donne pas. Faut-il grouper les nuances (blanc, ivoire, nacré) ? | Liste gérée par la gérante ; couleurs `DEMO` |
+| Q7 | Le CDC demande « épuisé », alors que le projet exclut la gestion de stock. Une mention manuelle suffit-elle ? Peut-on encore demander un produit épuisé, par exemple pour le refaire ? | Mention manuelle, bouton WhatsApp actif |
+| Q8 | Quels champs pour l'inscription à la formation ? Le CDC ne les détaille pas. Faut-il limiter les places ou signaler une session complète ? | Champs du 5.5, sans gestion des places |
+| Q9 | Quelle taille et combien de photos d'inspiration ? Faut-il garder sur le site une copie des demandes, au cas où un e-mail se perdrait, et combien de temps ? Le projet prévoit l'envoi par e-mail uniquement. | 1 photo, 8 Mo, aucune copie conservée sur le site |
+| Q10 | Les avis figurent dans le contenu de l'accueil (CDC, section 4), mais sont en niveau 2 (section 5). Faut-il les inclure dès la première version ? | Niveau 2 : bloc absent |
+| Q11 | La « page dédiée cérémonie » (CDC, section 3) n'existe pas dans le plan des six rubriques. La page de la catégorie Cérémonie, enrichie d'un texte, suffit-elle ? | Catégorie Cérémonie enrichie |
+| Q12 | La rubrique « commandes en gros / cadeaux » (section 3) n'est pas au menu ; la section 4 la place dans « Sur mesure et cadeaux ». Le plan, lui, écrit « Sur mesure ». Un bloc suffit-il, et quel libellé choisir ? | Bloc dans la rubrique, libellé « Sur mesure » |
+| Q13 | La cliente veut un titre à empattements, une écriture manuscrite et un texte courant très lisible. Le projet limite à deux graisses de police web. Comment répartir ? | À trancher dans `docs/charte.md`, dans la limite de deux graisses |
+| Q14 | La cliente vise moins de 3 s pour l'accueil en « 3G/4G moyenne ». `CLAUDE.md` l'étend à la fiche produit, en 3G. Le protocole de mesure RG-30 est-il accepté ? | Règle la plus stricte : RG-30 |
+| Q15 | Les statistiques et la carte Google peuvent déposer des traceurs et transmettre des données à des tiers. Faut-il un bandeau de consentement ? Vérification juridique nécessaire. | Privilégier une mesure sans traceur ; carte chargée seulement sur action de la visiteuse |
+
+### 9.2 Autres contradictions et ambiguïtés
+
+| N° | Question ou contradiction | En attendant |
+|---|---|---|
+| Q16 | L'accueil doit montrer « une grande photo forte et le slogan », mais la cliente refuse trop de texte sur les photos. Par ailleurs, « le slogan » désigne-t-il la devise ou la phrase d'accroche ? | Phrase d'accroche, placée hors de la photo |
+| Q17 | Comment définir une « nouveauté » : par date, ou choisie par la gérante ? | Les 4 produits les plus récents |
+| Q18 | Les données doivent servir « uniquement à répondre aux demandes », mais l'option N2 de liste de diffusion sert à annoncer des nouveautés. | Accord distinct obligatoire si l'option est retenue |
+| Q19 | La version anglaise est souhaitée en N2, alors que `CLAUDE.md` impose le français pour tous les contenus visibles. La règle serait à modifier si l'option est retenue. Qui traduirait ? | Français seul |
+| Q20 | Le CDC réserve 500 000 à 800 000 FCFA au niveau 1, hors frais annuels. `CLAUDE.md` parle de « budget projet » sans cette précision. | Lecture du CDC |
+| Q21 | L'accueil doit montrer « les 4 gammes », mais le tableau des gammes (CDC, section 1) en compte cinq avec la formation. | 4 catégories, et formation dans son encart |
+| Q22 | Faut-il afficher les prix en euros pour la diaspora ? | FCFA seulement |
+| Q31 | Quels champs du devis sont obligatoires ? Le CDC ne le précise pas. Faut-il ajouter un e-mail, utile à la diaspora et aux entreprises ? | Tableau du 5.4, sans e-mail |
+
+### 9.3 Informations à obtenir
+
+| N° | Information manquante |
+|---|---|
+| Q23 | À COMPLÉTER : quartier, emplacement exact, horaires, conditions, tarifs et délais de livraison. L'adresse précise peut-elle être publiée, ou reçoit-on sur rendez-vous ? |
+| Q24 | À COMPLÉTER : nom de domaine (stellbags.com et stellbags.cm sont cités comme exemples), hébergeur, adresse e-mail professionnelle éventuelle. |
+| Q25 | À COMPLÉTER : adresses des comptes Facebook, Instagram et TikTok, « selon mes comptes ». |
+| Q26 | À COMPLÉTER : statut et immatriculation de l'entreprise, responsable de publication, hébergeur, durée de conservation des données. Droit applicable, au Cameroun et pour les visiteuses d'Europe : à vérifier par un juriste. |
+| Q27 | À COMPLÉTER : cibles chiffrées des indicateurs et niveau actuel (messages et inscriptions par mois). |
+| Q28 | La liste des produits de démonstration du 7.4 convient-elle, ou la cliente peut-elle fournir quelques vrais produits dès le début ? |
+| Q29 | À COMPLÉTER : date de début de S1 et date limite liée à la saison des mariages. Le CDC indique seulement « 8 semaines environ ». |
+| Q30 | Sous quelle forme la cliente recueille-t-elle l'accord des personnes photographiées (écrit, message WhatsApp) ? Cas particulier des enfants à prévoir. |
