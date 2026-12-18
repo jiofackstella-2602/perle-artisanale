@@ -1,0 +1,23 @@
+# Dépendances et artefacts
+node_modules/
+vendor/
+*.log
+
+# WordPress : seul le thème stellbags est versionné
+wordpress/*
+!wordpress/wp-content/
+wordpress/wp-content/*
+!wordpress/wp-content/themes/
+wordpress/wp-content/themes/*
+!wordpress/wp-content/themes/stellbags/
+wordpress/wp-content/uploads/
+wp-config.php
+
+# Secrets et configuration locale — ne jamais versionner
+.env
+*.local.php
+CLAUDE.local.md
+
+# Système
+.DS_Store
+Thumbs.db
