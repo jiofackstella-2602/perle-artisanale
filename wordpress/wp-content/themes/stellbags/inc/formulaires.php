@@ -1,0 +1,303 @@
+<?php
+/**
+ * Les deux formulaires : devis et inscription à la formation.
+ * Envoi par e-mail uniquement, aucune donnée conservée sur le site (Q9).
+ * Protection anti-robot sans effort pour la visiteuse (RG-24) : champ caché
+ * et délai minimal, ni énigme ni case à cocher.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Durée minimale, en secondes, entre l'affichage et l'envoi. */
+const STELLBAGS_DELAI_MINIMAL = 3;
+
+/** Taille maximale de la photo d'inspiration : 8 Mo (spécifications 5.4). */
+const STELLBAGS_TAILLE_MAX = 8388608;
+
+/** Résultat du dernier envoi, pour que le gabarit sache quoi afficher. */
+function stellbags_resultat( $genre = null, $valeur = null ) {
+	static $resultats = array();
+	if ( null !== $valeur ) {
+		$resultats[ $genre ] = $valeur;
+	}
+	if ( null === $genre ) {
+		return $resultats;
+	}
+	return $resultats[ $genre ] ?? null;
+}
+
+/** Les valeurs saisies, pour les réafficher après une erreur. */
+function stellbags_saisies( $valeurs = null ) {
+	static $saisies = array();
+	if ( null !== $valeurs ) {
+		$saisies = $valeurs;
+	}
+	return $saisies;
+}
+
+/** Les champs cachés communs aux deux formulaires. */
+function stellbags_champs_caches( $genre ) {
+	wp_nonce_field( 'stellbags_' . $genre, 'stellbags_' . $genre . '_nonce' );
+	printf( '<input type="hidden" name="stellbags_genre" value="%s">', esc_attr( $genre ) );
+	printf( '<input type="hidden" name="stellbags_instant" value="%d">', (int) time() );
+	// Jeton à usage unique : un deuxième envoi du même jeton est ignoré (US-42).
+	printf( '<input type="hidden" name="stellbags_jeton" value="%s">', esc_attr( wp_generate_password( 20, false ) ) );
+	echo '<p class="stb-pot-de-miel" aria-hidden="true"><label for="stb-site-' . esc_attr( $genre ) . '">' .
+		esc_html__( 'Ne pas remplir', 'stellbags' ) . '</label>' .
+		'<input type="text" id="stb-site-' . esc_attr( $genre ) . '" name="stellbags_site" tabindex="-1" autocomplete="off"></p>';
+}
+
+/**
+ * Traite l'envoi, avant tout affichage.
+ */
+function stellbags_traiter_formulaires() {
+	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		return;
+	}
+	if ( ! isset( $_POST['stellbags_genre'] ) ) {
+		return;
+	}
+
+	$genre = sanitize_key( wp_unslash( $_POST['stellbags_genre'] ) );
+	if ( ! in_array( $genre, array( 'devis', 'inscription' ), true ) ) {
+		return;
+	}
+
+	$cle_nonce = 'stellbags_' . $genre . '_nonce';
+	if ( ! isset( $_POST[ $cle_nonce ] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST[ $cle_nonce ] ) ), 'stellbags_' . $genre ) ) {
+		stellbags_resultat( $genre, array( 'etat' => 'echec' ) );
+		return;
+	}
+
+	// Pot de miel : seul un robot remplit ce champ. On fait comme si tout allait bien.
+	if ( ! empty( $_POST['stellbags_site'] ) ) {
+		stellbags_resultat( $genre, array( 'etat' => 'ok' ) );
+		return;
+	}
+
+	// Délai minimal : un formulaire envoyé en moins de trois secondes n'est pas humain.
+	$instant = isset( $_POST['stellbags_instant'] ) ? absint( $_POST['stellbags_instant'] ) : 0;
+	if ( ! $instant || ( time() - $instant ) < STELLBAGS_DELAI_MINIMAL ) {
+		stellbags_resultat( $genre, array( 'etat' => 'ok' ) );
+		return;
+	}
+
+	// Jeton déjà vu : c'est un double appui, on n'envoie pas deux fois.
+	$jeton = isset( $_POST['stellbags_jeton'] ) ? sanitize_text_field( wp_unslash( $_POST['stellbags_jeton'] ) ) : '';
+	if ( $jeton ) {
+		$cle = 'stellbags_jeton_' . md5( $jeton );
+		if ( get_transient( $cle ) ) {
+			stellbags_resultat( $genre, array( 'etat' => 'ok' ) );
+			return;
+		}
+		set_transient( $cle, 1, HOUR_IN_SECONDS );
+	}
+
+	if ( 'devis' === $genre ) {
+		stellbags_traiter_devis();
+	} else {
+		stellbags_traiter_inscription();
+	}
+}
+add_action( 'template_redirect', 'stellbags_traiter_formulaires' );
+
+/** Contrôle commun du nom et du téléphone. */
+function stellbags_valider_contact( &$erreurs, &$valeurs ) {
+	$nom = isset( $_POST['nom'] ) ? sanitize_text_field( wp_unslash( $_POST['nom'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['nom'] = $nom;
+	if ( '' === $nom ) {
+		$erreurs['nom'] = __( 'Merci d\'indiquer votre nom.', 'stellbags' );
+	} elseif ( mb_strlen( $nom ) > 100 ) {
+		$erreurs['nom'] = __( 'Votre nom ne doit pas dépasser 100 caractères.', 'stellbags' );
+	}
+
+	$tel = isset( $_POST['telephone'] ) ? sanitize_text_field( wp_unslash( $_POST['telephone'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['telephone'] = $tel;
+	$chiffres = preg_replace( '/\D/', '', $tel );
+	if ( '' === $tel ) {
+		$erreurs['telephone'] = __( 'Merci d\'indiquer un numéro WhatsApp.', 'stellbags' );
+	} elseif ( strlen( $chiffres ) < 8 || strlen( $chiffres ) > 15 ) {
+		$erreurs['telephone'] = __( 'Le numéro doit contenir entre 8 et 15 chiffres.', 'stellbags' );
+	}
+
+	return array( $nom, $tel );
+}
+
+/** Formulaire de devis. */
+function stellbags_traiter_devis() {
+	$erreurs = array();
+	$valeurs = array();
+
+	list( $nom, $tel ) = stellbags_valider_contact( $erreurs, $valeurs );
+
+	$categories = array_values( stellbags_categories() );
+	$type       = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['type'] = $type;
+	if ( ! in_array( $type, array_merge( $categories, array( 'autre' ) ), true ) ) {
+		$erreurs['type'] = __( 'Merci de choisir un type de création.', 'stellbags' );
+	}
+
+	$couleurs = isset( $_POST['couleurs'] ) ? sanitize_text_field( wp_unslash( $_POST['couleurs'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['couleurs'] = mb_substr( $couleurs, 0, 200 );
+
+	$quantite = isset( $_POST['quantite'] ) ? absint( $_POST['quantite'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['quantite'] = $quantite;
+	if ( $quantite < 1 ) {
+		$erreurs['quantite'] = __( 'La quantité doit être de 1 au minimum.', 'stellbags' );
+	}
+
+	$date = isset( $_POST['date'] ) ? sanitize_text_field( wp_unslash( $_POST['date'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['date'] = $date;
+	if ( '' !== $date ) {
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+			$erreurs['date'] = __( 'Date invalide.', 'stellbags' );
+		} elseif ( $date < current_time( 'Y-m-d' ) ) {
+			$erreurs['date'] = __( 'La date de votre événement est déjà passée.', 'stellbags' );
+		}
+	}
+
+	$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['message'] = $message;
+	if ( '' === $message ) {
+		$erreurs['message'] = __( 'Merci de décrire votre projet.', 'stellbags' );
+	} elseif ( mb_strlen( $message ) > 2000 ) {
+		$erreurs['message'] = __( 'Votre message ne doit pas dépasser 2 000 caractères.', 'stellbags' );
+	}
+
+	// La photo n'est contrôlée que s'il n'y a pas déjà d'erreur ailleurs :
+	// inutile de déposer un fichier qu'on va jeter.
+	$fichier = '';
+	if ( ! $erreurs && ! empty( $_FILES['photo']['name'] ) ) {
+		$fichier = stellbags_recevoir_photo( $erreurs );
+	}
+
+	if ( $erreurs ) {
+		stellbags_saisies( $valeurs );
+		stellbags_resultat( 'devis', array( 'etat' => 'erreur', 'erreurs' => $erreurs ) );
+		return;
+	}
+
+	$lignes = array(
+		__( 'Nom', 'stellbags' )                => $nom,
+		__( 'Téléphone WhatsApp', 'stellbags' ) => $tel,
+		__( 'Type de création', 'stellbags' )   => $type,
+		__( 'Couleurs', 'stellbags' )           => $valeurs['couleurs'],
+		__( 'Quantité', 'stellbags' )           => (string) $quantite,
+		__( "Date de l'événement", 'stellbags' ) => $date,
+		__( 'Projet', 'stellbags' )             => $message,
+	);
+
+	$envoye = stellbags_envoyer_demande( 'devis', $nom, $lignes, $fichier );
+
+	// La photo est jointe puis supprimée : aucune demande n'est conservée (Q9).
+	if ( $fichier && file_exists( $fichier ) ) {
+		wp_delete_file( $fichier );
+	}
+
+	if ( $envoye ) {
+		stellbags_resultat( 'devis', array( 'etat' => 'ok' ) );
+	} else {
+		stellbags_saisies( $valeurs );
+		stellbags_resultat( 'devis', array( 'etat' => 'echec' ) );
+	}
+}
+
+/** Formulaire d'inscription à la formation. */
+function stellbags_traiter_inscription() {
+	$erreurs = array();
+	$valeurs = array();
+
+	list( $nom, $tel ) = stellbags_valider_contact( $erreurs, $valeurs );
+
+	$niveau = isset( $_POST['niveau'] ) ? absint( $_POST['niveau'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['niveau'] = $niveau;
+	if ( ! $niveau || 'formation' !== get_post_type( $niveau ) ) {
+		$erreurs['niveau'] = __( 'Merci de choisir un niveau.', 'stellbags' );
+	}
+
+	$session = isset( $_POST['session'] ) ? absint( $_POST['session'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['session'] = $session;
+	if ( $session && 'session' !== get_post_type( $session ) ) {
+		$session = 0;
+	}
+
+	$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$valeurs['message'] = $message;
+	if ( mb_strlen( $message ) > 2000 ) {
+		$erreurs['message'] = __( 'Votre message ne doit pas dépasser 2 000 caractères.', 'stellbags' );
+	}
+
+	if ( $erreurs ) {
+		stellbags_saisies( $valeurs );
+		stellbags_resultat( 'inscription', array( 'etat' => 'erreur', 'erreurs' => $erreurs ) );
+		return;
+	}
+
+	$lignes = array(
+		__( 'Nom', 'stellbags' )                => $nom,
+		__( 'Téléphone WhatsApp', 'stellbags' ) => $tel,
+		__( 'Niveau souhaité', 'stellbags' )    => get_the_title( $niveau ),
+		__( 'Session souhaitée', 'stellbags' )  => $session ? get_the_title( $session ) : __( 'Pas encore décidé', 'stellbags' ),
+		__( 'Message', 'stellbags' )            => $message,
+	);
+
+	if ( stellbags_envoyer_demande( 'inscription', $nom, $lignes ) ) {
+		stellbags_resultat( 'inscription', array( 'etat' => 'ok' ) );
+	} else {
+		stellbags_saisies( $valeurs );
+		stellbags_resultat( 'inscription', array( 'etat' => 'echec' ) );
+	}
+}
+
+/**
+ * Reçoit la photo d'inspiration dans un dossier temporaire.
+ * Le type réel du fichier est vérifié, pas seulement son extension.
+ */
+function stellbags_recevoir_photo( &$erreurs ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+
+	$fichier = $_FILES['photo']; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+	if ( ! empty( $fichier['error'] ) ) {
+		$erreurs['photo'] = __( "La photo n'a pas pu être envoyée. Réessayez.", 'stellbags' );
+		return '';
+	}
+	if ( (int) $fichier['size'] > STELLBAGS_TAILLE_MAX ) {
+		$erreurs['photo'] = __( 'La photo ne doit pas dépasser 8 Mo.', 'stellbags' );
+		return '';
+	}
+
+	$controle = wp_check_filetype_and_ext( $fichier['tmp_name'], $fichier['name'] );
+	$acceptes = array( 'image/jpeg', 'image/png', 'image/webp' );
+	if ( empty( $controle['type'] ) || ! in_array( $controle['type'], $acceptes, true ) ) {
+		$erreurs['photo'] = __( 'La photo doit être au format JPEG, PNG ou WebP.', 'stellbags' );
+		return '';
+	}
+
+	add_filter( 'upload_dir', 'stellbags_dossier_temporaire' );
+	$depose = wp_handle_upload(
+		$fichier,
+		array(
+			'test_form' => false,
+			'mimes'     => array( 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp' ),
+		)
+	);
+	remove_filter( 'upload_dir', 'stellbags_dossier_temporaire' );
+
+	if ( isset( $depose['error'] ) || empty( $depose['file'] ) ) {
+		$erreurs['photo'] = __( "La photo n'a pas pu être envoyée. Réessayez.", 'stellbags' );
+		return '';
+	}
+
+	return $depose['file'];
+}
+
+/** Dossier temporaire des photos d'inspiration, vidé après chaque envoi. */
+function stellbags_dossier_temporaire( $dossiers ) {
+	$dossiers['subdir'] = '/stb-temp';
+	$dossiers['path']   = $dossiers['basedir'] . $dossiers['subdir'];
+	$dossiers['url']    = $dossiers['baseurl'] . $dossiers['subdir'];
+	return $dossiers;
+}

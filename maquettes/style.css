@@ -660,3 +660,33 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
   .stb-catalogue { display: grid; grid-template-columns: 260px 1fr; gap: var(--stb-e6); align-items: start; }
   .stb-pied__colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--stb-e6); }
 }
+
+/* 21. Maquettes uniquement ------------------------------------------------
+   Cette section n'est pas reportée dans le thème : elle habille ce qui
+   n'existe que dans les maquettes statiques. */
+
+/* Une page de catalogue unique : les liens de pagination suivants sont inertes,
+   et le montrent, plutôt que de ramener la visiteuse sur la même page. */
+.stb-inactif {
+  color: var(--stb-texte-doux);
+  border-bottom: 1px dashed var(--stb-bordure);
+  cursor: not-allowed;
+}
+.stb-pied li .stb-inactif { display: inline-block; min-height: 44px; line-height: 44px; }
+
+.stb-pagination__inactif {
+  color: var(--stb-texte-doux);
+  background: var(--stb-creme);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.stb-note-maquette {
+  font-size: 0.875rem;
+  color: var(--stb-texte-doux);
+  background: #FFF4D6;
+  border: 1px dashed var(--stb-dore);
+  border-radius: var(--stb-r1);
+  padding: var(--stb-e3);
+  margin: var(--stb-e3) 0 0;
+}

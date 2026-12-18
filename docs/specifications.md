@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
-- **Version** : 0.3
-- **Dernière mise à jour** : 18/12/2026 (retouches R1 à R7 de la revue de la direction de projet)
+- **Version** : 0.4
+- **Dernière mise à jour** : 18/12/2026 (retouches R1 à R7, puis réponses de la direction de projet sur Q3 et Q4)
 - **Statut** : rédigé
 - **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
@@ -495,7 +495,7 @@ Valeurs de la colonne « Obligatoire » [A] :
 | Montant | Nombre entier en FCFA, supérieur à 0 | Oui | [C]. Autre devise : Q22. |
 | Description | Texte long | Attendu | [C]. |
 | Dimensions | Texte court | Attendu | [C]. Unité : centimètres [A]. Texte libre, car un collier ne se mesure pas comme un sac. |
-| Couleurs disponibles | Choix multiple dans une liste | Attendu | [C]. Sert au filtre. Liste : Q6. Sans couleur, le produit n'apparaît pas dans un filtre couleur. |
+| Couleur | Choix dans une liste | Attendu | [C]. Sert au filtre. Liste : Q6. **Une couleur par produit** depuis la décision du 18/12 sur Q4 : un modèle décliné en trois couleurs donne trois produits. Sans couleur, le produit n'apparaît pas dans un filtre couleur. |
 | Délai de fabrication | Texte court | Attendu | [C]. Exemple de forme : `DEMO : X jours`. |
 | Personnalisable | Oui ou non | Attendu | [C]. « Non » par défaut [A]. |
 | Épuisé | Oui ou non | Attendu | [C]. « Non » par défaut [A]. Saisi à la main, sans quantité. |
@@ -732,8 +732,8 @@ mais ne vaut pas validation.
 |---|---|---|
 | Q1 | Le CDC ne donne aucun slug. Ceux de la section 3 conviennent-ils ? Les changer après la mise en ligne casserait les liens partagés. | Slugs de la section 3 |
 | Q2 | La fiche demande référence, description, délai et « personnalisable », mais la liste que la cliente fournira ne contient que nom, prix, dimensions et couleurs. Qui crée les références, et sous quelle forme ? | Référence saisie à la main, unique |
-| Q3 | « 40 à 60 » désigne des **photos**. À 3 à 6 photos par fiche, cela ne couvre que 7 à 20 produits environ. Est-ce le nombre voulu, ou s'agit-il de 40 à 60 produits ? | Pagination par 12, valable dans les deux cas |
-| Q4 | Un produit peut-il être dans plusieurs catégories ? La mariée cherche « un sac et des bijoux assortis », mais les bijoux sont classés dans Accessoires, pas dans Cérémonie. | Une seule catégorie par produit |
+| Q3 | **Tranchée le 18/12/2026 : 40 à 60 PRODUITS**, et non 40 à 60 photos. À 3 à 6 photos chacun, cela représente 120 à 360 photos à fournir, bien plus que ce que la liste de la cliente laissait croire. Le catalogue fait donc 4 à 5 pages de 12. | Décision appliquée |
+| Q4 | **Tranchée le 18/12/2026.** La question posée par la cliente n'était pas celle de deux catégories, mais celle des **coloris** : un même modèle de sac décliné en plusieurs couleurs. Décision : **un produit par coloris**, et une seule catégorie par produit. Un produit à plusieurs couleurs rendrait le filtre menteur, puisque la photo affichée ne correspondrait pas à la couleur choisie. Un bouton « Dupliquer » dans l'administration évite à la gérante de ressaisir une fiche entière. | Décision appliquée |
 | Q5 | Le message type dit « le sac [nom] », ce qui est faux pour un porte-clés ou un collier. Autre risque : « le sac Sac… » si le nom commence par « Sac ». Enfin, « intéressée » suppose une femme. Quels textes retenir ? | RG-11 et RG-12 ; éviter « Sac » en tête du nom |
 | Q6 | Quelle est la liste des couleurs du filtre ? Le CDC ne la donne pas. Faut-il grouper les nuances (blanc, ivoire, nacré) ? | Liste gérée par la gérante ; couleurs `DEMO` |
 | Q7 | Le CDC demande « épuisé », alors que le projet exclut la gestion de stock. Une mention manuelle suffit-elle ? Peut-on encore demander un produit épuisé, par exemple pour le refaire ? | Mention manuelle, bouton WhatsApp actif |
@@ -768,6 +768,6 @@ mais ne vaut pas validation.
 | Q26 | À COMPLÉTER : adresses des comptes Facebook, Instagram et TikTok, « selon mes comptes ». |
 | Q27 | À COMPLÉTER : statut et immatriculation de l'entreprise, responsable de publication, hébergeur, durée de conservation des données. Droit applicable, au Cameroun et pour les visiteuses d'Europe : à vérifier par un juriste. |
 | Q28 | À COMPLÉTER : cibles chiffrées des indicateurs et niveau actuel (messages et inscriptions par mois). |
-| Q29 | La liste des produits de démonstration du 7.4 convient-elle, ou la cliente peut-elle fournir quelques vrais produits dès le début ? |
+| Q29 | Les photos réelles arriveront plus tard : on reste sur les produits de démonstration du 7.4 (confirmé le 18/12/2026). La liste de démonstration convient-elle en l'état ? |
 | Q30 | À COMPLÉTER : date de début de S1 et date limite liée à la saison des mariages. Le CDC indique seulement « 8 semaines environ ». |
 | Q31 | Sous quelle forme la cliente recueille-t-elle l'accord des personnes photographiées (écrit, message WhatsApp) ? Cas particulier des enfants à prévoir. |

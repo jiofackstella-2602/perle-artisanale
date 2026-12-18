@@ -4,8 +4,8 @@
 > **contraignants** pour les agents Front-end, Back-end, QA et DevOps. Un agent qui a
 > besoin d'un autre nom le signale, il ne le change pas de son côté.
 
-- **Version** : 0.2
-- **Dernière mise à jour** : 18/12/2026
+- **Version** : 0.3
+- **Dernière mise à jour** : 18/12/2026 (décisions Q3 et Q4 reportées, thème autonome acté)
 - **Statut** : rédigé
 - **Sources** : `CLAUDE.md`, `docs/specifications.md` v0.3, `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`
 - **Dépend de** : `docs/charte.md` v0.2, dont le gabarit d'image est figé. Les cinq tailles
@@ -98,8 +98,8 @@ wordpress/wp-content/themes/stellbags/
 │
 ├── gabarits/                     fragments réutilisables (get_template_part)
 │   ├── carte-produit.php
+│   ├── liste-produits.php        corps commun du catalogue et des catégories
 │   ├── bloc-filtres.php
-│   ├── bloc-whatsapp.php
 │   ├── bloc-produits-similaires.php
 │   ├── formulaire-devis.php
 │   └── formulaire-inscription.php
@@ -172,9 +172,19 @@ refuse ce slug avec un message explicite.
 
 **Catégorie unique par produit** : la taxonomie est hiérarchique, donc WordPress affiche des
 cases à cocher. Le Back-end remplace l'affichage par une **liste déroulante** et ne conserve
-que le premier terme à l'enregistrement, en attendant la réponse à Q4 [S-9.1]. Le jour où la
-cliente autorise plusieurs catégories, il suffit de retirer cette contrainte : rien d'autre
-ne change.
+que le premier terme à l'enregistrement. Décision prise le 18/12/2026 sur Q4 [S-9.1].
+
+**Un produit par coloris** : un même modèle décliné en plusieurs couleurs donne autant de
+produits que de couleurs, chacun avec sa couleur, ses photos, son prix et sa mention
+« épuisé ». L'autre solution, un produit portant plusieurs couleurs, rendrait le filtre
+menteur : une visiteuse qui filtre « ivoire » verrait la photo du modèle doré, et écrirait
+sur WhatsApp pour demander la bonne photo, soit exactement l'aller-retour que le site doit
+supprimer. Pour que la saisie reste tenable, la liste des produits porte une action
+**Dupliquer** : la copie reprend la catégorie, les champs et les photos, laisse la référence
+vide et part en brouillon. La gérante ne change que la couleur, la référence et les photos.
+
+**Volume attendu** : 40 à 60 produits (décision du 18/12/2026 sur Q3), soit 4 à 5 pages de
+12. La pagination ne change pas.
 
 ---
 
@@ -325,6 +335,12 @@ Ce que chaque gabarit reçoit, et sous quel nom. Le Front-end n'invente aucune a
 | `stellbags_galerie( $post_id )` | Tableau d'ID de médias, photo principale en premier | `images.php` |
 | `stellbags_est_visible( $post_id )` | `false` si `stb_masque` vaut `1` | `requetes.php` |
 | `stellbags_reglage( $cle )` | Valeur d'un réglage du site, ou chaîne vide | `reglages.php` |
+| `stellbags_icone_whatsapp( $taille )` | L'icône WhatsApp en SVG, sans fichier à télécharger | `affichage.php` |
+| `stellbags_terme_courant( $taxonomie )` | Le terme de la page en cours, ou null | `affichage.php` |
+
+Il n'y a pas de fragment `bloc-whatsapp.php` : le bouton tient en trois lignes dans chaque
+gabarit, et l'icône est rendue par `stellbags_icone_whatsapp()`. Un fragment de plus aurait
+coûté un fichier sans rien simplifier.
 
 Toutes les sorties sont échappées **dans le gabarit**, jamais dans la fonction, sauf
 `stellbags_lien_whatsapp` qui rend une adresse déjà passée par `esc_url`.
