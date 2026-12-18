@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
 - **Version** : 0.5
-- **Dernière mise à jour** : 19/12/2026 (texte réel de la page « L'atelier » reçu et validé)
+- **Dernière mise à jour** : 19/12/2026 (texte réel de la page « L'atelier », version courte retenue)
 - **Statut** : rédigé
 - **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
@@ -364,21 +364,27 @@ créations portées afin de me projeter.
 **Blocs dans l'ordre** : le texte de l'atelier [C] ; ma photo ; nos engagements (qualité,
 finitions, personnalisation, écoute) [C] ; bouton WhatsApp [A].
 
-**Texte reçu et validé le 19/12/2026 [C].** Quatre paragraphes, fournis tels quels par la
-cliente : l'origine (une passion découverte, atelier **né en 2026 à Yaoundé**), ce qui est
-fabriqué à la main et monté perle après perle sans production en série, le sur-mesure, et la
-transmission par les formations. **Ce texte ne se réécrit pas** : il est repris mot pour mot
-dans la maquette `maquettes/atelier.html` et dans le contenu de départ de la page créé par le
-thème (`inc/setup.php`, fonction `stellbags_contenu_page`). Les blocs « mon histoire » et « le
-savoir-faire » annoncés par le CDC sont couverts par ces quatre paragraphes, sans titres
+**Texte retenu le 19/12/2026 [C], version courte.** Trois paragraphes, fournis tels quels par
+la cliente : l'atelier **fondé à Yaoundé en 2026**, né d'une passion devenue savoir-faire ; le
+montage à la main perle après perle, sans production en série, des pièces uniques ; le
+sur-mesure et la transmission par les formations. Une première version plus longue, à la
+première personne, a été écartée le même jour : trop longue et trop sèche. **Ce texte ne se
+réécrit pas** et la version longue ne revient pas : il est repris mot pour mot dans la maquette
+`maquettes/atelier.html` et dans le contenu de départ de la page créé par le thème
+(`inc/setup.php`, fonction `stellbags_contenu_page`). Les blocs « mon histoire » et « le
+savoir-faire » annoncés par le CDC sont couverts par ces trois paragraphes, sans titres
 intermédiaires : le texte est court et se lit d'une traite sur un téléphone [A].
+
+**Le site parle au nom de l'atelier (« nous »), pas à la première personne [C].** C'est la
+version courte qui fixe ce ton. Tout nouveau texte de page, à commencer par Formation et Sur
+mesure, doit le suivre.
 
 **Date de création de l'atelier : 2026 [C].** À reprendre dans les mentions légales et partout
 où l'ancienneté de l'atelier est citée.
 
 **US-70 — Connaître l'atelier (N1).** En tant que visiteuse de la diaspora, je veux savoir qui
 fabrique les créations afin d'avoir confiance avant de commander à distance.
-- La page affiche les quatre paragraphes fournis par la cliente, sans modification.
+- La page affiche les trois paragraphes fournis par la cliente, sans modification.
 - La page contient la photo de Stella et les quatre engagements cités.
 - Aucun texte `DEMO` ou `À COMPLÉTER` n'est visible en production.
 
@@ -653,7 +659,7 @@ S8. La date de début de S1 est inconnue (Q30).
 | Flyers actuels | Charte graphique | Stella | S1 | À COMPLÉTER : fichiers |
 | Photos des produits, « environ 40 à 60 au départ » | Catalogue, fiches, accueil | Stella | S4 pour un premier lot, S6 pour le reste | À COMPLÉTER : photos (Q3) |
 | Liste des produits : nom, prix, dimensions, couleurs | Fiches | Stella | S4 | À COMPLÉTER : liste |
-| Présentation de l'atelier et histoire | L'atelier | Stella | S6 | **Fourni et validé le 19/12/2026** (quatre paragraphes, repris tels quels ; voir 4.8) |
+| Présentation de l'atelier et histoire | L'atelier | Stella | S6 | **Fourni et validé le 19/12/2026** (version courte, trois paragraphes repris tels quels ; voir 4.8) |
 | Programme et tarifs de la formation | Formation | Stella | S6 | À COMPLÉTER : texte et montants |
 | Numéros, e-mail, liens des réseaux | Contact, pied de page | Stella | S4 | WhatsApp et e-mail connus ; À COMPLÉTER : réseaux et autre téléphone éventuel |
 

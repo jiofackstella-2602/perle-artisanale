@@ -3,7 +3,7 @@
 Thème WordPress **autonome** du site vitrine STELLBAGS. Écrit à la main, sans
 constructeur de pages, sans framework CSS et sans extension de champs.
 
-- Version 0.2.1 — 19/12/2026 (texte réel de la page « L'atelier »)
+- Version 0.2.2 — 19/12/2026 (texte réel de la page « L'atelier », version courte)
 - Référence : `docs/architecture.md` v0.3, `docs/charte.md` v0.2, `docs/specifications.md` v0.4
 - Structure HTML et classes : reprises de `maquettes/`, qui fait foi pour le visuel.
 
@@ -52,8 +52,10 @@ catégories, le rôle « Gérante », et il régénère les adresses.
 - **Un produit masqué** disparaît du catalogue, de l'accueil, des créations
   similaires et du plan de site, et son adresse directe renvoie une 404.
 - **jQuery n'est pas chargé** côté public. À revérifier à chaque extension ajoutée.
-- **Le texte de « L'atelier » est du contenu réel**, fourni et validé par la
-  cliente le 19/12/2026. Il est posé comme contenu de départ de la page à
+- **Le texte de « L'atelier » est du contenu réel**, fourni par la cliente, dans
+  la version courte retenue le 19/12/2026 (trois paragraphes). Une première
+  version plus longue, à la première personne, a été écartée : ne pas y revenir.
+  Le site parle au nom de l'atelier (« nous »). Il est posé comme contenu de départ de la page à
   l'activation du thème (`inc/setup.php`, `stellbags_contenu_page`). Ne pas le
   réécrire, ne pas le confondre avec du texte de démonstration. L'activation
   n'écrase jamais une page déjà remplie dans l'administration : elle ne complète

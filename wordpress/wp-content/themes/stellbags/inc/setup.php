@@ -50,8 +50,10 @@ function stellbags_pages_obligatoires() {
  * Le contenu de départ d'une page, quand il est déjà connu et validé par la cliente.
  * Renvoie une chaîne vide pour les pages dont le texte reste à fournir.
  *
- * CONTENU RÉEL : le texte de « L'atelier » a été fourni et validé par la cliente
- * le 19/12/2026. Ce n'est pas du texte de démonstration : ne pas le réécrire.
+ * CONTENU RÉEL : le texte de « L'atelier » a été fourni par la cliente et la version
+ * courte a été retenue le 19/12/2026. Ce n'est pas du texte de démonstration :
+ * ne pas le réécrire, et ne pas revenir à la version longue de la veille.
+ * Le texte parle au nom de l'atelier (« nous »), pas à la première personne.
  * Les pages Formation et Sur mesure attendent encore leur texte.
  */
 function stellbags_contenu_page( $slug ) {
@@ -60,10 +62,9 @@ function stellbags_contenu_page( $slug ) {
 	}
 
 	$paragraphes = array(
-		__( "Tout est parti d'une passion. J'ai découvert le perlage, je m'y suis attachée, et je me suis dit : pourquoi ne pas essayer ? L'atelier STELLBAGS est né en 2026, ici à Yaoundé.", 'stellbags' ),
-		__( "J'y réalise à la main des sacs en perles, des sacs de cérémonie pour les mariées, des porte-clés et des accessoires. Chaque pièce est montée perle après perle. Rien n'est produit en série, et c'est pour ça qu'aucun sac ne ressemble tout à fait à un autre.", 'stellbags' ),
-		__( "Vous avez une couleur de tenue à assortir, une occasion particulière, une idée en tête ? Je crée sur mesure, avec vous.", 'stellbags' ),
-		__( "Je transmets aussi ce que j'ai appris : mes formations au perlage ouvrent l'atelier à celles qui veulent découvrir la technique, ou en faire leur métier.", 'stellbags' ),
+		__( "STELLBAGS est un atelier de perlage fondé à Yaoundé en 2026, né d'une passion devenue savoir-faire.", 'stellbags' ),
+		__( "Chaque sac, chaque pièce de mariée, chaque accessoire est monté à la main, perle après perle. Pas de production en série : des pièces uniques.", 'stellbags' ),
+		__( "Nous créons sur mesure, et nous transmettons ce métier à travers nos formations au perlage.", 'stellbags' ),
 	);
 
 	$blocs = array();
