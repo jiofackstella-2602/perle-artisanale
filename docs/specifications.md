@@ -440,13 +440,27 @@ maquette `maquettes/realisations.html` et dans le contenu de départ de la page 
 
 | Donnée | Valeur |
 |---|---|
-| Ce que montre la page | Sacs de mariée, pièces de cérémonie, commandes spéciales |
-| Statut des pièces | **Plus disponibles** : elles appartiennent déjà à quelqu'un. La page n'est donc pas un catalogue |
-| Rôle de la page | Inspirer une commande sur mesure |
+| Ce que montre la page | Sacs femme, sacs enfant et homme, porte-clés et accessoires, commandes spéciales |
+| Statut des pièces | **Les articles sont réalisés après confirmation de la commande** |
+| Rôle de la page | **Galerie d'inspiration** : inspirer une commande sur mesure (confirmé par Dakris le 20/12) |
 
-**Le texte dit lui-même que ces créations ne sont plus à vendre [C].** C'est ce qui sépare cette
-page du catalogue, et cela évite à la visiteuse de demander une pièce qui n'existe plus en
-double. À ne pas retirer.
+**Texte remplacé le 20/12/2026, dicté par Dakris, à reconfirmer avec Stella.** L'ancienne
+version disait que ces créations n'étaient plus disponibles parce qu'elles appartenaient déjà
+à quelqu'un : c'était ce qui séparait la page du catalogue. La nouvelle version en fait une
+**galerie d'inspiration** : rien n'y est vendu en direct, mais tout peut être refait sur
+commande. **Dakris l'a confirmé le 20/12 : c'est bien une galerie d'inspiration.**
+
+Conséquences tirées le 20/12 :
+- Le second paragraphe commençait par « **Mais** chacune peut en inspirer une autre » : ce
+  « mais » répondait à la phrase retirée. Il est supprimé, le reste du paragraphe ne change pas.
+- Le texte de partage (meta description et `og:description`) parle maintenant d'une **galerie
+  d'inspiration** et cite les familles de la page, au lieu de « mariages, cérémonies et tenues
+  de tous les jours ».
+- **Le titre « Réalisations » et le slug `realisations` sont conservés** : c'est la rubrique du
+  CDC, elle figure dans les 30 menus et dans les adresses déjà partagées. Le choix du titre est
+  posé à Dakris ; tant qu'il ne tranche pas autrement, on ne renomme rien.
+- Reste l'écart non tranché : les familles citées (sacs femme, sacs enfant et homme, commandes
+  spéciales) **ne sont pas les catégories du catalogue** (Sacs, Porte-clés, Accessoires).
 
 L'encart « Vous voulez la même, à votre façon ? », écrit en dur dans le gabarit, a été retiré :
 le second paragraphe de la cliente dit la même chose. Seul le bouton « Demander une création sur

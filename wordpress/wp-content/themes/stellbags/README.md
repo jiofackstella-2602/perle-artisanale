@@ -105,9 +105,14 @@ catégories, le rôle « Gérante », et il régénère les adresses.
   étaient écrits en dur dans `page-sur-mesure.php` ont été retirés : le texte de
   la cliente les remplace. L'adresse directe `#commandes-en-gros` n'existe donc
   plus ; le bouton de la catégorie Porte-clés mène à `#devis`.
-- **Le texte de « Réalisations » est du contenu réel**, fourni et validé le
-  19/12/2026. Il dit que les créations montrées **ne sont plus disponibles** :
-  c'est ce qui distingue cette page du catalogue, ne pas le retirer. L'encart
+- **Le texte de « Réalisations » a été remplacé le 20/12/2026** par celui que
+  Dakris a dicté. Il ne dit plus que les créations montrées ne sont plus
+  disponibles, mais que **les articles sont réalisés après confirmation de la
+  commande**. La page n'est donc plus un album de pièces vendues : c'est une
+  galerie d'inspiration, **confirmé par Dakris le 20/12**. Le second paragraphe
+  commençait par « Mais chacune peut en inspirer une autre » : ce « mais »
+  répondait à la phrase retirée, il est supprimé. Le titre « Réalisations » et le
+  slug `realisations` ne changent pas. **À faire valider par Stella.** L'encart
   « Vous voulez la même, à votre façon ? » a été retiré du gabarit, le texte de
   la cliente le dit déjà ; seul le bouton vers la demande sur mesure reste.
 - **Titre de la page Formation.** À l'activation, la page est créée sous le titre

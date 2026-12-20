@@ -143,8 +143,11 @@ function stellbags_contenu_page( $slug ) {
 	if ( 'realisations' === $slug ) {
 		return stellbags_blocs(
 			array(
-				array( 'p', "Voici ce qui sort de l'atelier : sacs de mariée, pièces de cérémonie, commandes spéciales. Ces créations ne sont plus disponibles, elles appartiennent déjà à quelqu'un." ),
-				array( 'p', "Mais chacune peut en inspirer une autre. Dites-nous ce qui vous plaît, nous créons la vôtre." ),
+				// Texte remplacé le 20/12/2026 par celui que Dakris a dicté. Cette page est une
+				// galerie d'inspiration, pas un album de pièces vendues : le « Mais » du second
+				// paragraphe répondait à la phrase retirée, il est tombé avec elle.
+				array( 'p', "Voici ce qui sort de l'atelier : sacs femme, sacs enfant et homme, porte-clés et accessoires, commandes spéciales. Les articles sont réalisés après confirmation de la commande." ),
+				array( 'p', "Chacune peut en inspirer une autre. Dites-nous ce qui vous plaît, nous créons la vôtre." ),
 			)
 		);
 	}
