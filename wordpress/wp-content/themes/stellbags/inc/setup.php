@@ -78,7 +78,7 @@ function stellbags_contenu_page( $slug ) {
 					'ul',
 					array(
 						'Durée : un mois, soit 49 heures de pratique',
-						"Format : en présentiel à l'atelier de Yaoundé, en ligne, ou dans votre ville — nous nous déplaçons partout au Cameroun pour les formations de groupe et les formations organisées par une association.",
+						"Format : en présentiel à l'atelier de Yaoundé, en ligne, ou dans votre ville. Nous nous déplaçons partout au Cameroun pour les formations de groupe et celles organisées par une association.",
 						'Groupe : 15 personnes maximum, pour que chacune soit suivie',
 					),
 				),
@@ -97,8 +97,18 @@ function stellbags_contenu_page( $slug ) {
 				array( 'h2', 'Comment se passe la formation en ligne' ),
 				array( 'p', "Les séances se font en appel vidéo ou en appel WhatsApp, seule ou en petit groupe, 15 personnes au maximum. Nous vous montrons la technique, vous repartez avec un travail à faire, et nous nous retrouvons quelques jours plus tard. Entre deux séances, vous pouvez nous écrire dès que vous bloquez : nous débloquons ensemble." ),
 				array( 'h2', 'Associations et groupes' ),
-				array( 'p', "Nous accueillons jusqu'à 50 personnes pour les formations organisées par une association ou financées par un don. Écrivez-nous pour construire le programme ensemble." ),
-				array( 'p', "Pour une session organisée hors de Yaoundé par une association, les conditions de déplacement sont convenues ensemble." ),
+				// Version B, choisie par Dakris le 20/12/2026. Texte de l'équipe, pas de la
+				// cliente : à faire valider par Stella.
+				array( 'p', "Les associations et les groupes peuvent réunir jusqu'à 50 personnes, contre 15 pour une formation ordinaire. Cela vaut aussi pour une formation financée par un don. Nous construisons le programme avec vous." ),
+				array(
+					'ul',
+					array(
+						"<strong>Nombre</strong> : jusqu'à 50 participantes",
+						"<strong>Lieu</strong> : chez vous, partout au Cameroun, ou à l'atelier de Yaoundé",
+						"<strong>Déplacement</strong> : quand c'est vous qui organisez, le déplacement, le logement et les repas sont à votre charge ; nous en convenons ensemble",
+					),
+				),
+				array( 'p', "Écrivez-nous pour en parler." ),
 				array( 'h2', "S'inscrire" ),
 				array( 'p', "Écrivez-nous sur WhatsApp pour connaître les prochaines dates et réserver votre place." ),
 			)
