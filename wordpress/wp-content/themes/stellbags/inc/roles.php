@@ -26,8 +26,6 @@ function stellbags_capacites_contenu() {
 		'delete_private_produits'   => true,
 		'create_produits'           => true,
 		'assign_categories_produit' => true,
-		'manage_couleurs'           => true,
-		'assign_couleurs'           => true,
 		'manage_stellbags'          => true,
 		// Pour modifier les pages de contenu : atelier, contact, mentions légales.
 		'edit_pages'                => true,

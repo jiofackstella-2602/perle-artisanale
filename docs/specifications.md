@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
-- **Version** : 0.9
-- **Dernière mise à jour** : 19/12/2026 (textes réels de toutes les pages, en-tête collé, « Accueil » dans le menu)
+- **Version** : 1.0
+- **Dernière mise à jour** : 20/12/2026 (catégorie Cérémonie retirée, filtre et taxonomie couleur retirés)
 - **Statut** : rédigé
 - **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
@@ -83,7 +83,7 @@ fait « le point le plus important de tout ce cahier des charges » [C].
 |---|---|---|---|
 | 1. Accueil | Grande photo, slogan, 4 gammes, nouveautés | Touche une gamme | Catalogue ouvert sur cette catégorie |
 | 1 bis. Accueil | Nouveautés | Touche un produit | Fiche produit, sans passer par le catalogue |
-| 2. Catalogue | Grille de produits, filtres catégorie et couleur | Filtre, puis touche une carte | Fiche produit |
+| 2. Catalogue | Grille de produits, filtre par catégorie | Filtre, puis touche une carte | Fiche produit |
 | 3. Fiche produit | Photos, prix, délai, détails | Touche « Commander sur WhatsApp » | WhatsApp s'ouvre |
 | 4. WhatsApp | Message déjà écrit (nom, référence) | Envoie le message | La conversation commence avec l'atelier |
 
@@ -123,8 +123,7 @@ n'en donne aucun : à valider avant mise en ligne (Q1).**
 
 | Catégorie | Slug [A] | Contenu d'après le CDC |
 |---|---|---|
-| Sacs | `sacs` | Sacs à main, sacs seau à cordon, sacs carrés |
-| Cérémonie | `ceremonie` | Sacs de mariée et de cérémonie, blancs et ivoire, finitions dorées |
+| Sacs | `sacs` | Sacs à main, sacs seau à cordon, sacs carrés, **et les sacs de mariée et de cérémonie** (depuis le 20/12/2026) |
 | Porte-clés | `porte-cles` | Cœurs, oursons, formes sur mesure |
 | Accessoires | `accessoires` | Colliers multi-rangs, bracelets, bijoux de tête |
 
@@ -175,7 +174,7 @@ rubrique en un clic.
 **US-02 — WhatsApp flottant (N1).** En tant que visiteuse, je veux joindre l'atelier depuis
 n'importe quelle page afin de poser ma question sans chercher.
 - Le bouton est visible en bas à droite sur toutes les pages, 404 et pages légales comprises, et reste visible au défilement.
-- Il ouvre une conversation avec le +237 6 81 70 11 56.
+- Il ouvre une conversation avec le (+237) 681 70 11 56.
 - Sa zone cliquable fait au moins 44 × 44 px et il porte un nom lisible par un lecteur d'écran.
 - Il ne recouvre ni le bouton « Commander sur WhatsApp », ni un bouton d'envoi de formulaire, une fois la page défilée jusqu'à eux.
 
@@ -197,7 +196,7 @@ veux être réorientée afin de poursuivre ma visite.
 | # | Bloc | Contenu | Appel à l'action |
 |---|---|---|---|
 | 1 | Ouverture | Une grande photo forte et le slogan (Q16) | Voir les créations |
-| 2 | Les 4 gammes | Sacs, Cérémonie, Porte-clés, Accessoires | Ouvrir la catégorie |
+| 2 | Les 3 gammes | Sacs, Porte-clés, Accessoires | Ouvrir la catégorie |
 | 3 | Dernières nouveautés | Produits les plus récents | Ouvrir la fiche |
 | 4 | Encart formation | Présentation courte | Voir la formation |
 | 5 | Avis clientes | **N2** : absent en N1 (Q10) | Aucun |
@@ -228,9 +227,9 @@ accès à la formation depuis l'accueil afin de ne pas la manquer.
 **Blocs dans l'ordre** [A] : titre et introduction courte ; filtres ; nombre de résultats ;
 grille de produits ; pagination ; rappel du sur-mesure avec lien vers Sur mesure.
 
-**Page de la catégorie Cérémonie** : elle répond à la « page dédiée cérémonie » du CDC. Elle
-ajoute au-dessus de la grille un texte sur la personnalisation et les délais, et un lien vers le
-formulaire de devis [A] (Q11).
+**Page de la catégorie Sacs** : depuis la suppression de Cérémonie le 20/12/2026, c'est elle
+qui répond à la « page dédiée cérémonie » du CDC. Elle ajoute au-dessus de la grille un texte
+sur la personnalisation et les délais, et un lien vers le formulaire de devis [A] (Q11).
 
 **US-20 — Parcourir le catalogue (N1).** En tant que visiteuse, je veux voir toutes les
 créations dans une grille afin de choisir sans demander de photos.
@@ -240,11 +239,11 @@ créations dans une grille afin de choisir sans demander de photos.
 - Au-delà de 12 produits, la suite est accessible par une pagination [A].
 - Les produits masqués n'apparaissent pas.
 
-**US-21 — Filtrer (N1).** En tant que visiteuse, je veux filtrer par catégorie et par couleur
-afin de trouver plus vite.
-- Les filtres proposent les quatre catégories et la liste des couleurs utilisées par au moins un produit visible.
-- Les deux filtres se combinent : seuls les produits répondant aux deux critères s'affichent.
-- On choisit une catégorie et une couleur à la fois au maximum [A].
+**US-21 — Filtrer (N1).** En tant que visiteuse, je veux filtrer par catégorie afin de trouver
+plus vite. *Le filtre par couleur a été retiré le 20/12/2026 à la demande de Dakris, avec la
+taxonomie « couleur ».*
+- Le filtre propose les trois catégories.
+- On choisit une catégorie à la fois au maximum [A].
 - Le filtre actif est visible et peut être retiré en une touche.
 - Une vue filtrée a sa propre adresse : la rouvrir dans un autre navigateur donne le même résultat.
 - Les filtres restent utilisables si le JavaScript est désactivé.
@@ -615,7 +614,7 @@ Valeurs de la colonne « Obligatoire » [A] :
 | Montant | Nombre entier en FCFA, supérieur à 0 | Oui | [C]. Autre devise : Q22. |
 | Description | Texte long | Attendu | [C]. |
 | Dimensions | Texte court | Attendu | [C]. Unité : centimètres [A]. Texte libre, car un collier ne se mesure pas comme un sac. |
-| Couleur | Choix dans une liste | Attendu | [C]. Sert au filtre. Liste : Q6. **Une couleur par produit** depuis la décision du 18/12 sur Q4 : un modèle décliné en trois couleurs donne trois produits. Sans couleur, le produit n'apparaît pas dans un filtre couleur. |
+| ~~Couleur~~ | — | — | **Champ retiré le 20/12/2026** avec la taxonomie « couleur » et son filtre. Un modèle décliné en plusieurs coloris peut toujours donner plusieurs produits, mais ce n'est plus obligatoire. |
 | Délai de fabrication | Texte court | Attendu | [C]. Exemple de forme : `DEMO : X jours`. |
 | Personnalisable | Oui ou non | Attendu | [C]. « Non » par défaut [A]. |
 | Épuisé | Oui ou non | Attendu | [C]. « Non » par défaut [A]. Saisi à la main, sans quantité. |
@@ -650,7 +649,7 @@ Les huit champs sont ceux du CDC. Leur caractère obligatoire est un choix [A] (
 |---|---|---|---|
 | Nom | Texte court | Oui | Non vide, 100 caractères au maximum |
 | Téléphone WhatsApp | Téléphone | Oui | 8 à 15 chiffres ; `+`, espaces et tirets acceptés ; numéros étrangers acceptés |
-| Type de produit | Liste | Oui | Les 4 catégories et « Autre » [A] |
+| Type de produit | Liste | Oui | Les 3 catégories et « Autre » [A] |
 | Couleurs | Texte court | Non | 200 caractères au maximum |
 | Quantité | Nombre entier | Oui | 1 ou plus ; 1 par défaut |
 | Date de l'événement | Date | Non | Aujourd'hui ou plus tard |
@@ -682,7 +681,7 @@ Texte, prénom, ville : tous obligatoires [C].
 
 ### 6.1 Catalogue et prix
 
-- **RG-01** — Quatre catégories exactement : Sacs, Cérémonie, Porte-clés, Accessoires [C].
+- **RG-01** — Trois catégories exactement : Sacs, Porte-clés, Accessoires [A]. Le CDC en prévoyait quatre ; **Cérémonie a été retirée le 20/12/2026 à la demande de Dakris**, les sacs de mariée sont rangés dans Sacs.
 - **RG-02** — Un produit masqué n'est visible nulle part sur le site public [C].
 - **RG-03** — « Épuisé » est une mention posée à la main. Le site ne compte aucune quantité [C] [P].
 - **RG-04** — Le prix s'affiche en FCFA, sans décimale, avec une espace insécable entre les milliers et avant « FCFA », précédé de « À partir de » si ce mode est choisi.
@@ -691,8 +690,8 @@ Texte, prénom, ville : tous obligatoires [C].
 
 ### 6.2 Message WhatsApp
 
-- **RG-10** — Numéro unique : +237 6 81 70 11 56, soit `https://wa.me/237681701156` [C] [P].
-- **RG-11** — Catégories Sacs et Cérémonie, texte exact de la cliente [C] : « Bonjour STELLBAGS, je suis intéressée par le sac [nom] (réf. [X]) vu sur le site. »
+- **RG-10** — Numéro unique : (+237) 681 70 11 56, soit `https://wa.me/237681701156` [C] [P].
+- **RG-11** — Catégorie Sacs, texte exact de la cliente [C] : « Bonjour STELLBAGS, je suis intéressée par le sac [nom] (réf. [X]) vu sur le site. »
 - **RG-12** — Catégories Porte-clés et Accessoires, « le sac » serait faux. Texte provisoire [A] (Q5) : « Bonjour STELLBAGS, je suis intéressée par la création [nom] (réf. [X]) vue sur le site. »
 - **RG-13** — Si la référence manque, la parenthèse entière est retirée ; le message ne contient jamais « réf. » seul [A].
 - **RG-14** — Bouton flottant, message général provisoire [A] : « Bonjour STELLBAGS, je vous écris depuis le site. »
@@ -771,9 +770,8 @@ S8. La date de début de S1 est inconnue (Q30).
 | Contenu | Où il sert | Fourni par | Échéance [A] |
 |---|---|---|---|
 | Référence, description, délai, caractère personnalisable de chaque produit (Q2) | Fiches | Stella | S4 |
-| Liste des couleurs (Q6) | Filtre, fiches | Stella | S4 |
 | Grande photo d'ouverture | Accueil | Stella, choix avec le design | S2 |
-| Texte sur la personnalisation et les délais de cérémonie | Catégorie Cérémonie | Stella | S6 |
+| Texte sur la personnalisation et les délais de cérémonie | Catégorie Sacs | Stella | S6 |
 | ~~Textes d'introduction de Sur mesure, Formation et Réalisations~~ | Pages concernées | Stella | **Tous fournis le 19/12/2026** |
 | ~~Durée, matériel fourni et dates des sessions~~ | Formation | Stella | **Fourni le 19/12** : un mois / 49 heures, matériel compris. Pas de dates sur la page, par choix |
 | Photos de créations portées, avec accord des personnes | Réalisations | Stella | S6 |
@@ -796,13 +794,13 @@ S8. La date de début de S1 est inconnue (Q30).
 
 En attendant la liste de la cliente, 14 produits génériques permettent de tester tous les cas.
 Leurs noms suivent le modèle `DEMO <Catégorie> NN` et leurs références `DEMO-01` à `DEMO-14`.
-Exemples : `DEMO Sac 01`, `DEMO Ceremonie 07`, `DEMO Porte-cles 10`, `DEMO Accessoire 14`. Tous
+Exemples : `DEMO Sac 01`, `DEMO Sac de mariée 07`, `DEMO Porte-clés 10`, `DEMO Accessoire 14`. Tous
 affichent le montant fictif de 99 999 FCFA, sans rapport avec les prix réels.
 
 | Références | Catégorie | Cas à tester |
 |---|---|---|
 | DEMO-01 à DEMO-06 | Sacs | Complets ; 02 « à partir de » ; 03 épuisé ; 04 masqué ; 05 avec 6 photos ; 06 avec un nom très long |
-| DEMO-07 à DEMO-09 | Cérémonie | Complets et personnalisables ; 08 avec une seule photo |
+| DEMO-07 à DEMO-09 | Sacs (sacs de mariée) | Complets et personnalisables ; 08 avec une seule photo |
 | DEMO-10 à DEMO-13 | Porte-clés | Complets ; 11 sans champ facultatif ; 12 avec accents, apostrophe et `&` dans le nom ; 13 sans photo (photo retirée après publication) |
 | DEMO-14 | Accessoires | Seul de sa catégorie : aucun produit similaire |
 
@@ -855,7 +853,7 @@ mais ne vaut pas validation.
 | Q3 | **Tranchée le 18/12/2026 : 40 à 60 PRODUITS**, et non 40 à 60 photos. À 3 à 6 photos chacun, cela représente 120 à 360 photos à fournir, bien plus que ce que la liste de la cliente laissait croire. Le catalogue fait donc 4 à 5 pages de 12. | Décision appliquée |
 | Q4 | **Tranchée le 18/12/2026.** La question posée par la cliente n'était pas celle de deux catégories, mais celle des **coloris** : un même modèle de sac décliné en plusieurs couleurs. Décision : **un produit par coloris**, et une seule catégorie par produit. Un produit à plusieurs couleurs rendrait le filtre menteur, puisque la photo affichée ne correspondrait pas à la couleur choisie. Un bouton « Dupliquer » dans l'administration évite à la gérante de ressaisir une fiche entière. | Décision appliquée |
 | Q5 | Le message type dit « le sac [nom] », ce qui est faux pour un porte-clés ou un collier. Autre risque : « le sac Sac… » si le nom commence par « Sac ». Enfin, « intéressée » suppose une femme. Quels textes retenir ? | RG-11 et RG-12 ; éviter « Sac » en tête du nom |
-| Q6 | Quelle est la liste des couleurs du filtre ? Le CDC ne la donne pas. Faut-il grouper les nuances (blanc, ivoire, nacré) ? | Liste gérée par la gérante ; couleurs `DEMO` |
+| Q6 | ~~Liste des couleurs du filtre~~ **Close le 20/12/2026** : le filtre par couleur et la taxonomie ont été retirés à la demande de Dakris. Plus de liste à fournir. | Sans objet |
 | Q7 | Le CDC demande « épuisé », alors que le projet exclut la gestion de stock. Une mention manuelle suffit-elle ? Peut-on encore demander un produit épuisé, par exemple pour le refaire ? | Mention manuelle, bouton WhatsApp actif |
 | Q8 | Quels champs pour l'inscription à la formation ? Le CDC ne les détaille pas. Faut-il limiter les places ou signaler une session complète ? | Champs du 5.5, sans gestion des places |
 | Q9 | Quelle taille et combien de photos d'inspiration ? Faut-il garder sur le site une copie des demandes, au cas où un e-mail se perdrait, et combien de temps ? Le projet prévoit l'envoi par e-mail uniquement. | 1 photo, 8 Mo, aucune copie conservée sur le site |

@@ -31,8 +31,7 @@ function stellbags_requetes( $query ) {
 	}
 
 	$est_catalogue = $query->is_post_type_archive( 'produit' )
-		|| $query->is_tax( 'categorie-produit' )
-		|| $query->is_tax( 'couleur' );
+		|| $query->is_tax( 'categorie-produit' );
 
 	if ( ! $est_catalogue ) {
 		return;
@@ -43,13 +42,6 @@ function stellbags_requetes( $query ) {
 	$query->set( 'orderby', 'date' );      // Du plus récent au plus ancien.
 	$query->set( 'order', 'DESC' );
 	$query->set( 'meta_query', stellbags_condition_visible() );
-
-	// Le filtre couleur n'accepte qu'une valeur : une valeur inconnue est ignorée
-	// et la page affiche le catalogue complet (architecture section 5).
-	$couleur = $query->get( 'couleur' );
-	if ( $couleur && ! term_exists( $couleur, 'couleur' ) ) {
-		$query->set( 'couleur', '' );
-	}
 }
 add_action( 'pre_get_posts', 'stellbags_requetes' );
 
@@ -135,11 +127,6 @@ function stellbags_sessions_a_venir() {
 	);
 }
 
-/** Les couleurs portées par au moins un produit visible (US-21). */
-function stellbags_couleurs_du_filtre() {
-	$termes = get_terms( array( 'taxonomy' => 'couleur', 'hide_empty' => true ) );
-	return is_wp_error( $termes ) ? array() : $termes;
-}
 
 /**
  * Vide le cache de pages dès qu'un contenu change, pour tenir le délai de

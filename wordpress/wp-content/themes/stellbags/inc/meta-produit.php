@@ -268,9 +268,9 @@ add_action( 'admin_notices', 'stellbags_avertir_photos' );
 /* ---------------------------------------------------------------------------
  * Dupliquer un produit.
  * Décision de Dakris du 18/12/2026 : un même modèle décliné en plusieurs
- * couleurs donne un produit par coloris, pas un produit à plusieurs couleurs.
- * La duplication évite à la gérante de ressaisir douze champs pour changer
- * une couleur, une référence et des photos.
+ * coloris donne un produit par coloris. Le classement par couleur a disparu le
+ * 20/12/2026, mais la duplication reste utile : elle évite à la gérante de
+ * ressaisir douze champs pour changer un nom, une référence et des photos.
  * ------------------------------------------------------------------------- */
 
 /** Ajoute le lien « Dupliquer » dans la liste des produits. */
@@ -293,8 +293,7 @@ add_filter( 'post_row_actions', 'stellbags_lien_dupliquer', 10, 2 );
 
 /**
  * Crée la copie : même catégorie, mêmes champs, mêmes photos.
- * La référence n'est pas copiée, puisqu'elle doit rester unique, et la couleur
- * non plus, puisque c'est elle qu'on vient changer.
+ * La référence n'est pas copiée, puisqu'elle doit rester unique.
  * La copie part en brouillon : elle ne peut pas partir en ligne par accident.
  */
 function stellbags_dupliquer_produit() {
@@ -338,7 +337,7 @@ function stellbags_dupliquer_produit() {
 		}
 	}
 
-	// Même catégorie. La couleur n'est pas reprise : c'est ce qu'on vient changer.
+	// Même catégorie que l'original.
 	$categories = wp_get_object_terms( $post_id, 'categorie-produit', array( 'fields' => 'ids' ) );
 	if ( ! is_wp_error( $categories ) && $categories ) {
 		wp_set_object_terms( $copie_id, $categories, 'categorie-produit', false );
@@ -361,7 +360,7 @@ function stellbags_message_duplication() {
 		return;
 	}
 	echo '<div class="notice notice-info"><p>' .
-		esc_html__( 'Copie créée, en brouillon. Changez la couleur, la référence et les photos, puis publiez.', 'stellbags' ) .
+		esc_html__( 'Copie créée, en brouillon. Changez le nom, la référence et les photos, puis publiez.', 'stellbags' ) .
 		'</p></div>';
 }
 add_action( 'admin_notices', 'stellbags_message_duplication' );

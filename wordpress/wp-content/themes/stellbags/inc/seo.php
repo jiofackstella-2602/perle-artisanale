@@ -112,10 +112,5 @@ function stellbags_balises_tete() {
 	printf( '<meta property="og:locale" content="fr_FR">' . "\n" );
 	printf( '<meta name="twitter:card" content="summary_large_image">' . "\n" );
 
-	// Une vue filtrée n'est pas une page à indexer : elle pointe vers le catalogue.
-	if ( is_post_type_archive( 'produit' ) && get_query_var( 'couleur' ) ) {
-		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( stellbags_lien_catalogue() ) );
-		printf( '<meta name="robots" content="noindex,follow">' . "\n" );
-	}
 }
 add_action( 'wp_head', 'stellbags_balises_tete', 1 );

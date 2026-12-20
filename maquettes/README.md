@@ -19,7 +19,7 @@ de référence du projet.
 |---|---|
 | `index.html` | Accueil : ouverture, 4 gammes, nouveautés, encart formation |
 | `creations.html` | Catalogue complet, filtres, pagination à 12 produits |
-| `creations-sacs.html`, `creations-ceremonie.html`, `creations-porte-cles.html`, `creations-accessoires.html` | Les quatre pages de catégorie. Cérémonie porte en plus le texte personnalisation et délais |
+| `creations-sacs.html`, `creations-porte-cles.html`, `creations-accessoires.html` | Les trois pages de catégorie. Sacs porte en plus le texte personnalisation et délais, et les sacs de mariée depuis le 20/12/2026 |
 | `creations-aucun-resultat.html` | Filtre sans résultat : texte T2 et portes de sortie |
 | `produit.html` | Fiche complète (DEMO-01) |
 | `produit-demo-02.html` | Prix « à partir de » |

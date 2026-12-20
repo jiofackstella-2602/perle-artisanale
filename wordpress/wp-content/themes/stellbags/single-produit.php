@@ -19,7 +19,6 @@ while ( have_posts() ) :
 	$stb_reference = (string) get_post_meta( $stb_id, 'stb_reference', true );
 	$stb_dimensions= (string) get_post_meta( $stb_id, 'stb_dimensions', true );
 	$stb_delai     = (string) get_post_meta( $stb_id, 'stb_delai', true );
-	$stb_couleurs  = stellbags_couleurs_du_produit( $stb_id );
 
 	stellbags_ariane(
 		array_filter(
@@ -99,9 +98,6 @@ while ( have_posts() ) :
 				<?php // Un champ vide ne laisse ni libellé seul, ni ligne vide (US-31). ?>
 				<table class="stb-tableau">
 					<tbody>
-						<?php if ( '' !== $stb_couleurs ) : ?>
-							<tr><th scope="row"><?php esc_html_e( 'Couleurs disponibles', 'stellbags' ); ?></th><td><?php echo esc_html( $stb_couleurs ); ?></td></tr>
-						<?php endif; ?>
 						<?php if ( '' !== $stb_dimensions ) : ?>
 							<tr><th scope="row"><?php esc_html_e( 'Dimensions', 'stellbags' ); ?></th><td><?php echo esc_html( $stb_dimensions ); ?></td></tr>
 						<?php endif; ?>

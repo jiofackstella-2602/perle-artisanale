@@ -69,14 +69,6 @@ function stellbags_categorie_du_produit( $post_id ) {
 	return $termes[0];
 }
 
-/** Les couleurs d'un produit, en texte, ou chaîne vide. */
-function stellbags_couleurs_du_produit( $post_id ) {
-	$termes = wp_get_object_terms( $post_id, 'couleur', array( 'fields' => 'names' ) );
-	if ( is_wp_error( $termes ) || empty( $termes ) ) {
-		return '';
-	}
-	return implode( ', ', $termes );
-}
 
 /** L'adresse d'une page du site par son slug. */
 function stellbags_lien_page( $slug ) {
@@ -128,7 +120,7 @@ function stellbags_menu_principal() {
 		// « Accueil » en premier, demandé le 19/12/2026 : le logo mène déjà à
 		// l'accueil, mais toutes les visiteuses ne connaissent pas cette convention.
 		array( 'nom' => __( 'Accueil', 'stellbags' ),     'url' => home_url( '/' ),                       'actif' => is_front_page() ),
-		array( 'nom' => __( 'Créations', 'stellbags' ),   'url' => stellbags_lien_catalogue(),            'actif' => is_post_type_archive( 'produit' ) || is_singular( 'produit' ) || is_tax( array( 'categorie-produit', 'couleur' ) ) ),
+		array( 'nom' => __( 'Créations', 'stellbags' ),   'url' => stellbags_lien_catalogue(),            'actif' => is_post_type_archive( 'produit' ) || is_singular( 'produit' ) || is_tax( 'categorie-produit' ) ),
 		array( 'nom' => __( 'Sur mesure', 'stellbags' ),  'url' => stellbags_lien_page( 'sur-mesure' ),   'actif' => is_page( 'sur-mesure' ) ),
 		array( 'nom' => __( 'Formation', 'stellbags' ),   'url' => stellbags_lien_page( 'formation' ),    'actif' => is_page( 'formation' ) ),
 		array( 'nom' => __( 'Réalisations', 'stellbags' ),'url' => stellbags_lien_page( 'realisations' ), 'actif' => is_page( 'realisations' ) ),

@@ -16,8 +16,9 @@ function stellbags_numero_whatsapp() {
 
 /**
  * Le message d'un produit.
- * « le sac » pour les catégories Sacs et Cérémonie, « la création » pour les
- * porte-clés et les accessoires : « le sac » serait faux (RG-11, RG-12, Q5).
+ * « le sac » pour la catégorie Sacs, « la création » pour les porte-clés et les
+ * accessoires : « le sac » serait faux (RG-11, RG-12, Q5). Depuis le 20/12/2026
+ * les sacs de mariée sont dans « Sacs », la catégorie Cérémonie ayant disparu.
  * Référence absente : la parenthèse entière disparaît (RG-13).
  */
 function stellbags_message_produit( $post_id ) {
@@ -28,7 +29,7 @@ function stellbags_message_produit( $post_id ) {
 
 	$categories = wp_get_object_terms( $post_id, 'categorie-produit', array( 'fields' => 'slugs' ) );
 	$slug       = ( ! is_wp_error( $categories ) && ! empty( $categories ) ) ? $categories[0] : '';
-	$est_sac    = in_array( $slug, array( 'sacs', 'ceremonie' ), true );
+	$est_sac    = ( 'sacs' === $slug );
 
 	$parenthese = ( '' !== $reference ) ? sprintf( ' (réf. %s)', $reference ) : '';
 

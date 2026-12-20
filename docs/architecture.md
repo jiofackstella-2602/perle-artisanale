@@ -4,8 +4,8 @@
 > **contraignants** pour les agents Front-end, Back-end, QA et DevOps. Un agent qui a
 > besoin d'un autre nom le signale, il ne le change pas de son côté.
 
-- **Version** : 0.3
-- **Dernière mise à jour** : 18/12/2026 (décisions Q3 et Q4 reportées, thème autonome acté)
+- **Version** : 0.4
+- **Dernière mise à jour** : 20/12/2026 (catégorie Cérémonie et taxonomie couleur retirées)
 - **Statut** : rédigé
 - **Sources** : `CLAUDE.md`, `docs/specifications.md` v0.3, `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`
 - **Dépend de** : `docs/charte.md` v0.2, dont le gabarit d'image est figé. Les cinq tailles
@@ -83,7 +83,7 @@ wordpress/wp-content/themes/stellbags/
 │   ├── affichage.php             fonctions d'aide des gabarits (prix, champs)
 │   ├── assets.php                chargement des styles et scripts
 │   ├── post-types.php            CPT produit, formation, session, realisation
-│   ├── taxonomies.php            catégorie de produit, couleur
+│   ├── taxonomies.php            catégorie de produit
 │   ├── meta-produit.php          champs d'un produit (boîtes d'édition)
 │   ├── meta-formation.php        champs formation et session
 │   ├── meta-realisation.php      champs d'une réalisation
@@ -153,16 +153,18 @@ page par session ni par photo de galerie.
 
 | Taxonomie | Nom technique | Hiérarchique | Rewrite | Termes |
 |---|---|---|---|---|
-| Catégorie de produit | `categorie-produit` | `true` | `[ 'slug' => 'creations', 'with_front' => false ]` | Quatre, fixés [S-6.6 RG-01] |
-| Couleur | `couleur` | `false` | `[ 'slug' => 'couleur', 'with_front' => false ]` | Gérés par la gérante (Q6) |
+| Catégorie de produit | `categorie-produit` | `true` | `[ 'slug' => 'creations', 'with_front' => false ]` | Trois, fixés [S-6.6 RG-01] |
+
+**La taxonomie `couleur` a été retirée le 20/12/2026** à la demande de Dakris, avec son
+filtre, son gabarit `taxonomy-couleur.php` et ses capacités `manage_couleurs` /
+`assign_couleurs`. Ne pas la réintroduire sans le lui demander.
 
 **Termes de `categorie-produit`**, créés une fois au premier chargement du thème et non
 modifiables par la gérante :
 
 | Nom affiché | Slug | Source |
 |---|---|---|
-| Sacs | `sacs` | [S-3.2] |
-| Cérémonie | `ceremonie` | [S-3.2] |
+| Sacs | `sacs` | [S-3.2]. Reçoit les sacs de mariée depuis le 20/12/2026 |
 | Porte-clés | `porte-cles` | [S-3.2] |
 | Accessoires | `accessoires` | [S-3.2] |
 
@@ -174,14 +176,12 @@ refuse ce slug avec un message explicite.
 cases à cocher. Le Back-end remplace l'affichage par une **liste déroulante** et ne conserve
 que le premier terme à l'enregistrement. Décision prise le 18/12/2026 sur Q4 [S-9.1].
 
-**Un produit par coloris** : un même modèle décliné en plusieurs couleurs donne autant de
-produits que de couleurs, chacun avec sa couleur, ses photos, son prix et sa mention
-« épuisé ». L'autre solution, un produit portant plusieurs couleurs, rendrait le filtre
-menteur : une visiteuse qui filtre « ivoire » verrait la photo du modèle doré, et écrirait
-sur WhatsApp pour demander la bonne photo, soit exactement l'aller-retour que le site doit
-supprimer. Pour que la saisie reste tenable, la liste des produits porte une action
-**Dupliquer** : la copie reprend la catégorie, les champs et les photos, laisse la référence
-vide et part en brouillon. La gérante ne change que la couleur, la référence et les photos.
+**Un produit par coloris** : décidé le 18/12/2026 pour que le filtre couleur ne soit pas
+menteur. **Ce filtre ayant été retiré le 20/12/2026, la règle n'est plus obligatoire** : la
+gérante crée une fiche par coloris si elle veut montrer chaque couleur en photo, sinon une
+seule fiche suffit. La liste des produits garde l'action **Dupliquer**, qui reste utile : la
+copie reprend la catégorie, les champs et les photos, laisse la référence vide et part en
+brouillon.
 
 **Volume attendu** : 40 à 60 produits (décision du 18/12/2026 sur Q3), soit 4 à 5 pages de
 12. La pagination ne change pas.
@@ -291,12 +291,9 @@ Un lien de réseau social vide n'affiche aucune icône : aucun lien mort ni fact
 |---|---|---|---|
 | `/` | `front-page.php` | Accueil | US-10 à US-13 |
 | `/creations/` | `archive-produit.php` | Catalogue complet, 12 par page | US-20 à US-22 |
-| `/creations/sacs/` | `taxonomy-categorie-produit.php` | Catégorie Sacs | US-11 |
-| `/creations/ceremonie/` | `taxonomy-categorie-produit.php` | Catégorie Cérémonie, avec son texte propre | US-11, Q11 |
+| `/creations/sacs/` | `taxonomy-categorie-produit.php` | Catégorie Sacs, avec son texte propre (sacs de mariée) | US-11, Q11 |
 | `/creations/porte-cles/` | `taxonomy-categorie-produit.php` | Catégorie Porte-clés | US-11 |
 | `/creations/accessoires/` | `taxonomy-categorie-produit.php` | Catégorie Accessoires | US-11 |
-| `/creations/?couleur=ivoire` | `archive-produit.php` | Filtre couleur seul | US-21 |
-| `/creations/sacs/?couleur=ivoire` | `taxonomy-categorie-produit.php` | Les deux filtres combinés | US-21 |
 | `/creations/produit/<nom>/` | `single-produit.php` | Fiche produit | US-30 à US-35 |
 | `/sur-mesure/` | `page-sur-mesure.php` | Étapes, gros, formulaire de devis | US-40 à US-42 |
 | `/formation/` | `page-formation.php` | Niveaux, dates, inscription | US-50, US-51 |
@@ -308,16 +305,12 @@ Un lien de réseau social vide n'affiche aucune icône : aucun lien mort ni fact
 | toute autre adresse | `404.php` | Page introuvable, code 404 | US-04 |
 | `/wp-sitemap.xml` | cœur de WordPress | Plan de site pour Google | US-110 |
 
-**Pourquoi le filtre couleur passe par `?couleur=` et non par une adresse imbriquée** : la
-spécification demande qu'une vue filtrée ait sa propre adresse et reste utilisable sans
-JavaScript [S-4.3 US-21]. Un formulaire HTML en méthode `GET` donne les deux gratuitement,
-et sans créer des milliers d'adresses que Google indexerait à tort. Ces adresses filtrées
-portent une balise `canonical` vers la page non filtrée et ne sont pas dans le plan de site.
+**Le filtre par catégorie passe par un formulaire en méthode `GET`** : la spécification
+demande qu'une vue filtrée ait sa propre adresse et reste utilisable sans JavaScript
+[S-4.3 US-21]. Un formulaire HTML en `GET` donne les deux gratuitement. Le filtre par
+couleur, qui passait par `?couleur=`, a été retiré le 20/12/2026 avec sa taxonomie.
 
 **Produit masqué** : `/creations/produit/<nom>/` renvoie une vraie 404, pas une page vide.
-
-**Choix d'une seule couleur à la fois** [S-4.3 US-21] : le paramètre `couleur` n'accepte
-qu'une valeur. Une valeur inconnue est ignorée et la page affiche le catalogue complet.
 
 ---
 
@@ -367,10 +360,9 @@ Les deux gabarits partagent `gabarits/bloc-filtres.php` et `gabarits/carte-produ
 |---|---|---|
 | Produits de la page | boucle WordPress standard | 12 par page, réglés dans `requetes.php` |
 | Nombre de résultats | `$wp_query->found_posts` | Affiché au-dessus de la grille |
-| Catégories du filtre | `get_terms( 'categorie-produit' )` | Les 4, toujours |
-| Couleurs du filtre | `get_terms( 'couleur', [ 'hide_empty' => true ] )` | Seules celles portées par un produit visible |
-| Filtre actif | `get_query_var( 'couleur' )` et le terme courant | Affiché, retirable en une touche |
-| Texte de la catégorie Cérémonie | description du terme | Affiché au-dessus de la grille (Q11) |
+| Catégories du filtre | `get_terms( 'categorie-produit' )` | Les 3, toujours |
+| Filtre actif | le terme de catégorie courant | Affiché, retirable en une touche |
+| Texte de la catégorie Sacs | description du terme | Affiché au-dessus de la grille (Q11) |
 
 Zéro résultat : le gabarit affiche le texte **T2**, un lien vers tout le catalogue et un lien
 vers Sur mesure. Jamais de grille vide [S-4.3 US-22].
@@ -388,7 +380,7 @@ pour tenir le critère « visible avec au plus un écran de défilement à 360 �
 | Disponibilité | `stb_epuise`, `stb_personnalisable` |
 | Délai | `stb_delai` |
 | Bouton | `stellbags_lien_whatsapp( get_the_ID() )`, texte « Commander sur WhatsApp » |
-| Couleurs et dimensions | termes `couleur`, `stb_dimensions` |
+| Dimensions | `stb_dimensions` |
 | Description | contenu de l'éditeur, filtré par `wp_kses_post` |
 | Lien livraison | `/contact/#livraison` |
 | Produits similaires | `gabarits/bloc-produits-similaires.php` |
@@ -432,7 +424,7 @@ un seul endroit (US-104). Valeur de départ `237681701156` [S-6.2 RG-10].
 
 | Cas | Message | Règle |
 |---|---|---|
-| Produit des catégories **Sacs** ou **Cérémonie** | `Bonjour STELLBAGS, je suis intéressée par le sac {nom} (réf. {reference}) vu sur le site.` | RG-11, texte exact de la cliente |
+| Produit de la catégorie **Sacs** | `Bonjour STELLBAGS, je suis intéressée par le sac {nom} (réf. {reference}) vu sur le site.` | RG-11, texte exact de la cliente |
 | Produit des catégories **Porte-clés** ou **Accessoires** | `Bonjour STELLBAGS, je suis intéressée par la création {nom} (réf. {reference}) vue sur le site.` | RG-12, provisoire, Q5 |
 | Bouton flottant, toutes pages | `Bonjour STELLBAGS, je vous écris depuis le site.` | RG-14, provisoire |
 
@@ -646,7 +638,6 @@ de l'adresse e-mail professionnelle, accès à la fiche Google Business Profile 
 | — | Les adresses des pages, qui ne doivent plus bouger après la mise en ligne. | **Q1, à trancher en priorité** |
 | — | Nombre réel de produits : 40 à 60 photos, ou 40 à 60 produits ? Change la pagination et la charge de saisie. | **Q3** |
 | — | Un produit peut-il appartenir à plusieurs catégories ? | **Q4** |
-| — | Liste des couleurs du filtre. | Q6 |
 
 ### 12.4 Dépendance au document de charte — levée
 

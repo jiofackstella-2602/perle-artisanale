@@ -15,7 +15,7 @@ des porte-clés et des accessoires, et donne des formations au perlage.
   paiement, pas de compte client, pas de gestion de stock.
 - **Parcours clé** : page d'accueil → catalogue → fiche produit → bouton WhatsApp
   avec un message pré-rempli contenant le nom du produit.
-- **Numéro WhatsApp** : +237 6 81 70 11 56 → format lien : `https://wa.me/237681701156`
+- **Numéro WhatsApp** : (+237) 681 70 11 56 → format lien : `https://wa.me/237681701156`
 - **E-mail de contact** : jiofackstella@gmail.com
 - **Structure** : 6 rubriques, 4 catégories de produits (voir `docs/specifications.md`
   dès qu'il est rempli ; ne pas inventer la liste avant).
@@ -38,7 +38,7 @@ Décision prise et validée. Un agent qui propose autre chose sort du périmètr
   sur le budget de 3 secondes en 3G. Voir `docs/architecture.md` section 1.3.
   Pas de constructeur de pages
   (pas d'Elementor, Divi, WPBakery…). Pas de framework CSS lourd.
-- **Custom Post Type** `produit` + taxonomies **catégorie de produit** et **couleur**.
+- **Custom Post Type** `produit` + taxonomie **catégorie de produit** (trois termes : Sacs, Porte-clés, Accessoires). La taxonomie **couleur** et la catégorie **Cérémonie** ont été retirées le 20/12/2026 à la demande de Dakris : ne pas les réintroduire.
 - **Formulaires** : envoi par e-mail uniquement, pas de base de données tierce.
 - **Images** : WebP, dimensions fixées par le gabarit (voir `docs/charte.md`).
 - **Performance et sauvegardes** : cache de pages, sauvegardes automatiques.

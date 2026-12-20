@@ -76,6 +76,10 @@ body {
   font-family: var(--stb-systeme);
   font-size: 1rem;
   line-height: 1.6;
+  /* Cormorant Garamond sort par défaut des chiffres anciens, qui descendent sous
+     la ligne : « Sac 01 » se lisait « Sac oi ». On impose les chiffres droits
+     partout, la police système n'en est pas affectée. */
+  font-variant-numeric: lining-nums;
   overflow-x: hidden;   /* garde-fou : aucune page ne défile horizontalement */
 }
 
@@ -124,7 +128,9 @@ summary:focus-visible {
   padding: 0 var(--stb-marge);
 }
 
-.stb-section { padding: var(--stb-e6) 0; }
+/* Jamais `padding: … 0` ici : ce bloc porte souvent aussi la classe .stb-conteneur,
+   et il écrasait alors ses marges latérales, collant le texte au bord de l'écran. */
+.stb-section { padding-top: var(--stb-e6); padding-bottom: var(--stb-e6); }
 
 /* Réserve basse pour que le bouton flottant ne recouvre aucun bouton d'envoi
    (US-02, charte section 5.1) */
@@ -681,7 +687,6 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
   font-family: var(--stb-serif);
   font-weight: 600;
   font-size: 1.0625rem;
-  font-variant-numeric: lining-nums;   /* sinon le numéro sort en chiffres anciens */
 }
 .stb-pied h2 { font-size: 1.0625rem; margin-top: 0; }
 /* Le nom de la marque s'écrit partout pareil : même interlettrage qu'en haut. */

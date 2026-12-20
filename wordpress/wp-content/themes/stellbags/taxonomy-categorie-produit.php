@@ -1,9 +1,10 @@
 <?php
 /**
- * Une page de catégorie : /creations/sacs/ et les trois autres.
- * La page Cérémonie répond à la « page dédiée cérémonie » du cahier des charges :
- * c'est sa description de terme qui porte le texte sur la personnalisation et
- * les délais, saisi par la gérante (Q11).
+ * Une page de catégorie : /creations/sacs/ et les deux autres.
+ * La page Sacs répond à la « page dédiée cérémonie » du cahier des charges depuis
+ * le 20/12/2026, la catégorie Cérémonie ayant été retirée : c'est sa description
+ * de terme qui porte le texte sur la personnalisation et les délais, saisi par la
+ * gérante (Q11).
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -28,7 +29,7 @@ if ( $stb_terme ) {
 	<?php if ( $stb_terme && ! empty( $stb_terme->description ) ) : ?>
 		<div class="stb-encart">
 			<?php echo wp_kses_post( wpautop( $stb_terme->description ) ); ?>
-			<?php if ( $stb_terme && 'ceremonie' === $stb_terme->slug ) : ?>
+			<?php if ( $stb_terme && 'sacs' === $stb_terme->slug ) : ?>
 				<a class="stb-btn" href="<?php echo esc_url( stellbags_lien_page( 'sur-mesure' ) . '#devis' ); ?>"><?php esc_html_e( 'Demander un devis', 'stellbags' ); ?></a>
 			<?php endif; ?>
 		</div>

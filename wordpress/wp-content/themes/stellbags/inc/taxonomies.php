@@ -1,6 +1,7 @@
 <?php
 /**
- * Catégorie de produit (quatre termes fixes) et couleur (gérée par la gérante).
+ * Catégorie de produit : trois termes fixes.
+ * La taxonomie « couleur » a été retirée le 20/12/2026 à la demande de Dakris.
  * docs/architecture.md section 3.3.
  */
 
@@ -8,11 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Les quatre catégories, dans l'ordre d'affichage. Nom => slug. */
+/**
+ * Les trois catégories, dans l'ordre d'affichage. Nom => slug.
+ * « Cérémonie » a été retirée le 20/12/2026 : les sacs de mariée sont rangés
+ * dans « Sacs ». Ne pas la remettre sans le demander à Dakris.
+ */
 function stellbags_categories() {
 	return array(
 		'Sacs'       => 'sacs',
-		'Cérémonie'  => 'ceremonie',
 		'Porte-clés' => 'porte-cles',
 		'Accessoires'=> 'accessoires',
 	);
@@ -49,34 +53,11 @@ function stellbags_taxonomies() {
 		)
 	);
 
-	register_taxonomy(
-		'couleur',
-		array( 'produit' ),
-		array(
-			'labels'            => array(
-				'name'          => __( 'Couleurs', 'stellbags' ),
-				'singular_name' => __( 'Couleur', 'stellbags' ),
-				'menu_name'     => __( 'Couleurs', 'stellbags' ),
-			),
-			'public'            => true,
-			'hierarchical'      => false,
-			'show_admin_column' => true,
-			'show_in_rest'      => true,
-			'query_var'         => 'couleur',
-			'rewrite'           => array( 'slug' => 'couleur', 'with_front' => false ),
-			'capabilities'      => array(
-				'manage_terms' => 'manage_couleurs',
-				'edit_terms'   => 'manage_couleurs',
-				'delete_terms' => 'manage_couleurs',
-				'assign_terms' => 'assign_couleurs',
-			),
-		)
-	);
 }
 add_action( 'init', 'stellbags_taxonomies' );
 
 /**
- * Crée les quatre catégories si elles n'existent pas. Appelé à l'activation.
+ * Crée les trois catégories si elles n'existent pas. Appelé à l'activation.
  */
 function stellbags_creer_categories() {
 	foreach ( stellbags_categories() as $nom => $slug ) {
