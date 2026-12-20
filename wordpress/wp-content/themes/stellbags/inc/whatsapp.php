@@ -56,13 +56,13 @@ function stellbags_lien_whatsapp( $post_id = 0 ) {
 	);
 }
 
-/** Le numéro tel qu'on l'écrit à l'écran : +237 6 81 70 11 56. */
+/** Le numéro tel qu'on l'écrit à l'écran : (+237) 681 70 11 56. */
 function stellbags_numero_lisible() {
 	$n = stellbags_numero_whatsapp();
 	if ( 12 === strlen( $n ) && str_starts_with( $n, '237' ) ) {
 		return sprintf(
-			'+%s %s %s %s %s %s',
-			substr( $n, 0, 3 ), substr( $n, 3, 1 ), substr( $n, 4, 2 ),
+			'(+%s) %s %s %s %s',
+			substr( $n, 0, 3 ), substr( $n, 3, 3 ),
 			substr( $n, 6, 2 ), substr( $n, 8, 2 ), substr( $n, 10, 2 )
 		);
 	}

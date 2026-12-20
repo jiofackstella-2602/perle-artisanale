@@ -167,10 +167,20 @@ summary:focus-visible {
    reste là, dans le style ci-dessus. Fichier servi à 96 px pour rester net sur
    les écrans fins. */
 .stb-logo__marque { display: block; width: 32px; height: 32px; flex: none; }
-.stb-ouverture__logo { display: block; height: auto; width: min(280px, 72vw); margin: 0 auto var(--stb-e2); }
-/* Logo + devise : un seul bloc, la devise centrée juste sous l'emblème. */
-.stb-marque { text-align: center; margin-bottom: var(--stb-e4); }
-.stb-marque h1 { margin: 0; }
+.stb-ouverture__logo { display: block; height: auto; width: 68%; margin: 0; }
+/* Logo + devise : la devise court en cercle autour du logo. Une devise plus longue
+   tournerait jusqu'à se chevaucher : la garder courte. */
+.stb-marque { position: relative; width: min(340px, 90vw); margin: 0 auto var(--stb-e4); }
+.stb-cercle { display: block; width: 100%; height: auto; }
+.stb-cercle text {
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 8px;            /* unités du viewBox : ~13 px à l'écran */
+  letter-spacing: 0.7em;     /* espace les lettres jusqu'aux trois quarts du cercle */
+  text-transform: uppercase;
+  fill: var(--stb-texte-doux);
+}
+.stb-marque h1 { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
 
 /* Menu replié sur téléphone, sans JavaScript : details/summary */
 .stb-menu { position: relative; }
@@ -293,14 +303,6 @@ summary:focus-visible {
   line-height: 1.3;
   color: var(--stb-chocolat);
   margin: 0 0 var(--stb-e3);
-}
-
-.stb-devise {
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--stb-texte-doux);
-  margin: 0;
 }
 
 /* 7. Grille et cartes produit --------------------------------------------- */
@@ -650,12 +652,19 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
 
 /* 18. Pied de page -------------------------------------------------------- */
 
+/* Tout le pied de page est écrit dans la police du nom (Cormorant Garamond).
+   Une seule graisse est chargée, la 600 : on la demande explicitement, sinon le
+   navigateur irait chercher une graisse qui n'existe pas. La taille monte d'un
+   cran, cette police ayant des bas de casse plus petits que la police système. */
 .stb-pied {
   background: var(--stb-ivoire);
   border-top: 1px solid var(--stb-bordure);
   padding: var(--stb-e6) 0 var(--stb-e8);
   margin-top: var(--stb-e7);
-  font-size: 0.9375rem;
+  font-family: var(--stb-serif);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  font-variant-numeric: lining-nums;   /* sinon le numéro sort en chiffres anciens */
 }
 .stb-pied h2 { font-size: 1.0625rem; margin-top: 0; }
 /* Le nom de la marque s'écrit partout pareil : même interlettrage qu'en haut. */
@@ -689,8 +698,7 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
      et ouvre le menu, plutôt qu'un menu introuvable. */
   .stb-logo__marque { width: 40px; height: 40px; }
   .stb-logo { font-size: 1.75rem; }
-  .stb-ouverture__logo { width: 100%; margin-left: 0; }
-  .stb-marque { width: min(360px, 50vw); }
+  .stb-marque { width: min(380px, 50vw); margin-left: 0; }
 
   /* Accueil en deux colonnes : le texte à gauche, la photo à droite. La photo
      reste première dans le code, pour que le téléphone l'affiche en haut ;

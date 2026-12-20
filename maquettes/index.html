@@ -48,8 +48,16 @@
            jamais plus large que 360 px. La devise reste collée au logo : les deux
            forment un seul bloc centré, la devise centrée sous l'emblème. -->
       <div class="stb-marque">
+        <!-- Devise en cercle autour du logo. Texte courbe sur un chemin SVG, sans
+             JavaScript. Le chemin part du bas et tourne dans le sens des aiguilles :
+             le milieu du texte tombe donc en haut du cercle. -->
+        <svg class="stb-cercle" viewBox="0 0 200 200" role="img" aria-label="Créativité – Élégance – Savoir-faire">
+          <defs>
+            <path id="stb-anneau" d="M 100,186 a 86,86 0 1,1 0,-172 a 86,86 0 1,1 0,172"></path>
+          </defs>
+          <text text-anchor="middle"><textPath href="#stb-anneau" startOffset="50%">Créativité – Élégance – Savoir-faire</textPath></text>
+        </svg>
         <h1><img class="stb-ouverture__logo" src="images/logo-stellbags.png" width="480" height="480" alt="STELLBAGS"></h1>
-        <p class="stb-devise">Créativité – Élégance – Savoir-faire</p>
       </div>
       <p class="stb-accroche">L'art du perlage, au service de votre style !</p>
       <!-- TEXTE DE L'EQUIPE, version A choisie par Dakris le 20/12, a faire valider par la
@@ -159,7 +167,7 @@
     <div>
       <h2>Informations</h2>
       <ul>
-        <li><a href="https://wa.me/237681701156?text=Bonjour%20STELLBAGS%2C%20je%20vous%20%C3%A9cris%20depuis%20le%20site.">WhatsApp : +237 6 81 70 11 56</a></li>
+        <li><a href="https://wa.me/237681701156?text=Bonjour%20STELLBAGS%2C%20je%20vous%20%C3%A9cris%20depuis%20le%20site.">WhatsApp : (+237) 681 70 11 56</a></li>
         <li><a href="mailto:jiofackstella@gmail.com">jiofackstella@gmail.com</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
         <li><a href="donnees-personnelles.html">Données personnelles</a></li>

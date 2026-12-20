@@ -25,15 +25,27 @@ $stb_nouveautes = stellbags_produits( 4 );
 		// texte de remplacement, donc le titre de la page garde son sens.
 		$stb_logo = stellbags_logo_complet() ? stellbags_logo_complet() : stellbags_logo_marque();
 		?>
-		<?php // Logo et devise forment un seul bloc : la devise est centrée sous l'emblème. ?>
+		<?php
+		// Logo et devise forment un seul bloc : la devise court en cercle autour du
+		// logo. Le texte est courbé sur un chemin SVG, sans JavaScript. Le chemin part
+		// du bas et tourne dans le sens des aiguilles, donc le milieu du texte tombe en
+		// haut du cercle. Une devise longue tournerait jusqu'à se chevaucher : l'aide du
+		// réglage le dit.
+		$stb_devise = stellbags_reglage( 'stb_devise' );
+		?>
 		<div class="stb-marque">
+			<?php if ( '' !== $stb_devise ) : ?>
+				<svg class="stb-cercle" viewBox="0 0 200 200" role="img" aria-label="<?php echo esc_attr( $stb_devise ); ?>">
+					<defs>
+						<path id="stb-anneau" d="M 100,186 a 86,86 0 1,1 0,-172 a 86,86 0 1,1 0,172"></path>
+					</defs>
+					<text text-anchor="middle"><textPath href="#stb-anneau" startOffset="50%"><?php echo esc_html( $stb_devise ); ?></textPath></text>
+				</svg>
+			<?php endif; ?>
 			<h1>
 				<img class="stb-ouverture__logo" src="<?php echo esc_url( $stb_logo ); ?>"
 				     alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 			</h1>
-			<?php if ( '' !== stellbags_reglage( 'stb_devise' ) ) : ?>
-				<p class="stb-devise"><?php echo esc_html( stellbags_reglage( 'stb_devise' ) ); ?></p>
-			<?php endif; ?>
 		</div>
 		<?php // Le slogan est écrit en HTML par-dessus la photo, jamais incrusté dedans (charte 3.3). ?>
 		<?php if ( '' !== stellbags_reglage( 'stb_accroche' ) ) : ?>
