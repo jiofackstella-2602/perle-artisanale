@@ -83,7 +83,12 @@ catégories, le rôle « Gérante », et il régénère les adresses.
 - **Un produit masqué** disparaît du catalogue, de l'accueil, des créations
   similaires et du plan de site, et son adresse directe renvoie une 404.
 - **jQuery n'est pas chargé** côté public. À revérifier à chaque extension ajoutée.
-- **Le texte de « L'atelier » est du contenu réel**, fourni par la cliente, dans
+- **La page s'appelle « Atelier », sans article, depuis le 20/12/2026** (demande de
+  Dakris) : titre de la page et entrée de menu. Le slug `atelier` ne change pas. Sur un
+  site installé avant cette date, la page s'appelle encore « L'atelier » : la renommer à la
+  main dans l'administration. Le mot « l'atelier » au milieu d'une phrase de la cliente n'est
+  pas touché.
+- **Le texte de « Atelier » est du contenu réel**, fourni par la cliente, dans
   la version courte retenue le 19/12/2026 (trois paragraphes). Une première
   version plus longue, à la première personne, a été écartée : ne pas y revenir.
   Le site parle au nom de l'atelier (« nous »).

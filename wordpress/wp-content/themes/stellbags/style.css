@@ -531,19 +531,23 @@ summary:focus-visible {
 /* 12. Étapes numérotées --------------------------------------------------- */
 
 .stb-etapes { list-style: none; counter-reset: etape; margin: 0 0 var(--stb-e5); padding: 0; }
+/* Numeros agrandis le 20/12/2026 a la demande de Dakris : pastille 40 px et chiffre a
+   1,25 rem. Le retrait du texte suit la pastille (40 px + 16 px de respiration) : si la
+   pastille change de taille, corriger padding-left en meme temps, sinon le texte la touche. */
 .stb-etapes li {
   counter-increment: etape;
   position: relative;
-  padding: 0 0 var(--stb-e4) var(--stb-e7);
-  min-height: 40px;
+  padding: 0 0 var(--stb-e4) 56px;
+  min-height: 48px;
 }
 .stb-etapes li::before {
   content: counter(etape);
   position: absolute;
   left: 0;
   top: 0;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;

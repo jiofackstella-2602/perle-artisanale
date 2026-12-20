@@ -124,7 +124,7 @@ function stellbags_menu_principal() {
 		array( 'nom' => __( 'Sur mesure', 'stellbags' ),  'url' => stellbags_lien_page( 'sur-mesure' ),   'actif' => is_page( 'sur-mesure' ) ),
 		array( 'nom' => __( 'Formation', 'stellbags' ),   'url' => stellbags_lien_page( 'formation' ),    'actif' => is_page( 'formation' ) ),
 		array( 'nom' => __( 'Réalisations', 'stellbags' ),'url' => stellbags_lien_page( 'realisations' ), 'actif' => is_page( 'realisations' ) ),
-		array( 'nom' => __( "L'atelier", 'stellbags' ),   'url' => stellbags_lien_page( 'atelier' ),      'actif' => is_page( 'atelier' ) ),
+		array( 'nom' => __( 'Atelier', 'stellbags' ),      'url' => stellbags_lien_page( 'atelier' ),      'actif' => is_page( 'atelier' ) ),
 		array( 'nom' => __( 'Contact', 'stellbags' ),     'url' => stellbags_lien_page( 'contact' ),      'actif' => is_page( 'contact' ) ),
 	);
 

@@ -116,7 +116,7 @@ n'en donne aucun : à valider avant mise en ligne (Q1).**
 | 3 | Sur mesure | `sur-mesure` | Commande personnalisée, commandes en gros, devis |
 | 4 | Formation | `formation` | Programme, dates, inscription |
 | 5 | Réalisations | `realisations` | Galerie de créations portées |
-| 6 | L'atelier | `atelier` | Histoire, savoir-faire, engagements |
+| 6 | Atelier | `atelier` | Histoire, savoir-faire, engagements |
 | 7 | Contact | `contact` | Coordonnées, plan, horaires, livraison |
 
 ### 3.2 Catalogue
@@ -473,10 +473,26 @@ créations portées afin de me projeter.
 - Les photos situées sous le premier écran ne se chargent qu'à l'approche du défilement.
 - Sans photo publiée, le texte T7 s'affiche avec un lien vers le catalogue.
 
-### 4.8 L'atelier
+### 4.8 Atelier
+
+**Titre de la page et entrée de menu : « Atelier », sans article, depuis le 20/12/2026**
+(demandé par Dakris). Le slug `atelier` ne change pas, les adresses non plus. Le mot
+« l'atelier » à l'intérieur d'une phrase de la cliente n'est pas touché : il reste écrit
+ainsi sur la page Formation et dans le bouton « Écrire à l'atelier ».
 
 **Blocs dans l'ordre** : le texte de l'atelier [C] ; ma photo ; nos engagements (qualité,
 finitions, personnalisation, écoute) [C] ; bouton WhatsApp [A].
+
+**Présentation des engagements, revue le 20/12/2026 [Dakris]** : chaque engagement s'écrit
+« Nom : explication », deux points au lieu du point, et les numéros de la liste sont
+agrandis (pastille 40 px, chiffre 1,25 rem, dans `.stb-etapes`). Le texte de « L'écoute » est
+celui que Dakris a dicté : « On discute de votre projet avant, pendant et après. »
+**Cette liste vient du cahier des charges, pas de la plume de Stella : elle reste à faire
+valider par elle, ou à retirer.**
+
+**Écart connu** : ces engagements ne figurent que dans la maquette. Le contenu de départ créé
+par le thème (`inc/setup.php`) ne pose que les trois paragraphes de la cliente, justement
+parce que la liste n'est pas validée. À ajouter le jour où Stella la valide.
 
 **Texte retenu le 19/12/2026 [C], version courte.** Trois paragraphes, fournis tels quels par
 la cliente : l'atelier **fondé à Yaoundé en 2026**, né d'une passion devenue savoir-faire ; le

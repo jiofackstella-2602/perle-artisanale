@@ -39,7 +39,7 @@ function stellbags_pages_obligatoires() {
 		'sur-mesure'          => __( 'Sur mesure', 'stellbags' ),
 		'formation'           => __( 'Formations au perlage', 'stellbags' ),
 		'realisations'        => __( 'Réalisations', 'stellbags' ),
-		'atelier'             => __( "L'atelier", 'stellbags' ),
+		'atelier'             => __( 'Atelier', 'stellbags' ),
 		'contact'             => __( 'Contact', 'stellbags' ),
 		'mentions-legales'    => __( 'Mentions légales', 'stellbags' ),
 		'donnees-personnelles'=> __( 'Données personnelles', 'stellbags' ),
@@ -50,7 +50,7 @@ function stellbags_pages_obligatoires() {
  * Le contenu de départ d'une page, quand il est déjà connu et validé par la cliente.
  * Renvoie une chaîne vide pour les pages dont le texte reste à fournir.
  *
- * CONTENU RÉEL, fourni et validé par la cliente le 19/12/2026 : « L'atelier »
+ * CONTENU RÉEL, fourni et validé par la cliente le 19/12/2026 : « Atelier »
  * (version courte, ne pas revenir à la version longue de la veille) et
  * « Formations au perlage », « Sur mesure » et « Réalisations ». Ce n'est pas du texte de
  * démonstration : ne pas le réécrire. Le texte parle au nom de l'atelier (« nous »).
