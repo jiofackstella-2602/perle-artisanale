@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <footer class="stb-pied">
 	<div class="stb-conteneur stb-pied__colonnes">
 		<div>
-			<h2><?php bloginfo( 'name' ); ?></h2>
+			<h2 class="stb-pied__nom"><?php bloginfo( 'name' ); ?></h2>
 			<p>
 				<?php esc_html_e( 'Atelier de perlage à Yaoundé.', 'stellbags' ); ?><br>
 				<?php echo esc_html( stellbags_reglage( 'stb_devise' ) ); ?>

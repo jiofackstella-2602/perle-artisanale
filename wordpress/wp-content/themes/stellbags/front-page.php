@@ -25,16 +25,26 @@ $stb_nouveautes = stellbags_produits( 4 );
 		// texte de remplacement, donc le titre de la page garde son sens.
 		$stb_logo = stellbags_logo_complet() ? stellbags_logo_complet() : stellbags_logo_marque();
 		?>
-		<h1>
-			<img class="stb-ouverture__logo" src="<?php echo esc_url( $stb_logo ); ?>"
-			     alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-		</h1>
+		<?php // Logo et devise forment un seul bloc : la devise est centrée sous l'emblème. ?>
+		<div class="stb-marque">
+			<h1>
+				<img class="stb-ouverture__logo" src="<?php echo esc_url( $stb_logo ); ?>"
+				     alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+			</h1>
+			<?php if ( '' !== stellbags_reglage( 'stb_devise' ) ) : ?>
+				<p class="stb-devise"><?php echo esc_html( stellbags_reglage( 'stb_devise' ) ); ?></p>
+			<?php endif; ?>
+		</div>
 		<?php // Le slogan est écrit en HTML par-dessus la photo, jamais incrusté dedans (charte 3.3). ?>
 		<?php if ( '' !== stellbags_reglage( 'stb_accroche' ) ) : ?>
 			<p class="stb-accroche"><?php echo esc_html( stellbags_reglage( 'stb_accroche' ) ); ?></p>
 		<?php endif; ?>
-		<?php if ( '' !== stellbags_reglage( 'stb_devise' ) ) : ?>
-			<p class="stb-devise"><?php echo esc_html( stellbags_reglage( 'stb_devise' ) ); ?></p>
+		<?php if ( '' !== trim( stellbags_reglage( 'stb_bienvenue' ) ) ) : ?>
+			<h2><?php esc_html_e( 'Un savoir-faire, perle après perle', 'stellbags' ); ?></h2>
+			<?php
+			// Le texte est échappé avant wpautop, qui ne fait qu'ajouter les <p>.
+			echo wpautop( esc_html( stellbags_reglage( 'stb_bienvenue' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			?>
 		<?php endif; ?>
 		<a class="stb-btn stb-btn--plein" href="<?php echo esc_url( stellbags_lien_catalogue() ); ?>"><?php esc_html_e( 'Voir les créations', 'stellbags' ); ?></a>
 	</div>

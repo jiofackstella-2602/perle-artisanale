@@ -4,8 +4,8 @@
 > est **figée** : c'est elle qui dit à Stella comment cadrer ses produits. Elle ne doit plus
 > bouger après la séance photo, sinon il faut tout recadrer.
 
-- **Version** : 0.2
-- **Dernière mise à jour** : 18/12/2026
+- **Version** : 0.3
+- **Dernière mise à jour** : 20/12/2026
 - **Statut** : rédigé
 - **Sources** : cahier des charges section 6, `docs/specifications.md` v0.3, `CLAUDE.md`
 - **Maquettes qui appliquent cette charte** : `maquettes/`
@@ -209,11 +209,32 @@ Elle ne suit pas le gabarit du catalogue : c'est une photo d'ambiance, pas un pr
 
 | Élément | Valeur |
 |---|---|
-| Ratio | 4:5 sur téléphone, 16:9 sur ordinateur, recadré depuis la même source |
+| Ratio | **4:5 partout** (19/12/2026). Depuis que l'accueil est en deux colonnes, la photo occupe une demi-largeur : un recadrage 16:9 y deviendrait une bande trop fine |
 | Source demandée | 2400 × 3000 px minimum |
 | Servi | 1200 px de large au maximum, WebP, 120 Ko visés |
 | Contenu | Une création portée ou mise en scène, sur fond clair |
 | Texte | **Aucun texte incrusté.** Le slogan est écrit en HTML par-dessus, ce qui le rend lisible par Google et redimensionnable |
+
+### 3.3 bis Le bloc d'accueil (19/12/2026)
+
+Demandé par la cliente : un mot de bienvenue à côté de la photo, pas en dessous.
+
+| Élément | Valeur |
+|---|---|
+| Sur téléphone | La photo, puis le texte, l'un sous l'autre. C'est l'ordre du code |
+| À partir de 900 px | Deux colonnes : **le texte à gauche, la photo à droite**. C'est la grille qui déplace la photo, le code ne change pas |
+| Contenu du texte | Le logo **et la devise collée dessous** (bloc `.stb-marque`), puis la phrase d'accroche, un titre court, deux phrases d'accueil, le bouton vers les Créations |
+| Place de la devise (20/12) | Centrée juste sous le logo, jamais sur la même ligne que lui, jamais dans la barre du haut |
+| Modifiable par la gérante | Oui, réglage **Message d'accueil** dans l'administration. Vide, le bloc ne s'affiche pas |
+
+Texte retenu le 20/12 (version A, choisie par Dakris), **à faire valider par la cliente**.
+Titre : « Un savoir-faire, perle après perle ». Texte : « Chez STELLBAGS, chaque pièce naît
+d'un geste patient. Les perles sont choisies une à une, puis assemblées à la main, dans notre
+atelier de Yaoundé. Aucune création ne ressemble à une autre, et la vôtre peut être pensée
+pour vous seule. Parcourez la collection, puis écrivez-nous. » Aucun chiffre, aucune
+ancienneté autre que la fondation en 2026, aucune promesse de délai. Ce texte est de
+l'équipe, pas de la cliente : il peut être réécrit. La version du 19/12 (« Vous êtes chez
+STELLBAGS… ») est écartée.
 
 ### 3.4 Ce que Stella doit retenir en une phrase
 

@@ -178,6 +178,9 @@ summary:focus-visible {
    les écrans fins. */
 .stb-logo__marque { display: block; width: 32px; height: 32px; flex: none; }
 .stb-ouverture__logo { display: block; height: auto; width: min(280px, 72vw); margin: 0 auto var(--stb-e2); }
+/* Logo + devise : un seul bloc, la devise centrée juste sous l'emblème. */
+.stb-marque { text-align: center; margin-bottom: var(--stb-e4); }
+.stb-marque h1 { margin: 0; }
 
 /* Menu replié sur téléphone, sans JavaScript : details/summary */
 .stb-menu { position: relative; }
@@ -303,11 +306,11 @@ summary:focus-visible {
 }
 
 .stb-devise {
-  font-size: 0.875rem;
-  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--stb-texte-doux);
-  margin: 0 0 var(--stb-e5);
+  margin: 0;
 }
 
 /* 7. Grille et cartes produit --------------------------------------------- */
@@ -672,6 +675,8 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
   font-size: 0.9375rem;
 }
 .stb-pied h2 { font-size: 1.0625rem; margin-top: 0; }
+/* Le nom de la marque s'écrit partout pareil : même interlettrage qu'en haut. */
+.stb-pied__nom { letter-spacing: 0.08em; }
 .stb-pied ul { list-style: none; margin: 0 0 var(--stb-e5); padding: 0; }
 .stb-pied li { margin-bottom: var(--stb-e1); }
 .stb-pied a { display: inline-block; min-height: 44px; line-height: 44px; color: var(--stb-chocolat); }
@@ -701,7 +706,29 @@ textarea.stb-champ { min-height: 120px; resize: vertical; }
      et ouvre le menu, plutôt qu'un menu introuvable. */
   .stb-logo__marque { width: 40px; height: 40px; }
   .stb-logo { font-size: 1.75rem; }
-  .stb-ouverture__logo { width: min(360px, 50vw); }
+  .stb-ouverture__logo { width: 100%; margin-left: 0; }
+  .stb-marque { width: min(360px, 50vw); }
+
+  /* Accueil en deux colonnes : le texte à gauche, la photo à droite. La photo
+     reste première dans le code, pour que le téléphone l'affiche en haut ;
+     c'est la grille qui l'envoie à droite sur grand écran. */
+  .stb-ouverture {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--stb-e6);
+    width: 100%;
+    max-width: var(--stb-largeur-max);
+    margin: 0 auto;
+    padding: var(--stb-e6) var(--stb-marge);
+  }
+  .stb-ouverture__photo { grid-area: 1 / 2; border-radius: var(--stb-r2); }
+  .stb-ouverture__texte {
+    grid-area: 1 / 1;
+    max-width: none;
+    padding: 0;
+    text-align: left;
+  }
 
   .stb-menu { display: contents; }
   .stb-menu::details-content {

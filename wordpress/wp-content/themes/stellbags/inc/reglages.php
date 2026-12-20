@@ -21,6 +21,12 @@ function stellbags_reglages() {
 		'stb_carte_url' => array( 'libelle' => __( 'Lien Google Maps', 'stellbags' ), 'defaut' => '',             'type' => 'url' ),
 		'stb_accroche'  => array( 'libelle' => __( "Phrase d'accroche", 'stellbags' ),'defaut' => "L'art du perlage, au service de votre style !", 'type' => 'text' ),
 		'stb_devise'    => array( 'libelle' => __( 'Devise', 'stellbags' ),           'defaut' => 'Créativité – Élégance – Savoir-faire', 'type' => 'text' ),
+		'stb_bienvenue' => array(
+			'libelle' => __( "Message d'accueil", 'stellbags' ),
+			'defaut'  => "Chez STELLBAGS, chaque pièce naît d'un geste patient. Les perles sont choisies une à une, puis assemblées à la main, dans notre atelier de Yaoundé.\n\nAucune création ne ressemble à une autre, et la vôtre peut être pensée pour vous seule. Parcourez la collection, puis écrivez-nous.",
+			'type'    => 'zone',
+			'aide'    => __( "S'affiche en haut de la page d'accueil, à côté de la photo. Laissez vide pour ne rien afficher. Une ligne vide sépare deux paragraphes.", 'stellbags' ),
+		),
 	);
 }
 
