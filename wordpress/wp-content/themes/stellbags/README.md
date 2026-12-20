@@ -100,7 +100,7 @@ catégories, le rôle « Gérante », et il régénère les adresses.
   vérification côté serveur suit la même règle.
 - **Le texte de « Sur mesure » est du contenu réel**, fourni et validé le
   19/12/2026 : les cinq étapes, ce qui est réalisé sur commande, la fourchette
-  de 15 000 à 45 000 FCFA, le premier versement d'un tiers et le délai de deux à
+  à partir de 15 000 FCFA (formulation du 20/12/2026), le premier versement d'un tiers et le délai de deux à
   trois semaines. Les étapes et le bloc « Commandes en gros et cadeaux » qui
   étaient écrits en dur dans `page-sur-mesure.php` ont été retirés : le texte de
   la cliente les remplace. L'adresse directe `#commandes-en-gros` n'existe donc

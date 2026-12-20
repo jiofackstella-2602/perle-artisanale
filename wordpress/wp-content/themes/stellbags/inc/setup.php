@@ -123,7 +123,7 @@ function stellbags_contenu_page( $slug ) {
 				array( 'h2', 'Ce que nous réalisons sur commande' ),
 				array( 'p', "Sacs en perles et sacs de cérémonie, mais aussi des porte-clés en série pour vos événements : mariages, baptêmes, cadeaux d'entreprise." ),
 				array( 'h2', 'Prix' ),
-				array( 'p', "De 15\u{a0}000 à 45\u{a0}000\u{a0}FCFA pour un sac en perles, selon la taille et les matériaux. Les commandes de porte-clés pour événement sont chiffrées selon la quantité. Le prix exact vous est donné avant de commencer, sans engagement." ),
+				array( 'p', "À partir de 15\u{a0}000\u{a0}FCFA pour un sac en perles, selon la taille et les matériaux. Les commandes de porte-clés pour événement sont chiffrées selon la quantité. Le prix exact vous est donné avant de commencer, sans engagement." ),
 				array( 'h2', 'Commander' ),
 				array( 'p', "Écrivez-nous sur WhatsApp pour nous parler de votre projet." ),
 			)

@@ -323,7 +323,7 @@ cliente les remplace, et les laisser aurait affiché la même chose deux fois.
 | Donnée | Valeur |
 |---|---|
 | Réalisé sur commande | Sacs en perles, sacs de cérémonie, porte-clés en série pour événements : mariages, baptêmes, cadeaux d'entreprise |
-| Prix d'un sac en perles | **De 15 000 à 45 000 FCFA**, selon la taille et les matériaux |
+| Prix d'un sac en perles | **À partir de 15 000 FCFA**, selon la taille et les matériaux. Formulation changée le 20/12/2026 à la demande de Dakris ; l'ancienne fourchette « de 15 000 à 45 000 FCFA » venait de la cliente, **à reconfirmer avec Stella** |
 | Porte-clés pour événement | Chiffrés selon la quantité |
 | Devis | Le prix exact est donné avant de commencer, **sans engagement** |
 | Premier versement | **Un tiers du prix**, qui déclenche la réalisation |
