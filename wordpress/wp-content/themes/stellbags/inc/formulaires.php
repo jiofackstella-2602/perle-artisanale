@@ -62,11 +62,65 @@ function stellbags_champs_caches( $genre ) {
 	printf( '<input type="hidden" name="stellbags_genre" value="%s">', esc_attr( $genre ) );
 	printf( '<input type="hidden" name="stellbags_instant" value="%d">', (int) $instant );
 	printf( '<input type="hidden" name="stellbags_signature" value="%s">', esc_attr( stellbags_signer_instant( $genre, $instant ) ) );
-	// Jeton à usage unique : un deuxième envoi du même jeton est ignoré (US-42).
+	// Jeton à usage unique (US-42) : un deuxième envoi du même jeton avec la même
+	// saisie est contrôlé mais n'envoie pas de second e-mail.
 	printf( '<input type="hidden" name="stellbags_jeton" value="%s">', esc_attr( wp_generate_password( 20, false ) ) );
 	echo '<p class="stb-pot-de-miel" aria-hidden="true"><label for="stb-site-' . esc_attr( $genre ) . '">' .
 		esc_html__( 'Ne pas remplir', 'stellbags' ) . '</label>' .
 		'<input type="text" id="stb-site-' . esc_attr( $genre ) . '" name="stellbags_site" tabindex="-1" autocomplete="off"></p>';
+}
+
+/**
+ * Empreinte de la saisie, mémorisée avec le jeton à usage unique (R-1).
+ *
+ * Un jeton n'est « déjà vu » que si la saisie est identique à celle qui l'a
+ * consommé : un double appui ou un F5 renvoie exactement les mêmes champs et
+ * n'envoie pas de second e-mail. Une visiteuse qui revient en arrière après
+ * une confirmation, corrige son numéro et renvoie le formulaire d'origine
+ * (même jeton) envoie une saisie différente : c'est une nouvelle demande, qui
+ * part réellement (S14), au lieu d'une confirmation sans e-mail.
+ *
+ * Seuls les champs visibles du formulaire entrent dans l'empreinte, nettoyés
+ * comme dans stellbags_traiter_devis() et stellbags_traiter_inscription().
+ * Les champs techniques (nonce, instant, signature, jeton) n'y entrent pas.
+ * L'empreinte n'est jamais affichée ni envoyée : seul son condensé md5 est
+ * conservé, une heure au plus, dans le transient du jeton.
+ *
+ * Appelée uniquement par stellbags_traiter_formulaires(), après vérification
+ * du nonce.
+ *
+ * @param string $genre 'devis' ou 'inscription'.
+ * @return string Condensé de 32 caractères hexadécimaux.
+ */
+function stellbags_empreinte_saisie( $genre ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce vérifié par l'appelant.
+	$champs = array( 'genre' => $genre );
+
+	if ( 'devis' === $genre ) {
+		$textes  = array( 'nom', 'telephone', 'type', 'couleurs', 'date' );
+		$entiers = array( 'quantite' );
+	} else {
+		$textes  = array( 'nom', 'telephone' );
+		$entiers = array( 'niveau', 'session' );
+	}
+
+	foreach ( $textes as $nom_champ ) {
+		$champs[ $nom_champ ] = isset( $_POST[ $nom_champ ] ) ? sanitize_text_field( wp_unslash( $_POST[ $nom_champ ] ) ) : '';
+	}
+	foreach ( $entiers as $nom_champ ) {
+		$champs[ $nom_champ ] = isset( $_POST[ $nom_champ ] ) ? absint( $_POST[ $nom_champ ] ) : 0;
+	}
+	$champs['message'] = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+
+	// Photo du devis : nom et taille suffisent à distinguer un autre fichier.
+	// $_FILES n'est pas « slashé » par WordPress : pas de wp_unslash ici.
+	if ( 'devis' === $genre && isset( $_FILES['photo']['name'] ) && is_string( $_FILES['photo']['name'] ) && '' !== $_FILES['photo']['name'] ) {
+		$taille          = isset( $_FILES['photo']['size'] ) ? absint( $_FILES['photo']['size'] ) : 0;
+		$champs['photo'] = sanitize_file_name( $_FILES['photo']['name'] ) . '|' . $taille;
+	}
+	// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+	return md5( serialize( $champs ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- condensé seulement, jamais désérialisé.
 }
 
 /**
@@ -119,23 +173,31 @@ function stellbags_traiter_formulaires() {
 	}
 
 	/*
-	 * Jeton à usage unique (US-42). Un jeton déjà vu signifie un double appui ou
-	 * un renvoi par F5 : la saisie est quand même contrôlée, pour que la
-	 * visiteuse voie ses erreurs s'il y en a, mais aucun e-mail ne part.
-	 * Avant cette correction, un jeton déjà vu affichait directement la
-	 * confirmation : un double appui sur un formulaire mal rempli montrait T3
-	 * sans e-mail. Le formulaire réaffiché porte toujours un jeton neuf, donc
-	 * un réaffichage ne bloque jamais l'envoi suivant.
+	 * Jeton à usage unique (US-42). Le transient du jeton contient l'empreinte
+	 * de la saisie qui l'a consommé (stellbags_empreinte_saisie).
+	 *
+	 * - Même jeton et même saisie : double appui ou renvoi par F5. La saisie est
+	 *   quand même contrôlée, pour que la visiteuse voie ses erreurs s'il y en
+	 *   a, mais aucun e-mail ne part.
+	 * - Même jeton, saisie différente : retour arrière puis correction d'un
+	 *   formulaire déjà confirmé (S14). C'est une nouvelle demande, traitée
+	 *   normalement.
+	 *
+	 * Le jeton ne reste consommé que si un e-mail est réellement parti : voir
+	 * la libération après le traitement (R-1).
 	 */
-	$jeton   = isset( $_POST['stellbags_jeton'] ) ? sanitize_text_field( wp_unslash( $_POST['stellbags_jeton'] ) ) : '';
-	$cle     = '';
-	$deja_vu = false;
+	$jeton      = isset( $_POST['stellbags_jeton'] ) ? sanitize_text_field( wp_unslash( $_POST['stellbags_jeton'] ) ) : '';
+	$cle        = '';
+	$deja_vu    = false;
+	$precedente = false;
 	if ( '' !== $jeton ) {
-		$cle = 'stellbags_jeton_' . md5( $jeton );
-		if ( get_transient( $cle ) ) {
+		$cle        = 'stellbags_jeton_' . md5( $jeton );
+		$empreinte  = stellbags_empreinte_saisie( $genre );
+		$precedente = get_transient( $cle ); // Faux si le jeton n'a jamais servi (ou a expiré).
+		if ( false !== $precedente && $precedente === $empreinte ) {
 			$deja_vu = true;
 		} else {
-			set_transient( $cle, 1, HOUR_IN_SECONDS );
+			set_transient( $cle, $empreinte, HOUR_IN_SECONDS );
 		}
 	}
 
@@ -146,12 +208,31 @@ function stellbags_traiter_formulaires() {
 	}
 
 	$resultat = stellbags_resultat( $genre );
-	if ( is_array( $resultat ) ) {
-		// L'e-mail n'est pas parti : le jeton est libéré pour qu'un nouvel
-		// essai avec les mêmes données (F5) puisse réellement partir.
-		if ( ! $deja_vu && $cle && 'echec' === ( $resultat['etat'] ?? '' ) ) {
+
+	/*
+	 * R-1 : le jeton ne reste consommé que si un e-mail est réellement parti.
+	 * Pour une requête qui a elle-même enregistré le jeton (! $deja_vu), l'état
+	 * « ok » ne peut venir que d'un envoi réussi : le pot de miel et le délai
+	 * minimal rendent « ok » plus haut, avant l'enregistrement du jeton. Tout
+	 * autre état (« erreur » de saisie, « echec » d'envoi, résultat absent)
+	 * signifie qu'aucun e-mail n'est parti : on remet le jeton dans l'état où
+	 * on l'a trouvé.
+	 *   - jeton neuf : il est supprimé, donc un retour arrière puis un renvoi
+	 *     corrigé (S13) ou un F5 après un échec (T-7) partent réellement ;
+	 *   - jeton qui portait une autre saisie (S14 en erreur) : l'empreinte de
+	 *     la demande déjà envoyée est remise, pour que son F5 reste sans e-mail.
+	 * Une requête qui a trouvé le jeton déjà vu n'y touche jamais : elle ne
+	 * peut pas libérer le jeton de la requête qui l'a enregistré (double appui).
+	 */
+	if ( ! $deja_vu && $cle && 'ok' !== ( is_array( $resultat ) ? ( $resultat['etat'] ?? '' ) : '' ) ) {
+		if ( false === $precedente ) {
 			delete_transient( $cle );
+		} else {
+			set_transient( $cle, $precedente, HOUR_IN_SECONDS );
 		}
+	}
+
+	if ( is_array( $resultat ) ) {
 		// Instant d'origine, déjà contrôlé, à réémettre si le formulaire est réaffiché.
 		$resultat['instant'] = $instant;
 		stellbags_resultat( $genre, $resultat );
