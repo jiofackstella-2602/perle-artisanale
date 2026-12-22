@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles — Site vitrine STELLBAGS
 
-- **Version** : 1.0
-- **Dernière mise à jour** : 20/12/2026 (catégorie Cérémonie retirée, filtre et taxonomie couleur retirés)
+- **Version** : 1.1
+- **Dernière mise à jour** : 22/12/2026 (fin du passage à trois catégories sans couleur ; le 20/12/2026 : catégorie Cérémonie retirée, filtre et taxonomie couleur retirés)
 - **Statut** : rédigé
 - **Source** : cahier des charges de la cliente du 14/12/2026 (11 pages), `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, noté « CDC » ci-dessous
 
@@ -66,7 +66,7 @@ n'est donné : ils ne sont pas inventés ici.
 | Persona | Ce qu'elle cherche [C] | Ce que le site lui donne [C] | Entrée principale [A] |
 |---|---|---|---|
 | **P1. Femme active** à Yaoundé ou Douala | Un sac original, bien fini, « pas cher pour la qualité » | Catalogue, prix ou « à partir de », bouton WhatsApp | Créations |
-| **P2. Future mariée, famille** | Un sac et des bijoux assortis pour le mariage ou la dot | Page dédiée cérémonie, personnalisation, délais | Catégorie Cérémonie |
+| **P2. Future mariée, famille** | Un sac et des bijoux assortis pour le mariage ou la dot | Page dédiée cérémonie, personnalisation, délais | Catégorie Sacs (texte cérémonie), puis Sur mesure |
 | **P3. Organisatrice d'événements, entreprise** | Porte-clés ou cadeaux en quantité | Commandes en gros et cadeaux, formulaire de devis | Sur mesure |
 | **P4. Diaspora** (France, Belgique, etc.) | Offrir ou se faire envoyer une création | Infos de livraison à l'international, contact facile | Créations, puis Contact |
 | **P5. Personne qui veut apprendre** | Une formation sérieuse | Programme, tarifs, dates, inscription | Formation |
@@ -81,7 +81,7 @@ fait « le point le plus important de tout ce cahier des charges » [C].
 
 | Étape | Ce que la visiteuse voit | Action | Résultat attendu |
 |---|---|---|---|
-| 1. Accueil | Grande photo, slogan, 4 gammes, nouveautés | Touche une gamme | Catalogue ouvert sur cette catégorie |
+| 1. Accueil | Grande photo, slogan, 3 gammes, nouveautés | Touche une gamme | Catalogue ouvert sur cette catégorie |
 | 1 bis. Accueil | Nouveautés | Touche un produit | Fiche produit, sans passer par le catalogue |
 | 2. Catalogue | Grille de produits, filtre par catégorie | Filtre, puis touche une carte | Fiche produit |
 | 3. Fiche produit | Photos, prix, délai, détails | Touche « Commander sur WhatsApp » | WhatsApp s'ouvre |
@@ -207,9 +207,9 @@ fait STELLBAGS afin de décider de rester.
 - Sans défiler, à 360 × 640 px, on voit le logo ou le nom STELLBAGS, tout ou partie de la photo d'ouverture et le slogan.
 - L'ouverture n'est ni un carrousel ni une vidéo.
 
-**US-11 — Accéder aux gammes (N1).** En tant que visiteuse, je veux voir les quatre gammes afin
+**US-11 — Accéder aux gammes (N1).** En tant que visiteuse, je veux voir les trois gammes afin
 d'aller directement à ce qui m'intéresse.
-- Les quatre gammes sont présentes, chacune avec son nom et un visuel.
+- Les trois gammes (Sacs, Porte-clés, Accessoires) sont présentes, chacune avec son nom et un visuel.
 - Toucher une gamme affiche uniquement les produits visibles de cette catégorie.
 
 **US-12 — Voir les nouveautés (N1).** En tant que visiteuse régulière, je veux voir les
@@ -258,7 +258,7 @@ correspond afin de ne pas rester bloquée.
 C'est « la page qui doit déclencher la prise de contact ; elle mérite le plus de soin » [C].
 
 **Blocs dans l'ordre** [A] : photos ; nom et référence ; prix ; disponibilité et mention
-« personnalisable » ; délai de fabrication ; bouton « Commander sur WhatsApp » ; couleurs et
+« personnalisable » ; délai de fabrication ; bouton « Commander sur WhatsApp » ;
 dimensions ; description ; lien vers les conditions de livraison ; produits similaires.
 
 **US-30 — Voir les photos (N1).** En tant que visiteuse, je veux voir le produit de près afin de
@@ -269,7 +269,7 @@ juger les finitions.
 - Avec une seule photo, aucune miniature ni flèche inutile n'apparaît.
 
 **US-31 — Lire les informations (N1).** En tant que visiteuse, je veux connaître prix,
-dimensions, couleurs et délai afin de savoir si le produit me convient.
+dimensions et délai afin de savoir si le produit me convient.
 - Les champs remplis de la section 5.1 s'affichent avec la valeur saisie par la gérante.
 - Un champ facultatif vide ne laisse ni libellé seul, ni espace vide, ni message d'erreur.
 - Le prix suit la règle RG-04.
@@ -590,7 +590,7 @@ correctement décrite afin d'apparaître dans les recherches locales.
 - Chaque page a un seul titre principal, et chaque image porteuse de sens a un texte alternatif.
 - Les adresses sont lisibles, en minuscules et sans accent.
 - Le plan de site destiné à Google contient toutes les pages publiques et aucun produit masqué.
-- Les expressions « sac en perles Yaoundé », « sac de mariée Cameroun » et « formation perlage Yaoundé » [C] sont visées respectivement par l'accueil ou Créations, la catégorie Cérémonie et Formation [A], dans le titre ou la description.
+- Les expressions « sac en perles Yaoundé », « sac de mariée Cameroun » et « formation perlage Yaoundé » [C] sont visées respectivement par l'accueil ou Créations, la catégorie Sacs (texte cérémonie, voir 4.3) et Formation [A], dans le titre ou la description.
 - La position sur Google est un indicateur, pas un critère de recette.
 
 ### 4.13 Exploitation
@@ -637,7 +637,7 @@ Valeurs de la colonne « Obligatoire » [A] :
 |---|---|---|---|
 | Nom | Texte court | Oui | [C]. Repris dans le message WhatsApp et l'aperçu de partage. Voir Q5 si le nom commence par « Sac ». |
 | Référence | Texte court, unique | Oui | [C]. Format et attribution : Q2. Doublon refusé. |
-| Catégorie | Choix parmi 4 | Oui | [C]. Une seule par produit [A] (Q4). |
+| Catégorie | Choix parmi 3 : Sacs, Porte-clés, Accessoires | Oui | [C]. Une seule par produit [A] (Q4). |
 | Photos | Images ordonnées | Oui : 1 au minimum à la publication | [C] demande 3 à 6 photos. Moins de 3 : avertissement, sans blocage [A]. Plus de 6 : refusé. La première est la photo principale. Le minimum d'une photo n'est contrôlé qu'au moment de la publication : une photo peut être retirée ensuite, et un produit publié peut donc se retrouver sans aucune photo. Ce cas est couvert par US-30 (visuel neutre de remplacement) et testé par le produit DEMO-13 [A]. |
 | Texte alternatif de photo | Texte court, par photo | Non | [P]. Si vide, le nom du produit est utilisé [A]. |
 | Mode de prix | Choix : prix fixe, « à partir de » | Oui | [C]. « Prix fixe » par défaut [A]. |
@@ -888,7 +888,7 @@ mais ne vaut pas validation.
 | Q8 | Quels champs pour l'inscription à la formation ? Le CDC ne les détaille pas. Faut-il limiter les places ou signaler une session complète ? | Champs du 5.5, sans gestion des places |
 | Q9 | Quelle taille et combien de photos d'inspiration ? Faut-il garder sur le site une copie des demandes, au cas où un e-mail se perdrait, et combien de temps ? Le projet prévoit l'envoi par e-mail uniquement. | 1 photo, 8 Mo, aucune copie conservée sur le site |
 | Q10 | Les avis figurent dans le contenu de l'accueil (CDC, section 4), mais sont en niveau 2 (section 5). Faut-il les inclure dès la première version ? | Niveau 2 : bloc absent |
-| Q11 | La « page dédiée cérémonie » (CDC, section 3) n'existe pas dans le plan des six rubriques. La page de la catégorie Cérémonie, enrichie d'un texte, suffit-elle ? | Catégorie Cérémonie enrichie |
+| Q11 | La « page dédiée cérémonie » (CDC, section 3) n'existe pas dans le plan des six rubriques. Depuis le retrait de la catégorie Cérémonie (20/12/2026), la page de la catégorie Sacs, enrichie d'un texte sur la cérémonie, suffit-elle ? | Catégorie Sacs enrichie (voir 4.3) |
 | Q12 | La rubrique « commandes en gros / cadeaux » (section 3) n'est pas au menu ; la section 4 la place dans « Sur mesure et cadeaux ». Le plan, lui, écrit « Sur mesure ». Un bloc suffit-il, et quel libellé choisir ? | Bloc dans la rubrique, libellé « Sur mesure » |
 | Q13 | La cliente veut un titre à empattements, une écriture manuscrite et un texte courant très lisible. Le projet limite à deux graisses de police web. Comment répartir ? | À trancher dans `docs/charte.md`, dans la limite de deux graisses |
 | Q14 | La cliente vise moins de 3 s pour l'accueil en « 3G/4G moyenne ». `CLAUDE.md` l'étend à la fiche produit, en 3G. Le protocole de mesure RG-30 est-il accepté ? | Règle la plus stricte : RG-30 |
@@ -903,7 +903,7 @@ mais ne vaut pas validation.
 | Q18 | Les données doivent servir « uniquement à répondre aux demandes », mais l'option N2 de liste de diffusion sert à annoncer des nouveautés. | Accord distinct obligatoire si l'option est retenue |
 | Q19 | La version anglaise est souhaitée en N2, alors que `CLAUDE.md` impose le français pour tous les contenus visibles. La règle serait à modifier si l'option est retenue. Qui traduirait ? | Français seul |
 | Q20 | Le CDC réserve 500 000 à 800 000 FCFA au niveau 1, hors frais annuels. `CLAUDE.md` parle de « budget projet » sans cette précision. | Lecture du CDC |
-| Q21 | L'accueil doit montrer « les 4 gammes », mais le tableau des gammes (CDC, section 1) en compte cinq avec la formation. | 4 catégories, et formation dans son encart |
+| Q21 | L'accueil doit montrer « les 4 gammes », mais le tableau des gammes (CDC, section 1) en compte cinq avec la formation. Depuis le 20/12/2026, il n'y a plus que trois catégories. | 3 catégories, et formation dans son encart |
 | Q22 | Faut-il afficher les prix en euros pour la diaspora ? | FCFA seulement |
 | Q23 | Quels champs du devis sont obligatoires ? Le CDC ne le précise pas. Faut-il ajouter un e-mail, utile à la diaspora et aux entreprises ? | Tableau du 5.4, sans e-mail |
 
