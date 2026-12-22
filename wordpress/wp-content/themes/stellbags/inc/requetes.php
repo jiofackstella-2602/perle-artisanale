@@ -1,7 +1,7 @@
 <?php
 /**
- * Tri, pagination, produits masqués, sessions passées.
- * docs/architecture.md sections 5 et 6.
+ * Tri, pagination, produits masqués, sessions passées, cache de pages.
+ * docs/architecture.md sections 5, 6 et 9.3.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -143,3 +143,31 @@ add_action( 'save_post_produit', 'stellbags_vider_cache' );
 add_action( 'save_post_formation', 'stellbags_vider_cache' );
 add_action( 'save_post_session', 'stellbags_vider_cache' );
 add_action( 'save_post_realisation', 'stellbags_vider_cache' );
+
+/**
+ * Les pages à formulaire ne sont jamais mises en cache (docs/architecture.md
+ * section 9.3, écart E-2). Leur HTML contient un nonce, un horodatage et un
+ * jeton à usage unique : en cache, le même jeton serait servi à toutes les
+ * visiteuses et les envois suivants seraient pris pour des doubles envois.
+ *
+ * Pourquoi template_redirect :
+ * - la requête principale est déjà analysée, donc is_page() sait quelle page
+ *   est demandée (ce n'est pas le cas sur init ou plugins_loaded) ;
+ * - aucun octet de la page n'est encore produit : une extension de cache en
+ *   mode PHP, qui décide d'enregistrer ou non la page à la fin de la mise en
+ *   mémoire tampon, voit donc la constante avant de décider.
+ * Priorité 0 : avant le traitement des formulaires (priorité 10, formulaires.php),
+ * qui peut afficher une page d'erreur ou rediriger.
+ *
+ * Les pages sont reconnues par leur slug (section 5 de l'architecture), pas par
+ * leur ID, qui change d'une installation à l'autre.
+ */
+function stellbags_pages_sans_cache() {
+	if ( ! is_page( array( 'sur-mesure', 'formation' ) ) ) {
+		return;
+	}
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
+}
+add_action( 'template_redirect', 'stellbags_pages_sans_cache', 0 );

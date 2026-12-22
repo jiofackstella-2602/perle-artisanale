@@ -205,6 +205,19 @@ function stellbags_logo_simplifie() {
 	return get_theme_file_uri( 'img/logo-stellbags.svg' );
 }
 
+/**
+ * Le logo en grand de l'accueil (docs/architecture.md section 6.1, écart E-1).
+ * Renvoie l'adresse de img/logo-stellbags.png s'il a été déposé dans le thème,
+ * sinon une chaîne vide : le gabarit se rabat alors sur stellbags_logo_marque().
+ * L'adresse n'est pas échappée ici : c'est au gabarit de le faire (esc_url).
+ */
+function stellbags_logo_complet() {
+	if ( file_exists( get_theme_file_path( 'img/logo-stellbags.png' ) ) ) {
+		return get_theme_file_uri( 'img/logo-stellbags.png' );
+	}
+	return '';
+}
+
 /** Icône d'onglet : l'emblème, qui est le plus léger des trois fichiers. */
 function stellbags_icone_onglet() {
 	if ( has_site_icon() ) {
