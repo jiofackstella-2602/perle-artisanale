@@ -37,11 +37,31 @@ function stellbags_saisies( $valeurs = null ) {
 	return $saisies;
 }
 
+/**
+ * Signature de l'instant d'affichage, pour qu'il ne puisse pas être falsifié
+ * (un robot ne peut pas se fabriquer un instant ancien pour passer le délai).
+ * wp_hash() s'appuie sur les clés secrètes de wp-config.php : rien dans le dépôt.
+ */
+function stellbags_signer_instant( $genre, $instant ) {
+	return wp_hash( 'stellbags_instant|' . $genre . '|' . (int) $instant );
+}
+
 /** Les champs cachés communs aux deux formulaires. */
 function stellbags_champs_caches( $genre ) {
+	/*
+	 * Instant d'affichage. Si le formulaire est réaffiché après un envoi humain
+	 * déjà contrôlé (erreur de saisie, échec d'envoi), on réémet l'instant
+	 * d'origine et non un nouveau : sinon une visiteuse qui corrige un champ et
+	 * renvoie en moins de STELLBAGS_DELAI_MINIMAL secondes serait prise pour un
+	 * robot et verrait une confirmation sans qu'aucun e-mail parte (B-1).
+	 */
+	$resultat = stellbags_resultat( $genre );
+	$instant  = ( is_array( $resultat ) && ! empty( $resultat['instant'] ) ) ? (int) $resultat['instant'] : time();
+
 	wp_nonce_field( 'stellbags_' . $genre, 'stellbags_' . $genre . '_nonce' );
 	printf( '<input type="hidden" name="stellbags_genre" value="%s">', esc_attr( $genre ) );
-	printf( '<input type="hidden" name="stellbags_instant" value="%d">', (int) time() );
+	printf( '<input type="hidden" name="stellbags_instant" value="%d">', (int) $instant );
+	printf( '<input type="hidden" name="stellbags_signature" value="%s">', esc_attr( stellbags_signer_instant( $genre, $instant ) ) );
 	// Jeton à usage unique : un deuxième envoi du même jeton est ignoré (US-42).
 	printf( '<input type="hidden" name="stellbags_jeton" value="%s">', esc_attr( wp_generate_password( 20, false ) ) );
 	echo '<p class="stb-pot-de-miel" aria-hidden="true"><label for="stb-site-' . esc_attr( $genre ) . '">' .
@@ -77,28 +97,64 @@ function stellbags_traiter_formulaires() {
 		return;
 	}
 
-	// Délai minimal : un formulaire envoyé en moins de trois secondes n'est pas humain.
-	$instant = isset( $_POST['stellbags_instant'] ) ? absint( $_POST['stellbags_instant'] ) : 0;
-	if ( ! $instant || ( time() - $instant ) < STELLBAGS_DELAI_MINIMAL ) {
+	// L'instant d'affichage doit porter la signature du site.
+	$instant   = isset( $_POST['stellbags_instant'] ) ? absint( $_POST['stellbags_instant'] ) : 0;
+	$signature = isset( $_POST['stellbags_signature'] ) ? sanitize_text_field( wp_unslash( $_POST['stellbags_signature'] ) ) : '';
+	if ( ! $instant || '' === $signature || ! hash_equals( stellbags_signer_instant( $genre, $instant ), $signature ) ) {
+		// Instant absent ou falsifié : on le dit (texte d'échec, comme pour un
+		// nonce refusé) plutôt que d'afficher une confirmation sans e-mail.
+		// Cas humain possible : une page ouverte avant la mise en ligne de cette
+		// correction ; la visiteuse retrouve un formulaire neuf et le numéro WhatsApp.
+		stellbags_resultat( $genre, array( 'etat' => 'echec' ) );
+		return;
+	}
+
+	// Délai minimal : un formulaire envoyé moins de trois secondes après son
+	// premier affichage n'est pas humain. On fait comme si tout allait bien.
+	// Un réaffichage après erreur garde l'instant d'origine (voir
+	// stellbags_champs_caches) : la correction rapide d'un champ passe donc.
+	if ( ( time() - $instant ) < STELLBAGS_DELAI_MINIMAL ) {
 		stellbags_resultat( $genre, array( 'etat' => 'ok' ) );
 		return;
 	}
 
-	// Jeton déjà vu : c'est un double appui, on n'envoie pas deux fois.
-	$jeton = isset( $_POST['stellbags_jeton'] ) ? sanitize_text_field( wp_unslash( $_POST['stellbags_jeton'] ) ) : '';
-	if ( $jeton ) {
+	/*
+	 * Jeton à usage unique (US-42). Un jeton déjà vu signifie un double appui ou
+	 * un renvoi par F5 : la saisie est quand même contrôlée, pour que la
+	 * visiteuse voie ses erreurs s'il y en a, mais aucun e-mail ne part.
+	 * Avant cette correction, un jeton déjà vu affichait directement la
+	 * confirmation : un double appui sur un formulaire mal rempli montrait T3
+	 * sans e-mail. Le formulaire réaffiché porte toujours un jeton neuf, donc
+	 * un réaffichage ne bloque jamais l'envoi suivant.
+	 */
+	$jeton   = isset( $_POST['stellbags_jeton'] ) ? sanitize_text_field( wp_unslash( $_POST['stellbags_jeton'] ) ) : '';
+	$cle     = '';
+	$deja_vu = false;
+	if ( '' !== $jeton ) {
 		$cle = 'stellbags_jeton_' . md5( $jeton );
 		if ( get_transient( $cle ) ) {
-			stellbags_resultat( $genre, array( 'etat' => 'ok' ) );
-			return;
+			$deja_vu = true;
+		} else {
+			set_transient( $cle, 1, HOUR_IN_SECONDS );
 		}
-		set_transient( $cle, 1, HOUR_IN_SECONDS );
 	}
 
 	if ( 'devis' === $genre ) {
-		stellbags_traiter_devis();
+		stellbags_traiter_devis( ! $deja_vu );
 	} else {
-		stellbags_traiter_inscription();
+		stellbags_traiter_inscription( ! $deja_vu );
+	}
+
+	$resultat = stellbags_resultat( $genre );
+	if ( is_array( $resultat ) ) {
+		// L'e-mail n'est pas parti : le jeton est libéré pour qu'un nouvel
+		// essai avec les mêmes données (F5) puisse réellement partir.
+		if ( ! $deja_vu && $cle && 'echec' === ( $resultat['etat'] ?? '' ) ) {
+			delete_transient( $cle );
+		}
+		// Instant d'origine, déjà contrôlé, à réémettre si le formulaire est réaffiché.
+		$resultat['instant'] = $instant;
+		stellbags_resultat( $genre, $resultat );
 	}
 }
 add_action( 'template_redirect', 'stellbags_traiter_formulaires' );
@@ -125,8 +181,13 @@ function stellbags_valider_contact( &$erreurs, &$valeurs ) {
 	return array( $nom, $tel );
 }
 
-/** Formulaire de devis. */
-function stellbags_traiter_devis() {
+/**
+ * Formulaire de devis.
+ *
+ * @param bool $envoyer Faux pour un jeton déjà vu (double appui, F5) : la
+ *                      saisie est contrôlée mais aucun e-mail ne part.
+ */
+function stellbags_traiter_devis( $envoyer = true ) {
 	$erreurs = array();
 	$valeurs = array();
 
@@ -189,7 +250,8 @@ function stellbags_traiter_devis() {
 		__( 'Projet', 'stellbags' )             => $message,
 	);
 
-	$envoye = stellbags_envoyer_demande( 'devis', $nom, $lignes, $fichier );
+	// Double appui : le premier envoi, identique, est déjà parti ou en cours.
+	$envoye = $envoyer ? stellbags_envoyer_demande( 'devis', $nom, $lignes, $fichier ) : true;
 
 	// La photo est jointe puis supprimée : aucune demande n'est conservée (Q9).
 	if ( $fichier && file_exists( $fichier ) ) {
@@ -204,8 +266,13 @@ function stellbags_traiter_devis() {
 	}
 }
 
-/** Formulaire d'inscription à la formation. */
-function stellbags_traiter_inscription() {
+/**
+ * Formulaire d'inscription à la formation.
+ *
+ * @param bool $envoyer Faux pour un jeton déjà vu (double appui, F5) : la
+ *                      saisie est contrôlée mais aucun e-mail ne part.
+ */
+function stellbags_traiter_inscription( $envoyer = true ) {
 	$erreurs = array();
 	$valeurs = array();
 
@@ -253,14 +320,16 @@ function stellbags_traiter_inscription() {
 		__( 'Message', 'stellbags' )            => $message,
 	);
 
+	// E-mail en texte brut : titre sans entité HTML (B-2).
 	if ( $niveau ) {
-		$lignes[ __( 'Niveau souhaité', 'stellbags' ) ] = get_the_title( $niveau );
+		$lignes[ __( 'Niveau souhaité', 'stellbags' ) ] = stellbags_titre_brut( $niveau );
 	}
 	if ( $session ) {
-		$lignes[ __( 'Session souhaitée', 'stellbags' ) ] = get_the_title( $session );
+		$lignes[ __( 'Session souhaitée', 'stellbags' ) ] = stellbags_titre_brut( $session );
 	}
 
-	if ( stellbags_envoyer_demande( 'inscription', $nom, $lignes ) ) {
+	// Double appui : le premier envoi, identique, est déjà parti ou en cours.
+	if ( ! $envoyer || stellbags_envoyer_demande( 'inscription', $nom, $lignes ) ) {
 		stellbags_resultat( 'inscription', array( 'etat' => 'ok' ) );
 	} else {
 		stellbags_saisies( $valeurs );
