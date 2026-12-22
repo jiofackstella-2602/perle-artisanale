@@ -18,6 +18,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  *   define( 'STELLBAGS_SMTP_UTILISATEUR', 'contact@exemple.net' );
  *   define( 'STELLBAGS_SMTP_MOTDEPASSE', '…' );
  *   define( 'STELLBAGS_SMTP_CHIFFREMENT', 'tls' );
+ *   define( 'STELLBAGS_SMTP_DELAI', 15 ); // facultatif, en secondes
+ *
+ * STELLBAGS_SMTP_DELAI (R-4) : temps d'attente maximal de chaque échange avec
+ * le serveur SMTP (connexion, puis chaque réponse attendue). Sans cette
+ * constante, 15 secondes. Il doit rester nettement inférieur au délai
+ * d'exécution accordé par l'hébergeur à une requête : sinon PHP peut être
+ * arrêté pendant l'envoi, avant que le jeton du formulaire soit remis en état
+ * et que la photo du devis soit supprimée. Valeur réelle À COMPLÉTER quand ce
+ * délai de l'hébergeur sera connu (Q-A2).
+ * Ce délai ne s'applique qu'à l'envoi par SMTP : sans STELLBAGS_SMTP_HOTE,
+ * WordPress passe par la fonction mail() de PHP, que ce réglage ne borne pas.
  */
 function stellbags_smtp( $phpmailer ) {
 	if ( ! defined( 'STELLBAGS_SMTP_HOTE' ) || ! defined( 'STELLBAGS_SMTP_UTILISATEUR' ) || ! defined( 'STELLBAGS_SMTP_MOTDEPASSE' ) ) {
@@ -33,6 +44,14 @@ function stellbags_smtp( $phpmailer ) {
 	$phpmailer->From       = STELLBAGS_SMTP_UTILISATEUR;
 	$phpmailer->FromName   = 'STELLBAGS';
 	$phpmailer->CharSet    = 'UTF-8';
+
+	/*
+	 * Délai d'attente SMTP (R-4). Propriété publique Timeout de PHPMailer, en
+	 * secondes ; sa valeur par défaut (300 s) est À VÉRIFIER dans
+	 * wp-includes/PHPMailer/PHPMailer.php. Au moins 1 seconde : une valeur
+	 * nulle ou négative dans wp-config.php ferait échouer toute connexion.
+	 */
+	$phpmailer->Timeout = defined( 'STELLBAGS_SMTP_DELAI' ) ? max( 1, (int) STELLBAGS_SMTP_DELAI ) : 15;
 }
 add_action( 'phpmailer_init', 'stellbags_smtp' );
 

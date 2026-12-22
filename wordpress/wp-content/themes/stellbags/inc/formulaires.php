@@ -124,6 +124,90 @@ function stellbags_empreinte_saisie( $genre ) {
 }
 
 /**
+ * Remet le jeton dans l'état où la requête l'a trouvé (R-1).
+ * - jeton neuf ($precedente faux) : il est supprimé ;
+ * - jeton qui portait une autre saisie : l'empreinte précédente est remise.
+ * Utilisée par stellbags_traiter_formulaires() et par le filet d'arrêt (R-4).
+ *
+ * @param string       $cle        Nom du transient du jeton.
+ * @param string|false $precedente Empreinte trouvée avant l'enregistrement, ou faux.
+ */
+function stellbags_remettre_jeton( $cle, $precedente ) {
+	if ( false === $precedente ) {
+		delete_transient( $cle );
+	} else {
+		set_transient( $cle, $precedente, HOUR_IN_SECONDS );
+	}
+}
+
+/**
+ * Filet de sécurité de l'envoi (R-4).
+ *
+ * Si PHP s'arrête sur une erreur fatale pendant le traitement d'un formulaire
+ * (délai d'exécution dépassé pendant l'envoi, mémoire épuisée par la pièce
+ * jointe…), le code qui suit l'envoi ne s'exécute pas. La fonction d'arrêt
+ * stellbags_filet_envoi_arret() fait alors ce qu'il aurait fait : remise en
+ * état du jeton et suppression de la photo de stb-temp/ (Q9, RG-23).
+ *
+ * Le filet est armé dès que la requête a enregistré le jeton ou déposé une
+ * photo, et désarmé IMMÉDIATEMENT après le retour de wp_mail, quel que soit le
+ * résultat : un e-mail parti ne peut donc jamais voir son jeton libéré par le
+ * filet. Il est remis à zéro à la fin de stellbags_traiter_formulaires().
+ *
+ * Limite : une requête tuée par le serveur (et non arrêtée par PHP) n'exécute
+ * aucune fonction d'arrêt. Seul le délai SMTP (stellbags_smtp) protège ce cas.
+ *
+ * @param array|null $modif Clés à changer : 'arme' (bool), 'cle' (string),
+ *                          'precedente' (string|false), 'fichier' (string).
+ * @return array État courant du filet.
+ */
+function stellbags_filet_envoi( $modif = null ) {
+	static $filet      = array(
+		'arme'       => false,
+		'cle'        => '',
+		'precedente' => false,
+		'fichier'    => '',
+	);
+	static $enregistre = false;
+
+	if ( is_array( $modif ) ) {
+		$filet = array_merge( $filet, array_intersect_key( $modif, $filet ) );
+		// Fonction d'arrêt enregistrée une seule fois par requête, au premier armement.
+		if ( $filet['arme'] && ! $enregistre ) {
+			register_shutdown_function( 'stellbags_filet_envoi_arret' );
+			$enregistre = true;
+		}
+	}
+	return $filet;
+}
+
+/**
+ * Fonction d'arrêt du filet (R-4). N'agit que si le filet est encore armé,
+ * c'est-à-dire si le traitement n'est pas allé jusqu'au retour de wp_mail ou
+ * jusqu'à la fin de stellbags_traiter_formulaires(). N'affiche jamais rien.
+ */
+function stellbags_filet_envoi_arret() {
+	$filet = stellbags_filet_envoi();
+	if ( ! $filet['arme'] ) {
+		return;
+	}
+	// Une seule exécution, même si cette fonction était rappelée.
+	stellbags_filet_envoi( array( 'arme' => false ) );
+
+	try {
+		if ( '' !== $filet['fichier'] && file_exists( $filet['fichier'] ) ) {
+			wp_delete_file( $filet['fichier'] );
+		}
+		if ( '' !== $filet['cle'] ) {
+			stellbags_remettre_jeton( $filet['cle'], $filet['precedente'] );
+		}
+	} catch ( Throwable $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
+		// Rien à afficher ni à faire de plus : la page est déjà en erreur.
+		unset( $e );
+	}
+}
+
+/**
  * Traite l'envoi, avant tout affichage.
  */
 function stellbags_traiter_formulaires() {
@@ -198,6 +282,14 @@ function stellbags_traiter_formulaires() {
 			$deja_vu = true;
 		} else {
 			set_transient( $cle, $empreinte, HOUR_IN_SECONDS );
+			// R-4 : si PHP s'arrête avant la remise ci-dessous, le filet la fera.
+			stellbags_filet_envoi(
+				array(
+					'arme'       => true,
+					'cle'        => $cle,
+					'precedente' => $precedente,
+				)
+			);
 		}
 	}
 
@@ -225,12 +317,18 @@ function stellbags_traiter_formulaires() {
 	 * peut pas libérer le jeton de la requête qui l'a enregistré (double appui).
 	 */
 	if ( ! $deja_vu && $cle && 'ok' !== ( is_array( $resultat ) ? ( $resultat['etat'] ?? '' ) : '' ) ) {
-		if ( false === $precedente ) {
-			delete_transient( $cle );
-		} else {
-			set_transient( $cle, $precedente, HOUR_IN_SECONDS );
-		}
+		stellbags_remettre_jeton( $cle, $precedente );
 	}
+
+	// Traitement terminé normalement : le filet d'arrêt (R-4) n'a plus rien à faire.
+	stellbags_filet_envoi(
+		array(
+			'arme'       => false,
+			'cle'        => '',
+			'precedente' => false,
+			'fichier'    => '',
+		)
+	);
 
 	if ( is_array( $resultat ) ) {
 		// Instant d'origine, déjà contrôlé, à réémettre si le formulaire est réaffiché.
@@ -313,6 +411,15 @@ function stellbags_traiter_devis( $envoyer = true ) {
 	$fichier = '';
 	if ( ! $erreurs && ! empty( $_FILES['photo']['name'] ) ) {
 		$fichier = stellbags_recevoir_photo( $erreurs );
+		if ( $fichier ) {
+			// R-4 : photo supprimée par le filet si PHP s'arrête avant la suppression normale.
+			stellbags_filet_envoi(
+				array(
+					'arme'    => true,
+					'fichier' => $fichier,
+				)
+			);
+		}
 	}
 
 	if ( $erreurs ) {
@@ -333,6 +440,10 @@ function stellbags_traiter_devis( $envoyer = true ) {
 
 	// Double appui : le premier envoi, identique, est déjà parti ou en cours.
 	$envoye = $envoyer ? stellbags_envoyer_demande( 'devis', $nom, $lignes, $fichier ) : true;
+
+	// R-4 : wp_mail a rendu la main. Filet désarmé tout de suite, pour qu'un
+	// e-mail parti ne voie jamais son jeton libéré ; la suite fait le ménage.
+	stellbags_filet_envoi( array( 'arme' => false ) );
 
 	// La photo est jointe puis supprimée : aucune demande n'est conservée (Q9).
 	if ( $fichier && file_exists( $fichier ) ) {
@@ -410,7 +521,12 @@ function stellbags_traiter_inscription( $envoyer = true ) {
 	}
 
 	// Double appui : le premier envoi, identique, est déjà parti ou en cours.
-	if ( ! $envoyer || stellbags_envoyer_demande( 'inscription', $nom, $lignes ) ) {
+	$envoye = ! $envoyer || stellbags_envoyer_demande( 'inscription', $nom, $lignes );
+
+	// R-4 : wp_mail a rendu la main. Filet désarmé tout de suite (voir devis).
+	stellbags_filet_envoi( array( 'arme' => false ) );
+
+	if ( $envoye ) {
 		stellbags_resultat( 'inscription', array( 'etat' => 'ok' ) );
 	} else {
 		stellbags_saisies( $valeurs );
