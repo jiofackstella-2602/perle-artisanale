@@ -4,20 +4,30 @@
 > **contraignants** pour les agents Front-end, Back-end, QA et DevOps. Un agent qui a
 > besoin d'un autre nom le signale, il ne le change pas de son côté.
 
-- **Version** : 0.4
-- **Dernière mise à jour** : 20/12/2026 (catégorie Cérémonie et taxonomie couleur retirées)
+- **Version** : 0.5
+- **Dernière mise à jour** : 22/12/2026
 - **Statut** : rédigé
-- **Sources** : `CLAUDE.md`, `docs/specifications.md` v0.3, `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`
-- **Dépend de** : `docs/charte.md` v0.2, dont le gabarit d'image est figé. Les cinq tailles
-  de la section 9.2 en sont reprises telles quelles.
+- **Changements de la v0.5** : alignement sur `docs/specifications.md` v1.1 (trois catégories,
+  ni Cérémonie ni couleur, une seule formation, plus de texte T6) ; « thème enfant » corrigé
+  en « thème autonome » ; noms réellement utilisés par le code reportés dans le document
+  (capacités, variable de filtre `categorie`, réglages, taille `stb-ouverture`, fonctions
+  d'aide, champs des formulaires, constantes SMTP) ; règle de cache des pages à formulaire ;
+  section 12.5 qui liste les écarts entre ce document et le code du thème.
+- **Historique** : v0.4 du 20/12/2026 (catégorie Cérémonie et taxonomie couleur retirées).
+- **Sources** : `CLAUDE.md` (relu le 22/12/2026), `docs/specifications.md` v1.1,
+  `docs/charte.md` v0.3, `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, code du thème
+  `wordpress/wp-content/themes/stellbags/` lu le 22/12/2026.
+- **Dépend de** : `docs/charte.md` v0.3, dont le gabarit d'image est figé. Les tailles de la
+  section 9.2 en sont reprises telles quelles.
 
 **Conventions de lecture**
 
 | Marque | Signification |
 |---|---|
 | `À COMPLÉTER` | Information que l'Architecte ne peut pas décider seul. Regroupées en section 12. |
-| `À VÉRIFIER` | Nom d'extension ou de fonction à confirmer avant d'écrire du code. |
+| `À VÉRIFIER` | Nom d'extension, de fonction ou de comportement à confirmer avant d'écrire du code. |
 | [S-x] | Renvoi à la section x de `docs/specifications.md`. |
+| [E-n] | Renvoi à l'écart n entre ce document et le code (section 12.5). |
 
 ---
 
@@ -25,48 +35,60 @@
 
 ### 1.1 Principe
 
-**WordPress sur hébergement mutualisé**, thème enfant léger écrit à la main, sans
-constructeur de pages. Décision validée, non rediscutée.
+**WordPress sur hébergement mutualisé**, **thème autonome** léger écrit à la main, sans
+constructeur de pages et sans framework CSS. Décision validée, non rediscutée (`CLAUDE.md`
+section 2, décision du 18/12/2026, voir 1.3).
 
-Le site est entièrement **servi en pages HTML mises en cache**. Le PHP ne s'exécute à chaque
-visite que pour l'administration et pour l'envoi des deux formulaires. Aucune page publique
-ne dépend de JavaScript pour afficher son contenu : le JavaScript n'ajoute que du confort
-(agrandissement des photos, ouverture du menu).
+Le site est entièrement **servi en pages HTML mises en cache**, sauf les deux pages qui
+portent un formulaire (Sur mesure et Formation, voir 9.3). Le PHP ne s'exécute à chaque
+visite que pour l'administration, pour ces deux pages et pour le traitement des envois.
+Aucune page publique ne dépend de JavaScript pour afficher son contenu : le JavaScript
+n'ajoute que du confort (agrandissement des photos, fermeture du menu au clavier ou au clic
+extérieur).
+
+Le site n'est **pas une boutique** : ni panier, ni paiement, ni compte client, ni stock
+[S-8.1, RG-06]. Le parcours clé est accueil → catalogue → fiche produit → WhatsApp [S-2.2].
 
 ### 1.2 Les trois couches
 
 | Couche | Ce qu'elle contient | Agent responsable |
 |---|---|---|
-| Contenu | CPT, taxonomies, champs personnalisés, réglages du site | Back-end |
+| Contenu | CPT, taxonomie, champs personnalisés, réglages du site | Back-end |
 | Gabarits | Fichiers PHP du thème, HTML produit | Front-end, à partir des maquettes UX/UI |
 | Exploitation | Hébergement, cache, https, sauvegardes, statistiques | DevOps |
 
 ### 1.3 Thème autonome — décision tranchée
 
-`CLAUDE.md` impose un **thème enfant**. Un thème enfant suppose un thème parent.
-
 **Décision de la direction de projet, 18/12/2026 : thème autonome, pas thème enfant.**
-Un thème enfant d'un thème du dépôt
-officiel nous rend dépendants des mises à jour du parent et charge sa feuille de style
-entière, ce qui coûte directement sur le budget de 3 secondes en 3G. Nous écrivons un thème
-**autonome** dans `wordpress/wp-content/themes/stellbags/`, au même emplacement que celui
-prévu par `CLAUDE.md`.
+Un thème enfant suppose un thème parent : il nous rendrait dépendants de ses mises à jour et
+chargerait sa feuille de style entière, ce qui coûte directement sur le budget de 3 secondes
+en 3G. Nous écrivons un thème **autonome** dans `wordpress/wp-content/themes/stellbags/`.
 
 Conséquence : les mises à jour de sécurité portent sur le cœur de WordPress et les
 extensions, pas sur le thème, qui est notre code. C'est cohérent avec RG-45 (reprise du site
 par un autre développeur) [S-6.6].
 
-`CLAUDE.md` section 2 a été corrigé en conséquence le 18/12/2026 : il dit désormais « thème
-autonome léger ». Il n'y a plus de contradiction entre les deux documents, et la question
-Q-A1 est close.
+`CLAUDE.md` section 2 dit « thème autonome léger » depuis le 18/12/2026. Q-A1 est close.
+La fiche de l'Agent Architecte (`.claude/agents/`) parle encore de « thème enfant » : c'est
+`CLAUDE.md` qui fait foi (voir 12.6).
 
 ### 1.4 Versions
 
 | Élément | Version visée | Remarque |
 |---|---|---|
 | WordPress | 6.4 ou plus | Images `lazy` et `fetchpriority` gérées par le cœur |
-| PHP | 8.1 ou plus | À confirmer avec l'hébergeur retenu (Q-A2) |
+| PHP | 8.1 ou plus | Le code utilise `str_starts_with` (PHP 8.0 minimum). À confirmer avec l'hébergeur retenu (Q-A2) |
 | MySQL ou MariaDB | version standard de l'hébergeur | Aucun besoin particulier |
+
+### 1.5 Constantes du thème
+
+| Constante | Valeur | Fichier |
+|---|---|---|
+| `STELLBAGS_VERSION` | `'0.1.0'` : sert au numéro de version des fichiers CSS et JS. À augmenter à chaque livraison, sinon les navigateurs gardent l'ancienne feuille [E-23] | `functions.php` |
+| `STELLBAGS_DIR` | `get_template_directory()` | `functions.php` |
+| `STELLBAGS_DELAI_MINIMAL` | `3` secondes entre affichage et envoi d'un formulaire | `inc/formulaires.php` |
+| `STELLBAGS_TAILLE_MAX` | `8388608` octets (8 Mo), photo d'inspiration | `inc/formulaires.php` |
+| `STELLBAGS_SMTP_*` | voir 10.2 : déclarées dans `wp-config.php`, **jamais dans le dépôt** | — |
 
 ---
 
@@ -75,26 +97,41 @@ Q-A1 est close.
 ```
 wordpress/wp-content/themes/stellbags/
 ├── style.css                     en-tête du thème + styles (fichier unique)
-├── functions.php                 point d'entrée : charge les fichiers de /inc
-├── screenshot.png
+├── functions.php                 point d'entrée : constantes + require_once des fichiers de inc/
+├── README.md                     notes du Back-end (installation, points de vigilance)
+├── screenshot.png                À COMPLÉTER : absent du code au 22/12/2026 (facultatif)
+│
+├── header.php                    en-tête commun : logo, menu (balise details), lien d'évitement
+├── footer.php                    pied de page, réseaux, pages légales, bouton WhatsApp flottant
+├── index.php                     gabarit de secours exigé par WordPress
+├── front-page.php                accueil
+├── archive-produit.php           catalogue /creations/
+├── taxonomy-categorie-produit.php  page d'une catégorie /creations/<slug>/
+├── single-produit.php            fiche produit
+├── page.php                      pages de texte : Atelier, Mentions légales, Données personnelles
+├── page-sur-mesure.php           Sur mesure + formulaire de devis
+├── page-formation.php            Formation + formulaire d'inscription
+├── page-realisations.php         galerie Réalisations
+├── page-contact.php              Contact, horaires, livraison
+├── 404.php                       page introuvable
 │
 ├── inc/                          code PHP, un fichier par sujet
-│   ├── setup.php                 supports du thème, menus, tailles d'images
-│   ├── affichage.php             fonctions d'aide des gabarits (prix, champs)
-│   ├── assets.php                chargement des styles et scripts
+│   ├── setup.php                 supports du thème, menus, pages créées à l'activation
+│   ├── assets.php                chargement des styles, scripts et polices
+│   ├── images.php                tailles déclarées, galerie, photo principale, visuel neutre
 │   ├── post-types.php            CPT produit, formation, session, realisation
-│   ├── taxonomies.php            catégorie de produit
-│   ├── meta-produit.php          champs d'un produit (boîtes d'édition)
+│   ├── taxonomies.php            catégorie de produit, ses trois termes, liste déroulante
+│   ├── meta-produit.php          champs d'un produit, contrôles de publication, Dupliquer
 │   ├── meta-formation.php        champs formation et session
 │   ├── meta-realisation.php      champs d'une réalisation
-│   ├── reglages.php              page de réglages du site (coordonnées, réseaux)
-│   ├── roles.php                 rôle « gérante »
-│   ├── requetes.php              pre_get_posts : tri, pagination, filtres
+│   ├── reglages.php              page Réglages → STELLBAGS
+│   ├── roles.php                 rôle « gerante » et capacités
+│   ├── requetes.php              pre_get_posts, produits masqués, sessions, plan de site, cache
 │   ├── whatsapp.php              fabrication des liens wa.me
-│   ├── formulaires.php           devis et inscription : validation et envoi
-│   ├── mail.php                  réglage SMTP, gabarits des e-mails
+│   ├── affichage.php             fonctions d'aide des gabarits (prix, menu, textes T1-T8, logos)
 │   ├── seo.php                   titre, description, balises de partage
-│   └── images.php                tailles déclarées, image de remplacement
+│   ├── mail.php                  réglage SMTP, envoi des demandes
+│   └── formulaires.php           devis et inscription : validation et envoi
 │
 ├── gabarits/                     fragments réutilisables (get_template_part)
 │   ├── carte-produit.php
@@ -105,18 +142,35 @@ wordpress/wp-content/themes/stellbags/
 │   └── formulaire-inscription.php
 │
 ├── js/
-│   ├── menu.js                   ouverture du menu sur téléphone
+│   ├── menu.js                   Échap et clic extérieur referment le menu
 │   └── lightbox.js               agrandissement des photos
 │
-├── img/
-│   └── produit-sans-photo.webp   visuel neutre (US-30)
+├── fonts/                        deux fichiers WOFF2, licence SIL OFL (charte 2.1)
+│   ├── cormorant-garamond-600.woff2
+│   ├── dancing-script-600.woff2
+│   └── README.md
 │
-└── (gabarits de page, à la racine — voir section 5)
+└── img/
+    ├── produit-sans-photo.svg    visuel neutre quand un produit n'a pas de photo (US-30)
+    ├── logo-marque.png           emblème 96 px : barre du haut, icône d'onglet
+    ├── logo-stellbags.png        emblème en grand, accueil
+    ├── logo-stellbags.svg        filet de secours si un PNG manque
+    └── partage-defaut.jpg        À CRÉER : aperçu de partage par défaut, 1200 × 630 [E-4]
 ```
 
-**Règle** : `functions.php` ne contient que des `require_once`. Aucune logique n'y est
-écrite. Chaque fichier de `inc/` est autonome et porte un commentaire d'en-tête de trois
-lignes disant ce qu'il fait.
+**Règle** : `functions.php` ne contient que des constantes et des `require_once`. Aucune
+logique n'y est écrite. Chaque fichier de `inc/` est autonome et porte un commentaire
+d'en-tête de quelques lignes disant ce qu'il fait.
+
+**Emplacements de menu** déclarés dans `inc/setup.php` : `principal` (Accueil + six
+rubriques) et `pied`. Sans menu réglé dans l'administration, `stellbags_menu_principal()`
+affiche les sept entrées dans l'ordre de [S-3.1]. L'emplacement `pied` est déclaré mais pas
+utilisé par `footer.php` [E-24].
+
+**Pages créées à l'activation** (`stellbags_pages_obligatoires()`, `inc/setup.php`) :
+`accueil`, `sur-mesure`, `formation`, `realisations`, `atelier`, `contact`,
+`mentions-legales`, `donnees-personnelles`. La page `accueil` devient la page d'accueil
+statique (`show_on_front = page`). L'activation ne remplace jamais un texte déjà saisi.
 
 ---
 
@@ -127,9 +181,9 @@ lignes disant ce qu'il fait.
 | Type | Nom technique | Public | Archive | Pourquoi |
 |---|---|---|---|---|
 | Produit | `produit` | oui | `/creations/` | Le catalogue [S-3.2] |
-| Niveau de formation | `formation` | non | — | Initiation et perfectionnement [S-5.3] |
-| Session de formation | `session` | non | — | Une date de début par session |
-| Réalisation | `realisation` | non | — | Galerie de créations portées [S-4.7] |
+| Niveau de formation | `formation` | non | — | Une seule formation aujourd'hui [S-4.6] ; la structure en accepte plusieurs |
+| Session de formation | `session` | non | — | Une date de début par session ; aucune publiée par choix de la cliente [S-4.6] |
+| Réalisation | `realisation` | non | — | Galerie d'inspiration [S-4.7] |
 
 `Public : non` signifie que le contenu n'a pas de page à lui : il est affiché à l'intérieur
 d'une page, et son adresse directe renvoie une 404. C'est voulu : le CDC ne demande pas de
@@ -143,48 +197,93 @@ page par session ni par photo de galerie.
 | `has_archive` | `'creations'` | L'archive devient `/creations/` |
 | `rewrite` | `[ 'slug' => 'creations/produit', 'with_front' => false ]` | Sépare définitivement l'adresse d'un produit de celle d'une catégorie [S-3.2] |
 | `menu_icon` | `'dashicons-products'` | Icône du cœur de WordPress |
+| `menu_position` | `20` | — |
 | `supports` | `[ 'title', 'editor', 'thumbnail' ]` | Titre = nom du produit ; éditeur = description ; image mise en avant = photo principale |
 | `show_in_rest` | `true` | Édition moderne, et administration utilisable sur téléphone |
-| `capability_type` | `'produit'` | Permet de donner les droits à la gérante sans en faire une administratrice |
+| `capability_type` | `[ 'produit', 'produits' ]` | Forme singulier/pluriel : donne `edit_produits`, `publish_produits`, etc. [E-6] |
 | `map_meta_cap` | `true` | Obligatoire avec un `capability_type` personnalisé |
+| `exclude_from_search` | `false` | — |
 | `labels` | tous en français | US-100 : écrans en français |
 
-### 3.3 Taxonomies
+Les CPT `formation`, `session` et `realisation` utilisent **le même `capability_type`**
+`[ 'produit', 'produits' ]` : la gérante qui peut gérer les produits peut gérer la formation,
+les sessions et la galerie, sans liste de droits supplémentaire. `session` est rangé sous le
+menu de `formation` (`show_in_menu => 'edit.php?post_type=formation'`).
 
-| Taxonomie | Nom technique | Hiérarchique | Rewrite | Termes |
-|---|---|---|---|---|
-| Catégorie de produit | `categorie-produit` | `true` | `[ 'slug' => 'creations', 'with_front' => false ]` | Trois, fixés [S-6.6 RG-01] |
+| CPT | `supports` |
+|---|---|
+| `formation` | `[ 'title', 'editor', 'page-attributes' ]` (l'ordre sert à trier les niveaux) |
+| `session` | `[ 'title' ]` |
+| `realisation` | `[ 'title', 'thumbnail' ]` |
+
+### 3.3 Taxonomie
+
+| Taxonomie | Nom technique | Hiérarchique | Rewrite | Variable de requête | Termes |
+|---|---|---|---|---|---|
+| Catégorie de produit | `categorie-produit` | `true` | `[ 'slug' => 'creations', 'with_front' => false ]` | `categorie` | Trois, fixés [S-6.1 RG-01] |
+
+Autres arguments, fixés par le code et retenus [E-7] :
+
+| Argument | Valeur | Raison |
+|---|---|---|
+| `query_var` | `'categorie'` | Nom court et sans tiret pour le filtre en `GET` : `/creations/?categorie=sacs` |
+| `capabilities` | `manage_terms`, `edit_terms`, `delete_terms` → `manage_categories_produit` ; `assign_terms` → `assign_categories_produit` | La gérante classe un produit mais ne crée, ne renomme ni ne supprime une catégorie |
+| `meta_box_cb` | `'stellbags_meta_box_categorie'` | Liste déroulante : une seule catégorie par produit |
+| `show_admin_column` | `true` | Catégorie visible dans la liste des produits |
 
 **La taxonomie `couleur` a été retirée le 20/12/2026** à la demande de Dakris, avec son
 filtre, son gabarit `taxonomy-couleur.php` et ses capacités `manage_couleurs` /
-`assign_couleurs`. Ne pas la réintroduire sans le lui demander.
+`assign_couleurs`. **La catégorie Cérémonie a été retirée le même jour** : les sacs de
+mariée sont rangés dans Sacs. Ne réintroduire ni l'une ni l'autre sans le demander à Dakris
+(`CLAUDE.md` section 2).
 
-**Termes de `categorie-produit`**, créés une fois au premier chargement du thème et non
-modifiables par la gérante :
+**Termes de `categorie-produit`**, définis une fois dans `stellbags_categories()`
+(`inc/taxonomies.php`), créés à l'activation du thème par `stellbags_creer_categories()` et
+non modifiables par la gérante. L'ordre du tableau est l'ordre d'affichage partout (accueil,
+filtre, formulaire de devis).
 
 | Nom affiché | Slug | Source |
 |---|---|---|
-| Sacs | `sacs` | [S-3.2]. Reçoit les sacs de mariée depuis le 20/12/2026 |
+| Sacs | `sacs` | [S-3.2]. Reçoit les sacs de mariée et de cérémonie depuis le 20/12/2026 |
 | Porte-clés | `porte-cles` | [S-3.2] |
 | Accessoires | `accessoires` | [S-3.2] |
 
-**Interdits de slug** : un terme de `categorie-produit` ne peut jamais avoir le slug
-`produit`, sinon son adresse entrerait en conflit avec celle des fiches produit. Le Back-end
-refuse ce slug avec un message explicite.
+**Slug interdit** : un terme de `categorie-produit` ne peut jamais avoir le slug `produit`,
+sinon son adresse entrerait en conflit avec celle des fiches produit. Le filtre
+`pre_term_slug` (fonction `stellbags_refuser_slug_produit`) le remplace par `produit-2`.
+Seul un administrateur peut créer un terme, donc le cas ne se présente qu'à lui [E-8].
 
-**Catégorie unique par produit** : la taxonomie est hiérarchique, donc WordPress affiche des
-cases à cocher. Le Back-end remplace l'affichage par une **liste déroulante** et ne conserve
-que le premier terme à l'enregistrement. Décision prise le 18/12/2026 sur Q4 [S-9.1].
+**Catégorie unique et obligatoire** : la taxonomie est hiérarchique, donc WordPress
+afficherait des cases à cocher. Le thème les remplace par une **liste déroulante** et ne
+conserve qu'un terme à l'enregistrement. Un produit sans catégorie ne peut pas être publié
+(4.2). Décision du 18/12/2026 sur Q4 [S-9.1].
 
 **Un produit par coloris** : décidé le 18/12/2026 pour que le filtre couleur ne soit pas
 menteur. **Ce filtre ayant été retiré le 20/12/2026, la règle n'est plus obligatoire** : la
 gérante crée une fiche par coloris si elle veut montrer chaque couleur en photo, sinon une
-seule fiche suffit. La liste des produits garde l'action **Dupliquer**, qui reste utile : la
-copie reprend la catégorie, les champs et les photos, laisse la référence vide et part en
-brouillon.
+seule fiche suffit. La liste des produits garde l'action **Dupliquer**
+(`admin.php?action=stellbags_dupliquer`) : la copie reprend la catégorie, les champs et les
+photos, laisse la référence vide et part en brouillon.
 
 **Volume attendu** : 40 à 60 produits (décision du 18/12/2026 sur Q3), soit 4 à 5 pages de
 12. La pagination ne change pas.
+
+### 3.4 Rôle et capacités
+
+| Capacité | Rôle `gerante` | `administrator` | Sert à |
+|---|---|---|---|
+| `edit_produits`, `edit_others_produits`, `edit_published_produits`, `edit_private_produits` | oui | oui | Modifier produits, formations, sessions, réalisations |
+| `publish_produits`, `read_private_produits`, `create_produits` | oui | oui | Publier, créer, Dupliquer |
+| `delete_produits`, `delete_others_produits`, `delete_published_produits`, `delete_private_produits` | oui | oui | Supprimer |
+| `assign_categories_produit` | oui | oui | Choisir la catégorie d'un produit |
+| `manage_categories_produit` | **non** | oui | Créer, renommer, supprimer une catégorie |
+| `manage_stellbags` | oui | oui | Page Réglages → STELLBAGS |
+| `upload_files` | oui | oui | Envoyer des photos |
+| `edit_pages`, `edit_others_pages`, `edit_published_pages`, `publish_pages` | oui | oui | Modifier les textes des pages (Atelier, Contact, pages légales…) |
+
+Le rôle est créé par `stellbags_creer_role_gerante()` à l'activation. Il n'a ni
+`install_plugins`, ni `edit_themes`, ni `create_users`. Les menus Articles, Commentaires et
+Outils sont retirés de son administration.
 
 ---
 
@@ -194,55 +293,77 @@ brouillon.
 
 **Décision : champs écrits à la main**, en boîtes d'édition natives de WordPress
 (`add_meta_box`), et déclarés avec `register_post_meta` pour être disponibles partout.
+C'est ce que fait le code (`inc/meta-produit.php`).
 
 Pourquoi pas une extension de champs (type ACF) : elle ajoute une dépendance pour une
 douzaine de champs simples, et RG-45 demande qu'un autre développeur puisse reprendre le
-site. Les écrans natifs de WordPress sont déjà utilisables sur un téléphone de 360 px, ce
-qui est l'exigence réelle (US-100).
+site. Les écrans natifs de WordPress sont utilisables sur un téléphone de 360 px, ce qui est
+l'exigence réelle (US-100), **à une exception près** : le choix des photos supplémentaires,
+qui doit passer par le sélecteur de médias de WordPress et non par une saisie d'identifiants
+[E-3].
 
-Alternative si le Back-end juge le coût trop élevé : Advanced Custom Fields, version
-gratuite, avec les champs **déclarés en PHP dans le thème** et non en base, pour rester
-versionnés. À arbitrer avant de coder (Q-A3).
+Q-A3 est appliquée dans le code ; sa confirmation par la direction reste à acter (12.1).
 
 ### 4.2 Champs d'un produit
 
-Tous préfixés `stb_`. « Obligatoire » reprend [S-5.1] : **Oui** bloque la publication,
-**Attendu** affiche un avertissement, **Non** est facultatif.
+Tous préfixés `stb_`, stockés en méta de type `string`. « Obligatoire » reprend [S-5.1] :
+**Oui** bloque la publication (le produit repasse en brouillon et un message nomme le champ),
+**Attendu** est demandé sans bloquer, **Non** est facultatif.
 
 | Nom technique | Type | Obligatoire | Défaut | Où il s'affiche |
 |---|---|---|---|---|
 | *titre du contenu* | texte | Oui | — | Fiche, carte, message WhatsApp, balise de partage |
-| `stb_reference` | texte, unique | Oui | vide | Fiche, message WhatsApp |
+| *terme de `categorie-produit`* | un des 3 termes | Oui | aucun | Fil d'ariane, fiche, choix du message WhatsApp, produits similaires |
+| `stb_reference` | texte, unique | Oui | vide | Fiche, carte, message WhatsApp |
 | *image mise en avant* | média | Oui à la publication | — | Carte, fiche, balise de partage |
-| `stb_galerie` | liste d'ID de médias | Non | vide | Fiche : photos 2 à 6 |
+| `stb_galerie` | ID de médias séparés par des virgules, 5 au maximum | Non | vide | Fiche : photos 2 à 6 |
+| *texte alternatif* (champ natif du média) | texte | Non | nom du produit si vide | Attribut `alt` de la photo principale |
 | `stb_mode_prix` | choix : `fixe`, `a_partir_de` | Oui | `fixe` | Carte, fiche |
 | `stb_montant` | entier, > 0 | Oui | vide | Carte, fiche |
 | *contenu de l'éditeur* | texte long | Attendu | — | Fiche : description |
-| `stb_dimensions` | texte | Attendu | vide | Fiche |
+| `stb_dimensions` | texte, en centimètres | Attendu | vide | Fiche |
 | `stb_delai` | texte | Attendu | vide | Fiche |
 | `stb_personnalisable` | `0` ou `1` | Attendu | `0` | Fiche |
 | `stb_epuise` | `0` ou `1` | Attendu | `0` | Carte, fiche |
 | `stb_masque` | `0` ou `1` | Attendu | `0` | Nulle part : retire le produit du site |
 | *date de publication* | date | automatique | maintenant | Tri du catalogue et des nouveautés |
 
-**Unicité de `stb_reference`** : contrôlée à l'enregistrement par une requête sur la méta.
-En cas de doublon, l'enregistrement est refusé et le message nomme le produit qui porte déjà
-cette référence [S-5.1].
+Le champ **couleur** de produit n'existe plus depuis le 20/12/2026 [S-5.1].
+
+**Liste des champs en un seul endroit** : `stellbags_champs_produit()` renvoie la définition
+de chaque champ (libellé, type, caractère obligatoire, aide). Les contrôles, l'affichage de
+la boîte et la duplication la lisent tous ; un champ ajouté ailleurs serait ignoré.
+
+**Photos** : une photo au moins à la publication (image mise en avant). Moins de trois :
+avertissement sans blocage. Plus de six au total : [S-5.1] demande un **refus avec message** ;
+le code tronque aujourd'hui en silence [E-20].
+
+**Unicité de `stb_reference`** : contrôlée à l'enregistrement par une requête sur la méta
+(`stellbags_reference_en_double()`). En cas de doublon, le produit repasse en brouillon et le
+message cite la référence en double [S-5.1].
 
 **`stb_masque` et la publication** : le produit reste au statut « publié » dans
-l'administration. C'est l'affichage public qui l'exclut, par `pre_get_posts` et par un
-contrôle sur la fiche elle-même, qui renvoie une 404 [S-4.11 US-101]. Deux réglages
-distincts et réversibles, comme demandé.
+l'administration. C'est l'affichage public qui l'exclut : par `pre_get_posts` sur le
+catalogue et les catégories, par `stellbags_condition_visible()` dans toute requête du
+thème, par le filtre `wp_sitemaps_posts_query_args` sur le plan de site, et par
+`stellbags_404_si_masque()` sur la fiche elle-même, qui renvoie une 404 [S-4.11 US-101].
+Deux réglages distincts et réversibles, comme demandé.
 
 ### 4.3 Champs d'un niveau de formation (`formation`)
 
+Une seule formation est décrite aujourd'hui, dans le **texte de la page Formation**
+[S-4.6]. Le CPT reste en place si un second niveau revient. Tant qu'aucun `formation` n'est
+publié, la page n'affiche que son texte.
+
 | Nom technique | Type | Obligatoire | Où |
 |---|---|---|---|
-| *titre* | texte | Oui | Page Formation : « Initiation », « Perfectionnement » |
+| *titre* | texte | Oui | Page Formation, choix du niveau dans le formulaire |
 | *contenu* | texte long | Oui | Programme |
 | `stb_duree` | texte | Oui | Page Formation |
 | `stb_tarif` | entier FCFA | Oui | Page Formation |
 | `stb_materiel` | texte long | Attendu | Page Formation |
+
+Le caractère « Oui » vient de [S-5.3] ; le code ne le contrôle pas encore [E-21].
 
 ### 4.4 Champs d'une session (`session`)
 
@@ -253,7 +374,8 @@ distincts et réversibles, comme demandé.
 | `stb_formation_id` | ID d'un `formation` | Oui | Rattachement au niveau |
 
 Le format `AAAA-MM-JJ` est imposé parce qu'il se trie comme du texte : la requête des
-sessions à venir et leur tri ne demandent aucune conversion [S-4.6 US-50].
+sessions à venir (`stellbags_sessions_a_venir()`) et leur tri ne demandent aucune conversion
+[S-4.6 US-50]. Une date dans un autre format est vidée à l'enregistrement.
 
 ### 4.5 Champs d'une réalisation (`realisation`)
 
@@ -262,55 +384,84 @@ sessions à venir et leur tri ne demandent aucune conversion [S-4.6 US-50].
 | *image mise en avant* | média | Oui | Galerie |
 | `stb_accord` | `0` ou `1` | Oui, doit valoir `1` | Jamais affiché |
 | `stb_legende` | texte | Non | Sous la photo |
+| *texte alternatif* (champ natif du média) | texte | Attendu | Attribut `alt` |
 
-Tant que `stb_accord` ne vaut pas `1`, la publication est refusée [S-6.4 RG-25].
+Tant que `stb_accord` ne vaut pas `1` ou qu'il n'y a pas de photo, la réalisation repasse en
+brouillon [S-6.4 RG-25]. Le message qui l'explique à la gérante n'est pas affiché par le code
+actuel [E-19]. La forme de l'accord (écrit, message WhatsApp, cas des enfants) reste à
+définir par la cliente (Q31).
 
 ### 4.6 Réglages du site
 
-Une page d'administration unique, `Réglages → STELLBAGS`, qui répond à US-104 : chaque
-information se modifie à un seul endroit.
+Une page d'administration unique, `Réglages → STELLBAGS` (slug d'écran `stellbags`, groupe
+`stellbags_reglages`, capacité `manage_stellbags`), qui répond à US-104 : chaque information
+se modifie à un seul endroit. Lecture par `stellbags_reglage( $cle )`, qui rend la valeur de
+départ si l'option n'existe pas.
 
 | Option | Contenu | Valeur de départ |
 |---|---|---|
-| `stb_whatsapp` | Numéro au format international, sans espace | `237681701156` |
-| `stb_telephone` | Numéro d'appel | À COMPLÉTER (Q-A4) |
-| `stb_email` | Adresse de réception des formulaires | `jiofackstella@gmail.com` |
+| `stb_whatsapp` | Numéro au format international, sans espace ni `+` | `237681701156` |
+| `stb_telephone` | Numéro d'appel, s'il diffère du WhatsApp | vide ; À COMPLÉTER (Q-A4, Q24) |
+| `stb_email` | Adresse de réception des formulaires | `jiofackstella@gmail.com` [S-6.3 RG-20] ; le code part de vide [E-11] |
 | `stb_facebook`, `stb_instagram`, `stb_tiktok` | Adresses des comptes | vide (Q26) |
-| `stb_horaires` | Texte libre | À COMPLÉTER (Q24) |
-| `stb_quartier` | Texte libre | À COMPLÉTER (Q24) |
-| `stb_carte_url` | Lien Google Maps | À COMPLÉTER (Q24) |
+| `stb_horaires` | Texte libre, plusieurs lignes | vide ; À COMPLÉTER (Q24) |
+| `stb_quartier` | Ville et quartier | `Yaoundé` ; quartier À COMPLÉTER (Q24) |
+| `stb_carte_url` | Lien Google Maps | vide ; À COMPLÉTER (Q24) |
+| `stb_accroche` | Phrase d'accroche de l'accueil | « L'art du perlage, au service de votre style ! » [S-7.3, citation de la cliente] |
+| `stb_devise` | Devise, en cercle autour du logo de l'accueil et dans le pied de page | « Créativité – Élégance – Savoir-faire » [S-7.3, citation de la cliente] |
+| `stb_bienvenue` | Message d'accueil à côté de la photo | Texte version A de `docs/charte.md` 3.3 bis, **à faire valider par la cliente** |
 
-Un lien de réseau social vide n'affiche aucune icône : aucun lien mort ni factice
-[S-4.1 US-03].
+Un lien de réseau social vide n'affiche aucun lien : aucun lien mort ni factice
+[S-4.1 US-03]. Un réglage de texte vide fait disparaître son bloc.
+
+### 4.7 Champs de référencement
+
+Boîte « Référencement » sur les **pages** et les **produits** (`inc/seo.php`).
+
+| Nom technique | Type | Obligatoire | Où |
+|---|---|---|---|
+| `stb_seo_titre` | texte, 70 caractères au maximum | Non : vide, le titre du contenu est repris | Balise `<title>`, `og:title` |
+| `stb_seo_description` | texte, 160 caractères au maximum | Non : vide, début du contenu | `meta description`, `og:description` |
 
 ---
 
 ## 5. Table des routes
 
+Slugs proposés par l'analyste [S-3], à valider avant mise en ligne (Q1) : les changer après
+casserait les liens partagés.
+
 | Adresse | Gabarit | Contenu | User story |
 |---|---|---|---|
-| `/` | `front-page.php` | Accueil | US-10 à US-13 |
+| `/` | `front-page.php` (page `accueil`) | Accueil | US-10 à US-13 |
 | `/creations/` | `archive-produit.php` | Catalogue complet, 12 par page | US-20 à US-22 |
-| `/creations/sacs/` | `taxonomy-categorie-produit.php` | Catégorie Sacs, avec son texte propre (sacs de mariée) | US-11, Q11 |
+| `/creations/?categorie=<slug>` | `archive-produit.php` ou `taxonomy-categorie-produit.php` | Vue filtrée par le formulaire du catalogue | US-21 |
+| `/creations/sacs/` | `taxonomy-categorie-produit.php` | Catégorie Sacs, avec son texte sur la cérémonie (description du terme) et un bouton vers `#devis` | US-11, US-110, Q11 |
 | `/creations/porte-cles/` | `taxonomy-categorie-produit.php` | Catégorie Porte-clés | US-11 |
 | `/creations/accessoires/` | `taxonomy-categorie-produit.php` | Catégorie Accessoires | US-11 |
+| `/creations/page/<n>/`, `/creations/<slug>/page/<n>/` | idem | Pages suivantes | US-20 |
 | `/creations/produit/<nom>/` | `single-produit.php` | Fiche produit | US-30 à US-35 |
-| `/sur-mesure/` | `page-sur-mesure.php` | Étapes, gros, formulaire de devis | US-40 à US-42 |
-| `/formation/` | `page-formation.php` | Niveaux, dates, inscription | US-50, US-51 |
-| `/realisations/` | `page-realisations.php` | Galerie | US-60 |
-| `/atelier/` | `page.php` | Histoire et engagements | US-70 |
-| `/contact/` | `page-contact.php` | Coordonnées, carte, livraison | US-80 à US-82 |
+| `/sur-mesure/` | `page-sur-mesure.php` | Texte de la cliente, formulaire de devis (`#devis`) | US-40 à US-42 |
+| `/formation/` | `page-formation.php` | Texte de la cliente, dates si publiées, inscription (`#inscription`) | US-50, US-51 |
+| `/realisations/` | `page-realisations.php` | Galerie d'inspiration | US-60 |
+| `/atelier/` | `page.php` | Texte de l'atelier, photo de Stella, engagements | US-70 |
+| `/contact/` | `page-contact.php` | Coordonnées, plan, horaires, livraison (`#livraison`) | US-80 à US-82 |
 | `/mentions-legales/` | `page.php` | Page légale | US-90 |
 | `/donnees-personnelles/` | `page.php` | Page légale | US-90 |
 | toute autre adresse | `404.php` | Page introuvable, code 404 | US-04 |
-| `/wp-sitemap.xml` | cœur de WordPress | Plan de site pour Google | US-110 |
+| `/creations/produit/<nom>/` d'un produit masqué | `404.php` | Vraie 404, pas une page vide | US-101 |
+| `/wp-sitemap.xml` | cœur de WordPress | Plan de site pour Google, sans produit masqué | US-110 |
 
-**Le filtre par catégorie passe par un formulaire en méthode `GET`** : la spécification
-demande qu'une vue filtrée ait sa propre adresse et reste utilisable sans JavaScript
-[S-4.3 US-21]. Un formulaire HTML en `GET` donne les deux gratuitement. Le filtre par
-couleur, qui passait par `?couleur=`, a été retiré le 20/12/2026 avec sa taxonomie.
+**Ancres internes** [S-3.4] : `#devis` (Sur mesure), `#inscription` (Formation),
+`#livraison` (Contact). L'ancre `#commandes-en-gros` n'existe plus depuis le 19/12/2026.
 
-**Produit masqué** : `/creations/produit/<nom>/` renvoie une vraie 404, pas une page vide.
+**Le filtre par catégorie passe par un formulaire en méthode `GET`**, champ `categorie` :
+une vue filtrée a sa propre adresse et reste utilisable sans JavaScript [S-4.3 US-21]. Une
+seule catégorie à la fois. Le filtre par couleur, qui passait par `?couleur=`, a été retiré
+le 20/12/2026 avec sa taxonomie.
+
+**À recetter sur le serveur réel** : la cohabitation de `/creations/` (archive),
+`/creations/<slug>/` (catégorie) et `/creations/produit/<nom>/` (fiche) dépend des règles de
+réécriture ; les adresses sont régénérées à l'activation (`flush_rewrite_rules`).
 
 ---
 
@@ -322,90 +473,204 @@ Ce que chaque gabarit reçoit, et sous quel nom. Le Front-end n'invente aucune a
 
 | Fonction | Ce qu'elle rend | Fichier |
 |---|---|---|
-| `stellbags_lien_whatsapp( $post_id = 0 )` | Adresse `wa.me` complète, déjà échappée | `whatsapp.php` |
+| `stellbags_lien_whatsapp( $post_id = 0 )` | Adresse `wa.me` complète, **déjà échappée** ; sans argument, message général | `whatsapp.php` |
+| `stellbags_numero_lisible()` | Le numéro à l'écran : `(+237) 681 70 11 56` | `whatsapp.php` |
 | `stellbags_prix( $post_id )` | Prix formaté selon RG-04 et RG-05 | `affichage.php` |
-| `stellbags_photo_principale( $post_id, $taille )` | Balise `<img>`, ou le visuel neutre si aucune photo | `images.php` |
-| `stellbags_galerie( $post_id )` | Tableau d'ID de médias, photo principale en premier | `images.php` |
+| `stellbags_est_epuise( $post_id )`, `stellbags_est_personnalisable( $post_id )` | Booléen | `affichage.php` |
+| `stellbags_categorie_du_produit( $post_id )` | Objet terme, ou `null` | `affichage.php` |
+| `stellbags_terme_courant( $taxonomie )` | Le terme de la page en cours, ou `null` | `affichage.php` |
+| `stellbags_categories()` | Les trois catégories, `nom => slug`, dans l'ordre d'affichage | `taxonomies.php` |
+| `stellbags_lien_page( $slug )`, `stellbags_lien_catalogue()` | Adresse d'une page, du catalogue | `affichage.php` |
+| `stellbags_texte( $code )` | Les textes T1 à T8 de [S-6.7] | `affichage.php` |
+| `stellbags_menu_principal()` | Écrit les entrées du menu | `affichage.php` |
+| `stellbags_ariane( $etapes )` | Écrit le fil d'ariane | `affichage.php` |
+| `stellbags_icone_whatsapp( $taille = 20 )` | Écrit l'icône WhatsApp en SVG, sans fichier à télécharger | `affichage.php` |
+| `stellbags_classe_page()` | Classe `stb-page--avec-action` sur les pages à bouton d'envoi (US-02) | `affichage.php` |
+| `stellbags_logo_marque()` | Adresse de l'emblème (PNG, sinon SVG de secours) | `affichage.php` |
+| `stellbags_logo_complet()` | Adresse du logo en grand (`img/logo-stellbags.png`), ou chaîne vide s'il manque. **Appelée par `front-page.php` mais absente du code** [E-1] | `affichage.php` |
+| `stellbags_photo_principale( $post_id, $taille = 'stb-carte', $classe = '', $prioritaire = false )` | Balise `<img>`, ou le visuel neutre si aucune photo ; `$prioritaire` donne `loading="eager"` et `fetchpriority="high"`, sinon `loading="lazy"` | `images.php` |
+| `stellbags_galerie( $post_id )` | Tableau d'ID de médias, photo principale en premier, 6 au maximum | `images.php` |
+| `stellbags_image_remplacement()` | Adresse du visuel neutre | `images.php` |
 | `stellbags_est_visible( $post_id )` | `false` si `stb_masque` vaut `1` | `requetes.php` |
-| `stellbags_reglage( $cle )` | Valeur d'un réglage du site, ou chaîne vide | `reglages.php` |
-| `stellbags_icone_whatsapp( $taille )` | L'icône WhatsApp en SVG, sans fichier à télécharger | `affichage.php` |
-| `stellbags_terme_courant( $taxonomie )` | Le terme de la page en cours, ou null | `affichage.php` |
+| `stellbags_produits( $nombre = 4, $categorie = '', $exclure = 0 )` | Produits visibles, du plus récent au plus ancien | `requetes.php` |
+| `stellbags_sessions_a_venir()` | Sessions dont la date est aujourd'hui ou plus tard, triées | `requetes.php` |
+| `stellbags_reglage( $cle )` | Valeur d'un réglage du site, ou sa valeur de départ | `reglages.php` |
+| `stellbags_email_reception()` | Adresse de réception des formulaires | `reglages.php` |
+| `stellbags_resultat( $genre )`, `stellbags_saisies()` | État du dernier envoi (`ok`, `erreur`, `echec`) et saisies à réafficher | `formulaires.php` |
+| `stellbags_champs_caches( $genre )` | Écrit nonce, jeton, instant et pot de miel d'un formulaire | `formulaires.php` |
 
 Il n'y a pas de fragment `bloc-whatsapp.php` : le bouton tient en trois lignes dans chaque
-gabarit, et l'icône est rendue par `stellbags_icone_whatsapp()`. Un fragment de plus aurait
-coûté un fichier sans rien simplifier.
+gabarit, et l'icône est rendue par `stellbags_icone_whatsapp()`.
 
-Toutes les sorties sont échappées **dans le gabarit**, jamais dans la fonction, sauf
-`stellbags_lien_whatsapp` qui rend une adresse déjà passée par `esc_url`.
+Les fonctions rendent des valeurs **brutes** : l'échappement se fait **dans le gabarit**,
+sauf `stellbags_lien_whatsapp()` (déjà passée par `esc_url`) et
+`stellbags_photo_principale()` (HTML produit par `wp_get_attachment_image` ou attributs
+déjà échappés).
 
-### 6.2 `front-page.php`
+### 6.2 Commun à toutes les pages (`header.php`, `footer.php`)
+
+| Bloc | Données |
+|---|---|
+| En-tête collé en haut | `stellbags_logo_marque()`, nom du site en texte, menu dans une balise `<details>` |
+| Menu | Sept entrées : Accueil, puis les six rubriques [S-3.1] ; rubrique active marquée par `stb-menu__lien--actif` et `aria-current="page"` |
+| Pied de page | `stb_devise`, réseaux renseignés seulement, numéro WhatsApp, e-mail, Mentions légales, Données personnelles |
+| Bouton flottant | `stellbags_lien_whatsapp()` sans argument, classe `stb-flottant`, `aria-label` « Écrire à STELLBAGS sur WhatsApp » (US-02) |
+
+### 6.3 `front-page.php`
 
 | Bloc | Données | Requête |
 |---|---|---|
-| Ouverture | Grande photo et phrase d'accroche | Réglages du site + média |
-| 4 gammes | Les 4 termes de `categorie-produit`, dans l'ordre du tableau 3.3 | `get_terms`, ordre fixé en dur |
-| Nouveautés | 4 produits visibles au maximum, du plus récent au plus ancien | `WP_Query`, `posts_per_page = 4` |
-| Encart formation | Texte fixe + lien | Page Formation |
+| Ouverture | Image mise en avant de la page `accueil` en taille `stb-ouverture`, prioritaire ; logo (`stellbags_logo_complet()`, sinon `stellbags_logo_marque()`) ; `stb_devise`, `stb_accroche`, `stb_bienvenue` ; bouton « Voir les créations » | Réglages du site + média |
+| 3 gammes | Les 3 termes de `stellbags_categories()`, dans cet ordre ; visuel = photo du produit visible le plus récent de la catégorie, sinon visuel neutre | `get_term_by` + `stellbags_produits( 1, $slug )` |
+| Nouveautés | 4 produits visibles au maximum, du plus récent au plus ancien (Q17) | `stellbags_produits( 4 )` |
+| Encart formation | Contenu de la page `accueil` s'il existe, lien vers Formation | Page `accueil` |
 | Avis | **absent** : niveau 2, Q10 | — |
 | Contact | Bouton WhatsApp général (RG-14) | `stellbags_lien_whatsapp()` sans argument |
 
 Si aucun produit visible n'existe, le bloc Nouveautés disparaît entièrement, titre compris
-[S-4.2 US-12].
+[S-4.2 US-12]. Le titre du bloc des gammes doit parler de **trois** gammes [E-13].
 
-### 6.3 `archive-produit.php` et `taxonomy-categorie-produit.php`
+### 6.4 `archive-produit.php` et `taxonomy-categorie-produit.php`
 
-Les deux gabarits partagent `gabarits/bloc-filtres.php` et `gabarits/carte-produit.php`.
+Les deux gabarits partagent `gabarits/liste-produits.php`, qui inclut
+`gabarits/bloc-filtres.php` et `gabarits/carte-produit.php`.
 
 | Donnée | Nom | Remarque |
 |---|---|---|
-| Produits de la page | boucle WordPress standard | 12 par page, réglés dans `requetes.php` |
+| Produits de la page | boucle WordPress standard | 12 par page, du plus récent au plus ancien, masqués exclus : `stellbags_requetes()` |
 | Nombre de résultats | `$wp_query->found_posts` | Affiché au-dessus de la grille |
-| Catégories du filtre | `get_terms( 'categorie-produit' )` | Les 3, toujours |
-| Filtre actif | le terme de catégorie courant | Affiché, retirable en une touche |
-| Texte de la catégorie Sacs | description du terme | Affiché au-dessus de la grille (Q11) |
+| Catégories du filtre | `stellbags_categories()` | Les 3, toujours, même vides |
+| Filtre actif | `stellbags_terme_courant( 'categorie-produit' )` | Affiché en puce `stb-puce`, retirable en une touche |
+| Texte de la catégorie Sacs | description du terme, filtrée par `wp_kses_post` | Affiché au-dessus de la grille avec un bouton « Demander un devis » vers `/sur-mesure/#devis` (Q11) |
+| Pagination | `the_posts_pagination()`, classe `stb-pagination` | — |
+
+**Carte produit** (`gabarits/carte-produit.php`, argument `post_id`) : photo `stb-carte` en
+`lazy`, nom, prix, référence si renseignée, étiquette « Épuisé » le cas échéant. Toute la
+carte est cliquable (lien étendu par `.stb-carte__lien::after`).
 
 Zéro résultat : le gabarit affiche le texte **T2**, un lien vers tout le catalogue et un lien
 vers Sur mesure. Jamais de grille vide [S-4.3 US-22].
 
-### 6.4 `single-produit.php`
+### 6.5 `single-produit.php`
 
 Ordre des blocs imposé par [S-4.4]. Le bouton WhatsApp est placé **avant** la description,
 pour tenir le critère « visible avec au plus un écran de défilement à 360 × 640 px ».
 
 | Bloc | Donnée |
 |---|---|
-| Photos | `stellbags_galerie()`, agrandissement par `lightbox.js` |
+| Fil d'ariane | Accueil › Créations › catégorie › nom |
+| Photos | `stellbags_photo_principale( $id, 'stb-fiche', …, true )` ; miniatures `stb-miniature` seulement s'il y a plus d'une photo ; agrandissement par `lightbox.js` |
 | Nom et référence | titre, `stb_reference` |
 | Prix | `stellbags_prix()` |
 | Disponibilité | `stb_epuise`, `stb_personnalisable` |
 | Délai | `stb_delai` |
-| Bouton | `stellbags_lien_whatsapp( get_the_ID() )`, texte « Commander sur WhatsApp » |
-| Dimensions | `stb_dimensions` |
-| Description | contenu de l'éditeur, filtré par `wp_kses_post` |
-| Lien livraison | `/contact/#livraison` |
+| Bouton | `stellbags_lien_whatsapp( get_the_ID() )`, texte exact « Commander sur WhatsApp », actif même si épuisé (Q7) |
+| Dimensions et catégorie | `stb_dimensions`, lien vers la catégorie |
+| Description | `the_content()` (filtres du cœur ; le contenu est filtré par kses à l'enregistrement) [E-17] |
+| Lien livraison | `stellbags_lien_page( 'contact' )` + `#livraison` |
 | Produits similaires | `gabarits/bloc-produits-similaires.php` |
 
 **Champ vide** : le gabarit teste chaque champ avant d'écrire son libellé. Un champ vide ne
 laisse ni libellé seul, ni espace vide [S-4.4 US-31].
 
-**Produits similaires** : 4 produits visibles au maximum de la même catégorie, en excluant le
-produit courant (`post__not_in`). Aucun résultat : le bloc entier disparaît.
+**Produits similaires** : `stellbags_produits( 4, $slug_categorie, $id )` — 4 produits
+visibles au maximum de la même catégorie, produit courant exclu. Aucun résultat : le bloc
+entier disparaît (cas de test DEMO-14).
 
-### 6.5 `page-formation.php`
+### 6.6 `page-sur-mesure.php`
+
+| Bloc | Donnée |
+|---|---|
+| Texte | Contenu de la page : texte de la cliente du 19/12/2026, posé à l'activation par `stellbags_contenu_page( 'sur-mesure' )`. Ne pas le réécrire [S-4.5] |
+| Rappel | « Aucun paiement ne se fait sur ce site » (US-40) |
+| Formulaire | `gabarits/formulaire-devis.php` dans `#devis` |
+
+### 6.7 `page-formation.php`
 
 | Donnée | Requête |
 |---|---|
-| Niveaux publiés | tous les `formation` |
-| Sessions à venir | `session` dont `stb_date_debut` ≥ aujourd'hui, triées par date croissante |
+| Texte | Contenu de la page : texte de la cliente du 19/12/2026, ne pas le réécrire [S-4.6] |
+| Niveaux publiés | tous les `formation`, triés par ordre puis titre |
+| Sessions à venir | `stellbags_sessions_a_venir()` |
+| Formulaire | `gabarits/formulaire-inscription.php` dans `#inscription` |
 
 Le filtre sur la date se fait dans la requête, pas à l'affichage : une session passée
-disparaît toute seule, sans intervention de la gérante [S-4.6 US-50]. Aucune session à venir :
-texte **T6** et bouton WhatsApp.
+disparaît toute seule [S-4.6 US-50]. **Aucune session à venir** : le bloc « Prochaines
+dates » n'apparaît pas, la page montre un bouton WhatsApp, et **le texte T6 n'est plus
+affiché** depuis le 19/12/2026 [S-4.6 US-50, S-6.7].
 
-### 6.6 `404.php`
+### 6.8 `page-realisations.php`
 
-Code de réponse 404, charte du site, français, lien catalogue, lien accueil, bouton
-WhatsApp, texte **T1** [S-4.1 US-04].
+Texte de la cliente (contenu de la page), puis toutes les `realisation` publiées, de la plus
+récente à la plus ancienne, en taille `stb-galerie` (les deux premières prioritaires, les
+suivantes en `lazy`), légende si renseignée. Aucune photo : texte **T7** et lien vers le
+catalogue. Bouton « Demander une création sur mesure » vers `/sur-mesure/#devis`.
+
+### 6.9 `page-contact.php`
+
+| Bloc | Donnée |
+|---|---|
+| Nous joindre | Lien WhatsApp (`stellbags_numero_lisible()`), `stb_telephone` en lien `tel:` s'il est renseigné, e-mail en `mailto:` |
+| Où nous trouver | `stb_quartier`, bouton « Ouvrir le plan » vers `stb_carte_url` s'il est renseigné |
+| Horaires | `stb_horaires`, seulement s'il est renseigné |
+| Livraison (`#livraison`) | Contenu de la page : trois cas, Yaoundé, autres villes, international. À COMPLÉTER par la cliente (Q24) |
+
+Aucun formulaire sur cette page [S-4.9 US-80]. Aucune carte intégrée : un simple lien vers
+Google Maps, voir 9.3 [E-16].
+
+### 6.10 `page.php` et `404.php`
+
+`page.php` : titre et contenu de la page. Sert à Atelier, Mentions légales et Données
+personnelles, dont les textes sont saisis dans l'administration.
+
+`404.php` : code de réponse 404, charte du site, français, texte **T1**, bouton vers le
+catalogue, lien vers l'accueil, bouton WhatsApp flottant [S-4.1 US-04].
+
+### 6.11 Contrat des formulaires
+
+Les deux formulaires sont envoyés en `POST` sur leur propre page, traités par
+`stellbags_traiter_formulaires()` sur `template_redirect`, avant tout affichage.
+
+**Champs techniques communs** (écrits par `stellbags_champs_caches( $genre )`) :
+
+| Nom | Rôle |
+|---|---|
+| `stellbags_genre` | `devis` ou `inscription` |
+| `stellbags_devis_nonce`, `stellbags_inscription_nonce` | Nonce, action `stellbags_devis` / `stellbags_inscription` |
+| `stellbags_instant` | Horodatage d'affichage : un envoi en moins de `STELLBAGS_DELAI_MINIMAL` secondes est ignoré |
+| `stellbags_jeton` | Jeton à usage unique : un second envoi du même jeton dans l'heure est ignoré |
+| `stellbags_site` | Pot de miel, masqué par `.stb-pot-de-miel` |
+
+**Devis** [S-5.4] :
+
+| Champ `name` | Type | Obligatoire | Validation |
+|---|---|---|---|
+| `nom` | texte | Oui | 100 caractères au maximum |
+| `telephone` | tél. | Oui | 8 à 15 chiffres |
+| `type` | liste : `sacs`, `porte-cles`, `accessoires`, `autre` | Oui | Valeur de la liste |
+| `couleurs` | texte | Non | 200 caractères |
+| `quantite` | entier | Oui | ≥ 1, 1 par défaut |
+| `date` | date | Non | `AAAA-MM-JJ`, aujourd'hui ou plus tard |
+| `photo` | fichier | Non | JPEG, PNG, WebP ; 8 Mo |
+| `message` | texte long | Oui | 2 000 caractères |
+
+**Inscription** [S-5.5, provisoire jusqu'à Q8] :
+
+| Champ `name` | Type | Obligatoire | Validation |
+|---|---|---|---|
+| `nom`, `telephone` | comme au devis | Oui | comme au devis |
+| `niveau` | ID d'un `formation` | Oui à partir de 2 niveaux publiés ; caché avec 1 ; absent avec 0 | Doit être un `formation` |
+| `session` | ID d'une `session`, `0` = « Pas encore décidé » | Non ; champ présent seulement si des sessions sont à venir | Doit être une `session` |
+| `message` | texte long | Non | 2 000 caractères |
+
+**États** rendus par `stellbags_resultat( $genre )['etat']` : `ok` → texte T3 ou T4,
+formulaire masqué ; `erreur` → erreurs sous chaque champ, saisies conservées ; `echec` →
+texte T5 et lien WhatsApp, pas de confirmation. Sous chaque formulaire : texte T8 et lien
+vers Données personnelles.
+
+**E-mail** : `stellbags_envoyer_demande()` (`inc/mail.php`), objet
+`[STELLBAGS] Demande de devis — <nom>` ou `[STELLBAGS] Demande d'inscription à la formation — <nom>`
+(RG-21), texte brut UTF-8, une ligne par champ rempli, photo en pièce jointe.
 
 ---
 
@@ -417,16 +682,20 @@ WhatsApp, texte **T1** [S-4.1 US-04].
 https://wa.me/237681701156?text=<message encodé>
 ```
 
-Le numéro vient du réglage `stb_whatsapp` et non d'une valeur écrite en dur : il se corrige à
-un seul endroit (US-104). Valeur de départ `237681701156` [S-6.2 RG-10].
+Le numéro vient du réglage `stb_whatsapp` (fonction `stellbags_numero_whatsapp()`, qui ne
+garde que les chiffres) et non d'une valeur écrite en dur : il se corrige à un seul endroit
+(US-104). Valeur de départ, et valeur de secours si le réglage est vide : `237681701156`
+[S-6.2 RG-10].
 
 ### 7.2 Les trois messages
 
-| Cas | Message | Règle |
-|---|---|---|
-| Produit de la catégorie **Sacs** | `Bonjour STELLBAGS, je suis intéressée par le sac {nom} (réf. {reference}) vu sur le site.` | RG-11, texte exact de la cliente |
-| Produit des catégories **Porte-clés** ou **Accessoires** | `Bonjour STELLBAGS, je suis intéressée par la création {nom} (réf. {reference}) vue sur le site.` | RG-12, provisoire, Q5 |
-| Bouton flottant, toutes pages | `Bonjour STELLBAGS, je vous écris depuis le site.` | RG-14, provisoire |
+| Cas | Fonction | Message | Règle |
+|---|---|---|---|
+| Produit de la catégorie **Sacs** (slug `sacs`) | `stellbags_message_produit( $post_id )` | `Bonjour STELLBAGS, je suis intéressée par le sac {nom} (réf. {reference}) vu sur le site.` | RG-11, texte exact de la cliente |
+| Produit des catégories **Porte-clés** ou **Accessoires**, ou sans catégorie | `stellbags_message_produit( $post_id )` | `Bonjour STELLBAGS, je suis intéressée par la création {nom} (réf. {reference}) vue sur le site.` | RG-12, provisoire, Q5 |
+| Bouton flottant, accueil, Contact, Formation, 404, échec d'envoi | `stellbags_message_general()` | `Bonjour STELLBAGS, je vous écris depuis le site.` | RG-14, provisoire |
+
+Les sacs de mariée étant dans Sacs depuis le 20/12/2026, ils reçoivent le message RG-11.
 
 Référence vide : la parenthèse entière disparaît, espace compris. Le message ne contient
 jamais « réf. » tout seul [S-6.2 RG-13].
@@ -438,12 +707,20 @@ espace doit devenir `%20` et non `+`, sinon WhatsApp affiche des `+` dans le tex
 accents, l'apostrophe et l'esperluette sont couverts par `rawurlencode` et doivent arriver
 identiques à ceux de la fiche [S-4.4 US-32].
 
-Le nom du produit passe par `wp_specialchars_decode( get_the_title(), ENT_QUOTES )` **avant**
-l'encodage : sans cela, une apostrophe arriverait sous la forme `&#039;` dans la conversation.
-Le résultat complet passe ensuite par `esc_url()`.
+Le nom du produit passe par `wp_specialchars_decode( get_the_title( $post_id ), ENT_QUOTES )`
+**avant** l'encodage : sans cela, une apostrophe arriverait sous la forme `&#039;` dans la
+conversation. Le résultat complet passe ensuite par `esc_url()`.
+
+**Exemple attendu**, produit de démonstration `DEMO Sac 01`, référence `DEMO-01`, catégorie
+Sacs :
+
+```
+https://wa.me/237681701156?text=Bonjour%20STELLBAGS%2C%20je%20suis%20int%C3%A9ress%C3%A9e%20par%20le%20sac%20DEMO%20Sac%2001%20%28r%C3%A9f.%20DEMO-01%29%20vu%20sur%20le%20site.
+```
 
 **Cas à tester** : le produit DEMO-12 porte accents, apostrophe et `&` dans son nom
-[S-7.4]. C'est lui qui valide cette section.
+[S-7.4]. C'est lui qui valide cette section. Tester sur Android, iPhone et ordinateur
+(US-32).
 
 ### 7.4 Ce que le site ne fait pas
 
@@ -455,23 +732,24 @@ visiteuse qui appuie sur envoyer [S-6.2 RG-15]. Aucune API WhatsApp Business, au
 ## 8. Extensions
 
 Chaque extension est une dette. La règle : si le thème peut le faire en moins de cent lignes,
-le thème le fait.
+le thème le fait. Aucune extension payante, aucune extension ou service du développeur
+(RG-45).
 
 ### 8.1 Retenues
 
 | Extension | À quoi elle sert | Justification | Alternative en code |
 |---|---|---|---|
-| **WP Super Cache** | Cache de pages | Publiée par Automattic, gratuite, réglages simples. Sans cache, le budget de 3 s en 3G sur mutualisé n'est pas tenable. | Aucune raisonnable |
-| **UpdraftPlus** | Sauvegardes automatiques | Sauvegarde fichiers + base vers un stockage externe, restauration en un clic. Exigence du CDC reprise par RG-42. | Script `cron` chez l'hébergeur, mais non restaurable par la cliente |
+| **WP Super Cache** | Cache de pages | Publiée par Automattic, gratuite, réglages simples. Sans cache, le budget de 3 s en 3G sur mutualisé n'est pas tenable. Le thème vide son cache à l'enregistrement d'un contenu par `wp_cache_clear_cache()`, appelée seulement si elle existe | Aucune raisonnable |
+| **UpdraftPlus** | Sauvegardes automatiques | Sauvegarde fichiers + base vers un stockage externe, restauration en un clic. Exigence du CDC reprise par RG-42. Version gratuite suffisante | Script `cron` chez l'hébergeur, mais non restaurable par la cliente |
 
-### 8.2 À trancher avant de coder
+### 8.2 À trancher avant la mise en ligne
 
 | Besoin | Piste | Pourquoi c'est en suspens |
 |---|---|---|
-| Conversion des photos en WebP | `À VÉRIFIER` : une extension de conversion à l'envoi | Le cœur de WordPress accepte le WebP mais **ne convertit pas** un JPEG envoyé depuis un téléphone. Or Stella envoie des JPEG (US-100 : elle ne convertit rien elle-même). Il faut donc soit une extension, soit une conversion en PHP via la bibliothèque d'images du serveur, qui dépend de l'hébergeur. Voir Q-A5. |
-| Référencement : titre et description par page | Extension connue (Yoast SEO, Rank Math) ou code du thème | Pour 10 pages, une boîte d'édition « titre » et « description » dans le thème suffit et pèse zéro sur le front. Une extension apporte en plus l'aperçu de partage et le plan de site, déjà couverts ailleurs. Recommandation : **code du thème**. Voir Q-A6. |
-| Statistiques sans traceur | `À VÉRIFIER` : solution à choisir | Q15 demande d'éviter un bandeau de consentement. Il faut une mesure qui ne dépose pas de cookie de suivi. Le choix dépend de ce que l'hébergeur accepte. Voir Q-A7. |
-| Envoi fiable des e-mails | Réglage SMTP dans le thème, ou extension SMTP | Sur mutualisé, `wp_mail` part souvent en indésirable. Un réglage SMTP via le point d'accroche `phpmailer_init` tient en vingt lignes et évite une extension. Les identifiants restent **hors du dépôt** (`CLAUDE.md` règle 7). Voir Q-A8. |
+| Conversion des photos en WebP | `À VÉRIFIER` : une extension de conversion à l'envoi, ou la bibliothèque d'images du serveur | Le cœur de WordPress accepte le WebP mais **ne convertit pas** un JPEG envoyé depuis un téléphone. Or Stella envoie des JPEG (US-100 : elle ne convertit rien elle-même). Tant que ce n'est pas tranché, les photos restent en JPEG redimensionné au gabarit. Voir Q-A5. |
+| Statistiques sans traceur | `À VÉRIFIER` : solution à choisir | US-105 et US-120 demandent visites et clics WhatsApp, comptés séparément (bouton de fiche et bouton flottant), visites de la gérante exclues. Q15 demande d'éviter un bandeau de consentement : il faut une mesure qui ne dépose pas de cookie de suivi, compatible avec l'hébergement et RG-45. Voir Q-A7. |
+| Envoi fiable des e-mails | **Réglage SMTP dans le thème** (`inc/mail.php`, crochet `phpmailer_init`) | Fait dans le code, sans extension. Reste à obtenir les identifiants (Q-A8). |
+| Référencement | **Code du thème** (`inc/seo.php`) | Fait dans le code, sans extension. Le plan de site est celui du cœur. Q-A6 appliquée, confirmation à acter. |
 
 ### 8.3 Écartées
 
@@ -479,12 +757,15 @@ le thème le fait.
 |---|---|
 | Constructeur de pages (Elementor, Divi, WPBakery) | Interdit par `CLAUDE.md`. Coût en poids de page rédhibitoire en 3G. |
 | WooCommerce | Pas de boutique [S-8.1]. RG-44 demande seulement que la boutique reste possible plus tard : avec un CPT `produit` et des adresses stables, elle le reste. |
-| Extension de formulaires (Contact Form 7 et équivalents) | Deux formulaires seulement, aux champs fixes. Le thème les écrit, sans JavaScript imposé. |
-| Extension de galerie | `lightbox.js`, écrit à la main, pèse quelques centaines d'octets. |
+| Extension de champs (ACF et équivalents) | Champs écrits à la main (4.1). |
+| Extension de formulaires (Contact Form 7 et équivalents) | Deux formulaires seulement, aux champs fixes. Le thème les écrit, sans JavaScript imposé, sans base de données (RG-23). |
+| Extension de référencement (Yoast SEO, Rank Math) | Une boîte titre + description dans le thème suffit pour une dizaine de pages et ne pèse rien côté public. |
+| Extension de galerie | `lightbox.js`, écrit à la main. |
+| Extension de duplication | Action « Dupliquer » écrite dans `inc/meta-produit.php`. |
 | Extension de traduction | Version anglaise en niveau 2, non développée (Q19). |
 
-**Aucune extension payante, aucune extension du développeur** : RG-45. Toute extension
-proposée plus tard doit être vérifiée avant d'être écrite dans ce document.
+Toute extension proposée plus tard doit être vérifiée (existence, maintenance, gratuité)
+avant d'être écrite dans ce document.
 
 ---
 
@@ -493,76 +774,127 @@ proposée plus tard doit être vérifiée avant d'être écrite dans ce document
 ### 9.1 Budget
 
 Accueil et fiche produit affichés en **moins de 3 secondes en 3G**, selon le protocole RG-30
-[S-6.5] : première visite sans cache, écran mobile, 1,6 Mbit/s, 150 ms de latence, médiane de
-3 mesures.
+[S-6.5] : première visite sans cache navigateur, écran mobile, 1,6 Mbit/s, 150 ms de
+latence, médiane de 3 mesures ; le plus grand élément visible du premier écran affiché avant
+3 secondes. Q14 : protocole à faire accepter par la cliente.
 
 Répartition visée pour la fiche produit, le gabarit le plus lourd :
 
 | Poste | Budget | Comment on le tient |
 |---|---|---|
 | HTML | 30 Ko | Page servie depuis le cache |
-| CSS | 25 Ko **transférés**, un seul fichier | `style.css` unique, aucun framework. Le budget porte sur ce qui circule, donc sur le fichier compressé par le serveur. Mesure du 19/12/2026 : **25,3 Ko bruts, 6,8 Ko compressés** |
-| JavaScript | 10 Ko, non bloquant | `menu.js` et `lightbox.js`, en `defer` |
-| Polices | 2 graisses au maximum | `CLAUDE.md` section 4, et Q13 |
-| Photo principale | 80 Ko | WebP, `fetchpriority="high"` |
+| CSS | 25 Ko **transférés**, un seul fichier | `style.css` unique, aucun framework, styles de blocs du cœur retirés. Le budget porte sur le fichier compressé par le serveur. Mesure du 19/12/2026 : **25,3 Ko bruts, 6,8 Ko compressés** |
+| JavaScript | 10 Ko, non bloquant | `menu.js` et `lightbox.js`, chargés **en pied de page** (`$in_footer = true`), jQuery et emojis retirés [E-15] |
+| Polices | 2 fichiers, ≈ 49 Ko | Cormorant Garamond 600 (23 Ko) et Dancing Script 600 (26 Ko), WOFF2, hébergées sur le site, `preload` + `font-display: swap` ; texte courant en police système (charte 2.1, Q13) |
+| Photo principale | 80 Ko | `stb-fiche` en WebP (voir Q-A5), `fetchpriority="high"`, `loading="eager"` |
 | Photos suivantes | hors budget | `loading="lazy"` |
+
+**Estimation, pas une mesure** : environ 200 Ko utiles pour le premier écran de la fiche,
+soit environ 1 s de transfert à 1,6 Mbit/s, plus les allers-retours de connexion. Pour
+l'accueil, la photo d'ouverture (120 Ko visés) et le logo en grand (`logo-stellbags.png`,
+60 Ko) dominent. La marge existe, mais seule la mesure du protocole RG-30 sur le serveur réel
+fait foi.
 
 ### 9.2 Images
 
-Tailles déclarées avec `add_image_size`. Valeurs **figées** par `docs/charte.md` v0.2
-section 3.2, après décision du gabarit d'image. Elles ne changent plus : la séance photo de
-Stella est cadrée dessus.
+Tailles déclarées avec `add_image_size` dans `inc/images.php`. Les cinq premières sont
+**figées** par `docs/charte.md` section 3.2 ; la sixième applique la charte section 3.3. Elles
+ne changent plus : la séance photo de Stella est cadrée dessus.
 
-| Nom technique | Usage | Dimensions | Recadrage | Poids visé |
-|---|---|---|---|---|
-| `stb-carte` | Carte du catalogue et de l'accueil | 640 × 800 | oui, 4:5 | 40 Ko |
-| `stb-fiche` | Photo principale de la fiche | 1000 × 1250 | oui, 4:5 | 80 Ko |
-| `stb-miniature` | Miniatures sous la photo | 160 × 200 | oui, 4:5 | 8 Ko |
-| `stb-galerie` | Galerie Réalisations | 800 × 1000 | oui, 4:5 | 60 Ko |
-| `stb-partage` | Aperçu WhatsApp et Facebook | 1200 × 630 | oui, bannière | 100 Ko |
+| Nom technique | Usage | Dimensions | Recadrage | Poids visé | Source |
+|---|---|---|---|---|---|
+| `stb-carte` | Carte du catalogue, de l'accueil, des gammes | 640 × 800 | oui, 4:5 | 40 Ko | charte 3.2 |
+| `stb-fiche` | Photo principale de la fiche | 1000 × 1250 | oui, 4:5 | 80 Ko | charte 3.2 |
+| `stb-miniature` | Miniatures sous la photo | 160 × 200 | oui, 4:5 | 8 Ko | charte 3.2 |
+| `stb-galerie` | Galerie Réalisations | 800 × 1000 | oui, 4:5 | 60 Ko | charte 3.2 |
+| `stb-partage` | Aperçu WhatsApp et Facebook | 1200 × 630 | oui, bannière | 100 Ko | charte 3.2 |
+| `stb-ouverture` | Photo d'ouverture de l'accueil | 1200 × 1500 | oui, 4:5 | 120 Ko | charte 3.3 [E-9] |
 
-Toutes les photos de produit sont en **4:5**, sauf l'aperçu de partage, qui est le format
-attendu par WhatsApp et Facebook [S-4.4 US-35]. C'est pour lui que la charte impose 8 % de
-marge au cadrage : sans marge, le produit serait coupé dans l'aperçu.
-
-La photo d'ouverture de l'accueil ne passe pas par `add_image_size` : elle est servie à
-1200 px de large au maximum, selon `docs/charte.md` section 3.3.
+Toutes les photos sont en **4:5**, sauf l'aperçu de partage, qui est le format attendu par
+WhatsApp et Facebook [S-4.4 US-35]. C'est pour lui que la charte impose 8 % de marge au
+cadrage : sans marge, le produit serait coupé dans l'aperçu.
 
 Les tailles du cœur de WordPress inutiles (`medium_large`, `1536x1536`, `2048x2048`) sont
-désactivées : elles multiplient les fichiers sur un hébergement mutualisé sans servir.
+désactivées par le filtre `intermediate_image_sizes_advanced` : elles multiplient les
+fichiers sur un hébergement mutualisé sans servir.
 
-### 9.3 Le reste
+**Image de partage par défaut** : pour une page ou un produit sans photo, `og:image` doit
+pointer vers une image matricielle de 1200 × 630, `img/partage-defaut.jpg` (À CRÉER par
+l'Agent UX/UI, à partir du logo, sans contenu inventé). Le visuel neutre SVG ne convient pas :
+`À VÉRIFIER` — les aperçus WhatsApp et Facebook n'affichent pas les images SVG [E-4]. Le
+format JPEG est retenu pour ce seul fichier tant que la prise en charge du WebP par
+l'aperçu WhatsApp n'est pas vérifiée.
 
-- Une seule feuille de style, chargée dans l'en-tête. Pas de CSS par composant.
+### 9.3 Cache et le reste
+
+- **Cache de pages** : WP Super Cache, pages servies en HTML statique. Vidé automatiquement
+  à l'enregistrement d'un produit, d'une formation, d'une session ou d'une réalisation
+  (`stellbags_vider_cache()`), pour tenir le critère des 5 minutes de US-100 et US-102. Les
+  pages modifiées par la gérante (Atelier, Contact…) sont vidées par le réglage de
+  l'extension qui vide le cache à la publication (`À VÉRIFIER` : intitulé exact du réglage).
+- **Pages à formulaire jamais mises en cache** : `/sur-mesure/` et `/formation/`. Leur HTML
+  contient un nonce, un horodatage et un **jeton à usage unique** : mis en cache, le même
+  jeton serait servi à toutes les visiteuses, et la deuxième demande de la journée serait
+  prise pour un double envoi et **jetée sans e-mail ni message d'erreur**. Le nonce, lui,
+  expirerait au bout de 12 à 24 heures et ferait échouer tous les envois. Mise en œuvre :
+  le thème déclare la constante `DONOTCACHEPAGE` sur ces deux pages (`À VÉRIFIER` : prise en
+  compte par WP Super Cache, à tester), **et** le DevOps les exclut dans les réglages de
+  l'extension. Absent du code au 22/12/2026 [E-2].
+- **Cache navigateur** des fichiers statiques (CSS, JS, polices, images) : en-têtes
+  d'expiration posés au niveau du serveur ; dépend de l'hébergeur (Q-A2). Le numéro
+  `STELLBAGS_VERSION` dans l'adresse des fichiers force le rechargement après une livraison.
+- **Compression** gzip ou brotli des fichiers texte : au niveau du serveur, à vérifier chez
+  l'hébergeur (Q-A2). Le budget CSS de 9.1 la suppose.
+- Une seule feuille de style, chargée dans l'en-tête ; règles `@font-face` ajoutées en ligne
+  par `wp_add_inline_style`. Pas de CSS par composant.
 - jQuery **non chargé** côté public. À vérifier à chaque ajout d'extension.
 - Aucun carrousel, aucune vidéo en accueil [S-6.5 RG-31].
-- La carte Google Maps ne se charge **que sur action de la visiteuse** : un aperçu statique
-  cliquable, remplacé par la carte au clic. Cela sert deux choses à la fois, le poids de la
-  page Contact et la question des traceurs (Q15).
-- Cache vidé automatiquement à l'enregistrement d'un produit, pour tenir le critère des
-  5 minutes de US-100 et US-102.
+- **Pas de carte Google intégrée** sur la page Contact : un lien « Ouvrir le plan » vers
+  Google Maps. Zéro octet et zéro traceur sur la page (Q15). C'est ce que fait le code ; la
+  v0.4 prévoyait un aperçu statique remplacé par la carte au clic [E-16].
+- Aucun appel à un domaine extérieur dans le HTML public (polices et icônes hébergées).
 
 ---
 
 ## 10. Sécurité
 
+### 10.1 Règles
+
 | Point | Règle | Où |
 |---|---|---|
-| Sorties | `esc_html`, `esc_url`, `esc_attr`, `wp_kses_post` sur **toute** valeur affichée | Tous les gabarits |
-| Entrées | `sanitize_text_field`, `absint`, `sanitize_email`, contrôle de liste pour les choix | `formulaires.php`, `meta-*.php` |
-| Formulaires | `wp_nonce_field` à l'affichage, `wp_verify_nonce` au traitement | `formulaires.php` |
-| Anti-robot | Champ caché (pot de miel) + délai minimal entre affichage et envoi. **Ni énigme ni case à cocher** : RG-24 interdit tout effort demandé à la visiteuse | `formulaires.php` |
-| Double envoi | Jeton à usage unique dans le formulaire : un deuxième envoi du même jeton est ignoré [S-4.5 US-42] | `formulaires.php` |
-| Photo d'inspiration | Type réel vérifié par `wp_check_filetype_and_ext`, 8 Mo maximum, JPEG/PNG/WebP seulement | `formulaires.php` |
-| Conservation | La photo est jointe à l'e-mail puis **supprimée du serveur**. Aucune demande n'est conservée sur le site (Q9) | `formulaires.php` |
-| Droits | Rôle `gerante` : peut tout faire sur `produit`, `formation`, `session`, `realisation` et les réglages. Ne peut ni installer d'extension, ni modifier de fichier, ni créer d'utilisateur | `roles.php` |
+| Sorties | `esc_html`, `esc_url`, `esc_attr`, `esc_textarea`, `wp_kses_post` sur **toute** valeur affichée | Tous les gabarits |
+| Entrées | `sanitize_text_field`, `sanitize_textarea_field`, `absint`, `sanitize_email`, `esc_url_raw`, contrôle de liste pour les choix, format `AAAA-MM-JJ` pour les dates | `formulaires.php`, `meta-*.php`, `reglages.php` |
+| Formulaires publics | `wp_nonce_field` à l'affichage, `wp_verify_nonce` au traitement | `formulaires.php` |
+| Boîtes d'administration | Nonce par boîte (`stellbags_produit_nonce`, `stellbags_categorie_nonce`, `stellbags_formation_nonce`, `stellbags_session_nonce`, `stellbags_realisation_nonce`, `stellbags_seo_nonce`), `current_user_can`, sortie si sauvegarde automatique | `meta-*.php`, `taxonomies.php`, `seo.php` |
+| Dupliquer | Lien signé par `wp_nonce_url`, capacité `create_produits` | `meta-produit.php` |
+| Anti-robot | Pot de miel `stellbags_site` + délai minimal `STELLBAGS_DELAI_MINIMAL`. **Ni énigme ni case à cocher** : RG-24 | `formulaires.php` |
+| Double envoi | Jeton `stellbags_jeton`, mémorisé une heure par un transient [S-4.5 US-42]. Suppose que la page n'est pas en cache (9.3) | `formulaires.php` |
+| Photo d'inspiration | Type réel vérifié par `wp_check_filetype_and_ext`, 8 Mo maximum, JPEG/PNG/WebP seulement, dépôt dans `uploads/stb-temp/` | `formulaires.php` |
+| Conservation | La photo est jointe à l'e-mail puis **supprimée du serveur** (`wp_delete_file`), que l'envoi réussisse ou non. Aucune demande n'est conservée sur le site (Q9, RG-23) | `formulaires.php` |
+| Droits | Rôle `gerante` (3.4) : tout le contenu et les réglages, ni extension, ni fichier, ni utilisateur, ni catégorie | `roles.php` |
 | Administration | `DISALLOW_FILE_EDIT` à `true` dans `wp-config.php` | DevOps |
-| Transport | https sur tout le site, redirection depuis http [S-4.13 US-120] | DevOps |
-| Secrets | Aucun identifiant dans le dépôt. SMTP et clés via `wp-config.php`, documenté dans `docs/` | `CLAUDE.md` règle 7 |
+| Transport | https sur tout le site, redirection depuis http, certificat valide [S-4.13 US-120] | DevOps |
+| Comptes | Domaine, hébergement, accès au nom de la cliente ou de STELLBAGS (RG-43) ; un compte administrateur distinct du compte gérante | DevOps, ACTION HUMAINE REQUISE |
+| Secrets | Aucun identifiant dans le dépôt (`CLAUDE.md` règle 7) | 10.2 |
 
 **Échec d'envoi** : si `wp_mail` rend `false`, le site affiche le texte **T5** avec un lien
-WhatsApp et **n'affiche pas** la confirmation [S-4.5 US-42]. L'échec est journalisé côté
-serveur, sans les données de la visiteuse.
+WhatsApp et **n'affiche pas** la confirmation [S-4.5 US-42]. Journalisation côté serveur de
+l'échec, sans les données de la visiteuse : prévue, absente du code au 22/12/2026 [E-22].
+
+### 10.2 Constantes SMTP
+
+À déclarer dans `wp-config.php`, **jamais dans le dépôt**. Sans elles, WordPress envoie avec
+la fonction mail du serveur.
+
+| Constante | Contenu |
+|---|---|
+| `STELLBAGS_SMTP_HOTE` | Serveur SMTP |
+| `STELLBAGS_SMTP_PORT` | Port, 587 par défaut |
+| `STELLBAGS_SMTP_UTILISATEUR` | Identifiant, sert aussi d'expéditeur |
+| `STELLBAGS_SMTP_MOTDEPASSE` | Mot de passe |
+| `STELLBAGS_SMTP_CHIFFREMENT` | `tls` par défaut |
+
+ACTION HUMAINE REQUISE : obtenir ces identifiants et les saisir sur le serveur (Q-A8).
 
 ---
 
@@ -578,7 +910,8 @@ serveur, sans les données de la visiteuse.
 
 `CLAUDE.md` règle 5 : **aucune mise en ligne publique avec des images de démonstration**. La
 préproduction est protégée par mot de passe au niveau du serveur, pas seulement par une
-balise d'indexation.
+balise d'indexation. Sa disponibilité (sous-domaine, protection) dépend de l'hébergeur
+(Q-A2).
 
 ### 11.2 Ce qui est versionné
 
@@ -587,26 +920,34 @@ extensions, ni `wp-config.php`, ni `wp-content/uploads/`.
 
 ### 11.3 Sauvegardes
 
-| Quoi | Fréquence | Où | Qui vérifie |
-|---|---|---|---|
-| Fichiers + base | Hebdomadaire au minimum [S-6.6 RG-42] | Stockage externe à l'hébergement | DevOps |
-| Avant chaque mise en ligne | À la demande | Idem | DevOps |
+| Quoi | Fréquence | Où | Rétention | Qui vérifie |
+|---|---|---|---|---|
+| Fichiers (`wp-content`) + base | Automatique, hebdomadaire au minimum [S-6.6 RG-42] | Stockage externe à l'hébergement, **au nom de la cliente** (RG-43) ; choix du stockage À COMPLÉTER | 4 sauvegardes au minimum (un mois) — proposition | DevOps |
+| Avant chaque mise en ligne ou mise à jour | À la demande | Idem | Gardée jusqu'à la suivante | DevOps |
 
-Une restauration de test est faite au moins une fois avant la livraison : une sauvegarde
-jamais restaurée ne vaut rien [S-4.13 US-120].
+Une restauration de test est faite au moins une fois avant la livraison, sur la
+préproduction : une sauvegarde jamais restaurée ne vaut rien [S-4.13 US-120]. Le DevOps
+fournit la preuve (date, sauvegarde utilisée, résultat).
 
 ### 11.4 Mise en ligne
 
 1. Sauvegarde complète.
-2. Envoi du thème par FTP ou `git pull` selon ce que permet l'hébergeur (Q-A2).
-3. Vidage du cache.
-4. Recherche de `DEMO` et de `À COMPLÉTER` sur tout le site : zéro résultat exigé
-   [S-6.6 RG-40].
-5. Contrôle des six rubriques, d'une fiche produit et des deux formulaires sur un vrai
-   téléphone.
+2. Envoi du thème par FTP/SFTP ou `git pull` selon ce que permet l'hébergeur (Q-A2).
+3. Augmentation de `STELLBAGS_VERSION` si `style.css` ou un script a changé.
+4. Activation du thème au premier déploiement : pages, catégories, rôle et adresses créés
+   automatiquement. Contrôle de `/creations/`, `/creations/sacs/` et d'une fiche produit.
+5. Réglages : WP Super Cache (pages à formulaire exclues), UpdraftPlus, réglages STELLBAGS,
+   `DISALLOW_FILE_EDIT`, constantes SMTP.
+6. Vidage du cache.
+7. Recherche de `DEMO` et de `À COMPLÉTER` sur tout le site, contenus et médias compris :
+   zéro résultat exigé [S-6.6 RG-40].
+8. Contrôle des sept entrées du menu, d'une fiche produit, du lien WhatsApp (DEMO-12 en
+   préproduction) et des deux formulaires sur un vrai téléphone ; envoi d'un e-mail de test.
+9. Mesure du protocole RG-30 sur l'accueil et une fiche produit.
 
 **ACTION HUMAINE REQUISE** : achat du domaine et de l'hébergement au nom de Stella, création
-de l'adresse e-mail professionnelle, accès à la fiche Google Business Profile [S-8.3].
+de l'adresse e-mail professionnelle si elle est retenue, identifiants SMTP, compte du
+stockage des sauvegardes, accès à la fiche Google Business Profile [S-8.3].
 
 ---
 
@@ -618,28 +959,89 @@ de l'adresse e-mail professionnelle, accès à la fiche Google Business Profile 
 
 | N° | Question | En attendant |
 |---|---|---|
-| Q-A3 | Champs personnalisés écrits à la main, ou ACF avec déclaration en PHP ? Décision à prendre avant que le Back-end commence. | À la main |
-| Q-A6 | Référencement par le code du thème, ou par une extension connue ? | Code du thème |
+| Q-A3 | Champs personnalisés écrits à la main : appliqué dans le code. À acter. | À la main |
+| Q-A6 | Référencement par le code du thème (`inc/seo.php`) : appliqué dans le code. À acter. | Code du thème |
+| Q-A9 | Carte de la page Contact : un simple lien « Ouvrir le plan » (code actuel) satisfait-il US-81 (« une carte ou son aperçu ») ? Sinon, un aperçu statique fourni par la cliente, sans carte intégrée. [E-16] | Lien simple |
+| Q-A10 | Texte du message d'accueil (`stb_bienvenue`) et liste des engagements de la page Atelier : écrits par l'équipe, à faire valider par Stella [S-4.8, charte 3.3 bis]. | Textes en place, signalés |
 
 ### 12.2 Questions qui dépendent de l'hébergeur
 
-| N° | Question |
-|---|---|
-| Q-A2 | Hébergeur retenu, version de PHP, accès `git` ou FTP seul, tâches planifiées disponibles, limite de taille d'envoi de fichier. Dépend de Q25 [S-9.3]. |
-| Q-A5 | Conversion des JPEG du téléphone en WebP : extension, ou bibliothèque d'images du serveur ? Dépend de ce que l'hébergeur a installé. |
-| Q-A7 | Outil de statistiques sans traceur compatible avec l'hébergement, pour éviter le bandeau de consentement (Q15). |
-| Q-A8 | Identifiants SMTP pour l'envoi des formulaires. Dépend de l'adresse e-mail retenue (Q25). |
-
-### 12.3 Questions qui dépendent de la cliente
-
-| N° | Question | Renvoi |
+| N° | Question | Qui répond |
 |---|---|---|
-| Q-A4 | Numéro d'appel à afficher sur la page Contact, s'il diffère du WhatsApp. | Q24 |
-| — | Les adresses des pages, qui ne doivent plus bouger après la mise en ligne. | **Q1, à trancher en priorité** |
-| — | Nombre réel de produits : 40 à 60 photos, ou 40 à 60 produits ? Change la pagination et la charge de saisie. | **Q3** |
-| — | Un produit peut-il appartenir à plusieurs catégories ? | **Q4** |
+| Q-A2 | Hébergeur retenu, version de PHP (8.0 minimum, 8.1 visée), accès `git` ou FTP seul, tâches planifiées, limite de taille d'envoi (8 Mo nécessaires), compression gzip/brotli, en-têtes d'expiration, préproduction protégée. Dépend de Q25 [S-9.3]. | Direction + DevOps |
+| Q-A5 | Conversion des JPEG du téléphone en WebP : extension (à vérifier), ou bibliothèque d'images du serveur ? Dépend de ce que l'hébergeur a installé. | DevOps |
+| Q-A7 | Outil de statistiques sans traceur, compatible avec l'hébergement et RG-45, capable de compter séparément les deux boutons WhatsApp et d'exclure la gérante (US-105, Q15). | DevOps, puis direction |
+| Q-A8 | Identifiants SMTP pour l'envoi des formulaires. Dépend de l'adresse e-mail retenue (Q25). ACTION HUMAINE REQUISE. | Cliente + DevOps |
+| Q-A11 | Stockage externe des sauvegardes au nom de la cliente, et rétention. ACTION HUMAINE REQUISE pour le compte. | Cliente + DevOps |
+
+### 12.3 Questions des spécifications qui touchent l'architecture
+
+| N° [S-9] | Effet sur l'architecture | En attendant |
+|---|---|---|
+| **Q1** | Slugs des pages et des catégories : figés à la mise en ligne. **À trancher en priorité.** | Slugs de la section 5 |
+| Q2 | Format et auteur des références `stb_reference`. | Saisie à la main, unique |
+| Q3, Q4, Q6 | Closes : 40 à 60 produits ; une catégorie par produit ; plus de couleur. | Appliqué |
+| Q5 | Textes des messages WhatsApp RG-12 et RG-14 ; « le sac Sac… » si le nom commence par « Sac ». | Messages de 7.2 |
+| Q7 | Bouton WhatsApp actif sur un produit épuisé. | Actif |
+| Q8 | Champs de l'inscription, gestion des places. | Champs de 6.11, sans places |
+| Q9 | Taille et nombre de photos d'inspiration ; aucune copie conservée. | 1 photo, 8 Mo, rien de conservé |
+| Q11 | Texte cérémonie dans la description du terme Sacs. | Description du terme |
+| Q14 | Protocole de mesure RG-30. | RG-30 |
+| Q15 | Bandeau de consentement : dépend de l'outil de statistiques (Q-A7) et de l'absence de carte intégrée. | Aucun traceur |
+| Q17 | Nouveautés = 4 plus récentes. | Par date |
+| Q22 | Prix en FCFA seulement : un seul champ `stb_montant`. | FCFA |
+| Q23 | E-mail dans le devis : ajouterait un champ `email` en 6.11. | Pas d'e-mail |
+| Q24 | Quartier, carte, horaires, livraison : réglages `stb_quartier`, `stb_carte_url`, `stb_horaires`, contenu de la page Contact. Numéro d'appel (Q-A4). | Vides, blocs masqués |
+| Q25 | Domaine, hébergeur, e-mail professionnel : conditionnent Q-A2 et Q-A8. | — |
+| Q26 | Adresses des réseaux : réglages `stb_facebook`, `stb_instagram`, `stb_tiktok`. | Vides, liens masqués |
+| Q27 | Mentions légales, durée de conservation des données. | Pages à remplir |
+| Q28 | Cibles des indicateurs : conditionnent le choix de l'outil de statistiques. | — |
+| Q31 | Forme de l'accord des personnes photographiées (case `stb_accord`). | Case à cocher |
 
 ### 12.4 Dépendance au document de charte — levée
 
-`docs/charte.md` v0.2 a figé le gabarit d'image le 18/12/2026. Les cinq tailles de la
-section 9.2 sont renseignées, et le Front-end n'est plus bloqué.
+`docs/charte.md` a figé le gabarit d'image le 18/12/2026 (v0.2) ; la v0.3 du 20/12/2026 ne
+change pas les tailles. Les cinq tailles de la charte 3.2 et la taille d'ouverture de la
+charte 3.3 sont renseignées en 9.2. La charte annonce « cinq tailles » : la sixième,
+`stb-ouverture`, est à y ajouter par l'Agent UX/UI [E-9].
+
+### 12.5 Écarts entre ce document et le code du thème (relevé du 22/12/2026)
+
+Aucun nom n'a été changé en silence. Le code est hors du périmètre de l'Architecte : chaque
+correction de code est à faire par l'agent indiqué. « Retenu » dit quelle version fait foi.
+
+| N° | Gravité | Élément | Document | Code (fichier) | Retenu | Qui corrige |
+|---|---|---|---|---|---|---|
+| E-1 | **Bloquant** | `stellbags_logo_complet()` | Absente en v0.4 | Appelée deux fois mais **définie nulle part** (`front-page.php` ligne 26) : erreur fatale PHP sur l'accueil | Créer la fonction dans `inc/affichage.php` : adresse de `img/logo-stellbags.png` s'il existe, sinon chaîne vide (comportement décrit dans le `README.md` du thème) | Back-end |
+| E-2 | **Bloquant** | Pages à formulaire et cache | Rien en v0.4 | Aucune exclusion : nonce, horodatage et jeton seraient mis en cache (`inc/formulaires.php`, `inc/requetes.php`) | Document (9.3) : `DONOTCACHEPAGE` sur `/sur-mesure/` et `/formation/` + exclusion dans WP Super Cache | Back-end + DevOps |
+| E-3 | **Majeur** | Saisie de `stb_galerie` | Liste d'ID de médias | Champ texte où la gérante tape des identifiants (`inc/meta-produit.php`, définition du champ) : contraire à US-100 | Document : sélecteur de médias de WordPress (`wp_enqueue_media()` en administration), stockage inchangé (ID séparés par des virgules) | Back-end |
+| E-4 | **Majeur** | Image de partage par défaut | Non précisée | `og:image` retombe sur `img/produit-sans-photo.svg` (`inc/seo.php`, `stellbags_balises_tete`) : non affichée par WhatsApp et Facebook (À VÉRIFIER) ; US-35 | Document (9.2) : `img/partage-defaut.jpg`, 1200 × 630 | UX/UI (visuel) + Back-end |
+| E-5 | Mineur | Visuel neutre | `img/produit-sans-photo.webp` | `img/produit-sans-photo.svg` (`inc/images.php`) | **Code** : SVG plus léger et net à toute taille. Document mis à jour | — |
+| E-6 | Mineur | `capability_type` du CPT | `'produit'` | `[ 'produit', 'produits' ]` (`inc/post-types.php`) | **Code** : forme correcte pour obtenir `edit_produits`. Document mis à jour | — |
+| E-7 | Mineur | Taxonomie : `query_var`, `capabilities`, `meta_box_cb` | Absents | `categorie`, `manage_categories_produit`, `assign_categories_produit`, `stellbags_meta_box_categorie` (`inc/taxonomies.php`) | **Code**. Document mis à jour (3.3, 3.4) | — |
+| E-8 | Mineur | Slug `produit` interdit | Refusé avec message explicite | Remplacé en silence par `produit-2` (`inc/taxonomies.php`, `stellbags_refuser_slug_produit`) | **Code** : seul un administrateur crée des termes. Document mis à jour | — |
+| E-9 | Mineur | Taille de la photo d'ouverture | « Ne passe pas par `add_image_size` » | `stb-ouverture` 1200 × 1500 déclarée (`inc/images.php`) | **Code** : applique la charte 3.3 (4:5, 1200 px). Document mis à jour ; charte à compléter | UX/UI (charte) |
+| E-10 | Mineur | Réglages `stb_accroche`, `stb_devise`, `stb_bienvenue` | Absents | Présents (`inc/reglages.php`) | **Code**. Document mis à jour (4.6) | — |
+| E-11 | Mineur | Valeur de départ de `stb_email` | `jiofackstella@gmail.com` | Vide, avec repli sur l'e-mail d'administration (`inc/reglages.php`) | **Document** (RG-20) : valeur de départ `jiofackstella@gmail.com`, repli conservé | Back-end |
+| E-12 | Mineur | Valeur de départ de `stb_quartier` | À COMPLÉTER | `Yaoundé` | **Code** : la ville est connue, le quartier reste À COMPLÉTER | — |
+| E-13 | Mineur | Textes de l'accueil | Trois gammes ; une seule formation | « Nos quatre gammes » (`front-page.php` ligne 66) ; texte de secours « Formations en initiation et en perfectionnement » (`front-page.php` ligne 111) contraire à [S-4.6] | **Document** : un titre qui ne compte pas faux (RG-01) ; texte de secours sans niveaux, par exemple le titre de la page « Formations au perlage » [C] | Front-end |
+| E-14 | Cosmétique | Commentaires et notes périmés | — | « quatre catégories » (`inc/setup.php`, commentaire de `stellbags_activation`) ; « initiation, perfectionnement » (`inc/post-types.php`) ; « quatre catégories » et références v0.3 (`README.md`) | Mettre à jour | Back-end |
+| E-15 | Mineur | Chargement du JavaScript | `defer` | En pied de page, `$in_footer = true` (`inc/assets.php`) | **Code** : non bloquant aussi. Document mis à jour | — |
+| E-16 | Mineur | Carte de la page Contact | Aperçu statique remplacé par la carte au clic | Simple lien « Ouvrir le plan » (`page-contact.php`) | **Code**, sous réserve de Q-A9 | Direction |
+| E-17 | Mineur | Description de la fiche | `wp_kses_post` | `the_content()` (`single-produit.php`) | **Code** : contenu filtré à l'enregistrement, et filtres du cœur nécessaires. Document mis à jour | — |
+| E-18 | Mineur | Fiche et carte | — | Ligne « Catégorie » dans la fiche, référence sur la carte | **Code**. Document mis à jour (6.4, 6.5) | — |
+| E-19 | **Majeur** | Message de refus d'une réalisation | Publication refusée sans accord | Le message est préparé (`inc/meta-realisation.php`) mais `stellbags_message_erreurs()` ne l'affiche que pour `produit` (`inc/meta-produit.php`) : la gérante ne sait pas pourquoi sa photo n'est pas publiée | **Document** : afficher le message aussi pour `realisation` | Back-end |
+| E-20 | Mineur | Plus de six photos | Refus avec message [S-5.1] | Troncature silencieuse à 5 photos supplémentaires (`inc/meta-produit.php`, `inc/images.php`) | **Document** : message à la gérante quand des photos sont écartées | Back-end |
+| E-21 | Mineur | Champs obligatoires de `formation` | Oui [S-5.3] | Aucun contrôle (`inc/meta-formation.php`) | **Document**, priorité basse : aucune formation n'est publiée, le texte est dans la page | Back-end |
+| E-22 | Mineur | Journal d'échec d'envoi | Prévu | Absent (`inc/formulaires.php`) | **Document** : journaliser l'échec sans données personnelles. `À VÉRIFIER` : mécanisme selon l'hébergeur (journal PHP) | Back-end |
+| E-23 | Mineur | `STELLBAGS_VERSION` | — | `'0.1.0'` alors que le `README.md` annonce 0.3.0 (`functions.php`) | Aligner et augmenter à chaque livraison (11.4) | Back-end |
+| E-24 | Cosmétique | Emplacement de menu `pied` | — | Déclaré (`inc/setup.php`), non utilisé par `footer.php` | **Code** tel quel ; à retirer ou à utiliser, au choix du Front-end | Front-end |
+| E-25 | Mineur | Choix de session dans l'inscription | « la date est visible […] dans le choix de session » (US-102) | La liste affiche le **titre** de la session, pas sa date (`gabarits/formulaire-inscription.php`) | **Document** : afficher la date lisible, comme dans `page-formation.php` | Front-end |
+
+### 12.6 Contradictions hors de ce document, à signaler
+
+| Où | Contradiction | Qui tranche |
+|---|---|---|
+| `CLAUDE.md` section 1 | « 6 rubriques, **4 catégories** de produits », alors que la section 2 du même fichier dit trois termes et que [S-6.1 RG-01] fixe trois catégories. | Direction (fichier hors périmètre des agents) |
+| Fiche de l'Agent Architecte (`.claude/agents/`) | Parle de « thème enfant » et d'une taxonomie « couleur » ; `CLAUDE.md` impose un thème autonome et a retiré la couleur. | Direction |
+| `docs/charte.md` section 1 | Cite une fonction `stellbags_nom_logo()` qui n'existe pas dans le code : l'en-tête écrit le nom du site en texte simple. | UX/UI |
