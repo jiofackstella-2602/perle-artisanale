@@ -4,16 +4,18 @@
 > **contraignants** pour les agents Front-end, Back-end, QA et DevOps. Un agent qui a
 > besoin d'un autre nom le signale, il ne le change pas de son côté.
 
-- **Version** : 0.8
+- **Version** : 0.9
 - **Dernière mise à jour** : 28/12/2026
 - **Statut** : rédigé
-- **Changements de la v0.8** : alignement sur la correction des commentaires de `inc/mail.php`
-  (B-29, B-30, commit `0f0aa79`, rapport QA du 28/12/2026, points I-29 à I-36) : B-29 et B-30
-  clos sous réserve de `php -l`, avec une exception écrite pour les corrections de commentaires
-  seuls (12.5) ; numéros de ligne de B-31 mis à jour ; contradiction de 12.6 levée ; 10.1
-  précisé (négociation TLS avec `ssl` [B-32], ligne interrompue ou au compte-gouttes [B-33],
-  exemple qui justifie « nettement »).
-- **Historique** : v0.7 du 28/12/2026 (alignement sur les corrections R-4 et R-5, commits
+- **Changements de la v0.9** : alignement sur la documentation de B-31 dans l'en-tête de
+  `inc/mail.php` (commit `2ded278`, rapport QA `docs/qa/2026-12-28-correction-b31.md`, points
+  I-37 à I-42) : B-31 clos sous réserve de `php -l` (constat documentaire seulement, risque
+  suivi par T-22 et Q-A14) ; lignes de B-30 et B-31 décalées ; 12.6 ne cite plus que B-32 ;
+  B-34 ajouté ; 10.1 précisé (600 s pour la fin du message).
+- **Historique** : v0.8 du 28/12/2026 (alignement sur la correction des commentaires de
+  `inc/mail.php`, B-29, B-30, commit `0f0aa79`, points I-29 à I-36 : B-29 et B-30 clos sous
+  réserve de `php -l`, exception écrite pour les corrections de commentaires seuls ; 10.1
+  précisé [B-32, B-33]). v0.7 du 28/12/2026 (alignement sur les corrections R-4 et R-5, commits
   `9deb660` et `fdc79c8`, points I-17 à I-28 : constante `STELLBAGS_SMTP_DELAI`, fonctions
   `stellbags_remettre_jeton()`, `stellbags_filet_envoi()`, `stellbags_filet_envoi_arret()`,
   `stellbags_smtp()` nommée ; règle de réglage du délai (10.1) ; tests T-18 à T-22 ; Q-A14,
@@ -28,12 +30,13 @@
   (catégorie Cérémonie et taxonomie couleur retirées).
 - **Sources** : `CLAUDE.md` (relu le 28/12/2026), `docs/specifications.md` v1.1,
   `docs/charte.md` v0.3, `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, code du thème
-  `wordpress/wp-content/themes/stellbags/` relu le 28/12/2026 au commit `0f0aa79`
-  (`inc/mail.php` relu en entier pour la v0.8 ; `inc/formulaires.php` relu en entier pour la
+  `wordpress/wp-content/themes/stellbags/` relu le 28/12/2026 au commit `2ded278`
+  (`inc/mail.php` relu en entier pour la v0.9 ; `inc/formulaires.php` relu en entier pour la
   v0.7, inchangé depuis ; le reste du thème n'a pas changé depuis `9bda3d0`), rapports
   `docs/qa/2026-12-22-corrections-e1-e2.md`, `docs/qa/2026-12-22-corrections-b1-b2.md`,
   `docs/qa/2026-12-22-correction-r1.md`, `docs/qa/2026-12-22-correction-r4.md`,
-  `docs/qa/2026-12-28-correction-r5.md`, `docs/qa/2026-12-28-corrections-b29-b30.md`.
+  `docs/qa/2026-12-28-correction-r5.md`, `docs/qa/2026-12-28-corrections-b29-b30.md`,
+  `docs/qa/2026-12-28-correction-b31.md`.
 - **Dépend de** : `docs/charte.md` v0.3, dont le gabarit d'image est figé. Les tailles de la
   section 9.2 en sont reprises telles quelles.
 
@@ -1077,8 +1080,9 @@ message sur le réseau (un serveur qui cesse de lire au milieu d'une photo n'est
 pratique) ; l'envoi sans SMTP, par la fonction `mail()` de PHP (sans `STELLBAGS_SMTP_HOTE`),
 que ce réglage ne touche pas.
 
-**Contrepartie** [B-31] : un serveur **lent mais fonctionnel** échoue désormais là où il
-passait avec 300 s. Une réponse plus lente que D (30 s pour `DATA END`, par exemple analyse
+**Contrepartie** [B-31, documentée dans l'en-tête de `inc/mail.php`, commit `2ded278`] : un
+serveur **lent mais fonctionnel** échoue désormais là où il passait avec 300 s (600 s pour la
+fin du message, `DATA END`) [B-34 a)]. Une réponse plus lente que D (30 s pour `DATA END`, par exemple analyse
 d'une pièce jointe de 8 Mo) donne `echec` (T5). Si le serveur a **déjà pris** le message, l'e-mail
 part quand même : T5 est affiché à tort, le jeton est libéré, et le nouvel essai de la
 visiteuse envoie un **second e-mail (doublon)**. Jamais de perte. De même, un serveur qui
@@ -1324,7 +1328,7 @@ change pas les tailles. Les cinq tailles de la charte 3.2 et la taille d'ouvertu
 charte 3.3 sont renseignées en 9.2. La charte annonce « cinq tailles » : la sixième,
 `stb-ouverture`, est à y ajouter par l'Agent UX/UI [E-9].
 
-### 12.5 Écarts entre ce document et le code du thème (relevé du 22/12/2026, mis à jour en v0.8 au commit `0f0aa79`)
+### 12.5 Écarts entre ce document et le code du thème (relevé du 22/12/2026, mis à jour en v0.9 au commit `2ded278`)
 
 Aucun nom n'a été changé en silence. Le code est hors du périmètre de l'Architecte : chaque
 correction de code est à faire par l'agent indiqué. « Retenu » dit quelle version fait foi.
@@ -1360,7 +1364,8 @@ correction de code est à faire par l'agent indiqué. « Retenu » dit quelle ve
 **Bugs relevés par la QA les 22/12/2026 et 28/12/2026** (rapports
 `docs/qa/2026-12-22-corrections-e1-e2.md`, `docs/qa/2026-12-22-corrections-b1-b2.md`,
 `docs/qa/2026-12-22-correction-r1.md`, `docs/qa/2026-12-22-correction-r4.md`,
-`docs/qa/2026-12-28-correction-r5.md`, `docs/qa/2026-12-28-corrections-b29-b30.md`). Rien n'a pu
+`docs/qa/2026-12-28-correction-r5.md`, `docs/qa/2026-12-28-corrections-b29-b30.md`,
+`docs/qa/2026-12-28-correction-b31.md`). Rien n'a pu
 être exécuté par la QA (ni PHP ni WordPress) : « corrigé » veut dire **corrigé par lecture du
 code**. **Aucun de ces points n'est clos** avant le passage des tests indiqués sur une
 préproduction (liste en 11.4), **sauf l'exception suivante** : **un point qui ne modifie que
@@ -1382,7 +1387,8 @@ T-18 révisé du rapport R-4).
 | R-4 | Mineur | Envoi interrompu : jeton non remis, F5 → T3 sans e-mail, photo laissée dans `stb-temp/`. Corrigé par le délai SMTP `STELLBAGS_SMTP_DELAI` et le filet d'arrêt (`stellbags_filet_envoi()`, `stellbags_filet_envoi_arret()`, `stellbags_remettre_jeton()`), 10.1. **Correction partielle par nature** : une requête tuée par l'hébergeur avant le ménage n'est protégée que par le réglage du délai (règle de 10.1, Q-A2) | `inc/mail.php`, `inc/formulaires.php` | `9deb660` | T-18 (révisé), T-19 (rapport R-4) ; la QA demande aussi T-20 (rapport R-5) avant de clore | Back-end (fait) ; tests : QA ; délai de l'hébergeur : DevOps |
 | R-5 | Mineur | Le délai SMTP ne bornait que la connexion, pas l'attente des réponses (300 s, 600 s pour la fin du message). Corrigé : le même délai règle aussi `SMTP::$Timelimit` (10.1) | `inc/mail.php` (`stellbags_smtp()`) | `fdc79c8` | T-20 (révisé), T-22 (rapport R-5) ; non-régression T-18, T-5 | Back-end (fait) ; tests : QA |
 | B-29 | Mineur | Commentaire faux sur le « pire cas réaliste » (45 s au lieu de **60 s**, accueil reçu puis silence, 4 × le délai) et sur la règle de réglage. Corrigé dans le commentaire, sans changement de code (prouvé par la QA sur le diff), aligné sur 10.1 et 10.2. **Clos sous réserve de `php -l`** (exception ci-dessus) | `inc/mail.php`, en-tête lignes 41-43 et 59-66 | `0f0aa79` | Aucun test sur WordPress (commentaires seulement) ; `php -l wordpress/wp-content/themes/stellbags/inc/mail.php` → « No syntax errors detected » ; relu par la QA (rapport B-29/B-30, verdict Validé) | Back-end (fait) ; `php -l` : QA ou DevOps dès que PHP est disponible |
-| B-30 | Cosmétique | Commentaires inexacts a) 9 ou 10 réponses, 195 à 210 s, pas un plafond ; b) ligne interrompue une fois / au compte-gouttes ; c) fonctions d'arrêt seulement si PHP est tué ; d) 0 ferait échouer chaque réponse. Corrigés dans le commentaire, sans changement de code. **Clos sous réserve de `php -l`** (exception ci-dessus) | `inc/mail.php`, en-tête lignes 46-57 et 66-70, bloc de `stellbags_smtp()` lignes 95-99 | `0f0aa79` | Idem B-29 | Idem B-29 |
+| B-30 | Cosmétique | Commentaires inexacts a) 9 ou 10 réponses, 195 à 210 s, pas un plafond ; b) ligne interrompue une fois / au compte-gouttes ; c) fonctions d'arrêt seulement si PHP est tué ; d) 0 ferait échouer chaque réponse. Corrigés dans le commentaire, sans changement de code. **Clos sous réserve de `php -l`** (exception ci-dessus) | `inc/mail.php`, en-tête lignes 46-57 et 66-70, bloc de `stellbags_smtp()` lignes 105-109 | `0f0aa79` | Idem B-29 | Idem B-29 |
+| B-31 | Mineur | Contrepartie de R-5 : un serveur lent mais fonctionnel (> 15 s par réponse, > 30 s pour la fin du message) fait afficher T5 alors que l'e-mail peut être parti ; le nouvel essai envoie un doublon. Jamais de perte. Aucune correction de code demandée : contrepartie documentée dans l'en-tête, sans changement de code (prouvé par la QA sur le diff), alignée sur 10.1. **Clos sous réserve de `php -l`** (exception ci-dessus). **Seul le constat documentaire est clos** : le risque lui-même (faux T5, doublon) reste accepté par conception et suivi par T-22 (mesure avant la mise en ligne) et Q-A14 (valeur par défaut du délai) | `inc/mail.php`, en-tête lignes 77-85 (code concerné : lignes 124-127, calcul de `$delai`, `Timeout`, `Timelimit`) | `2ded278` | Aucun test sur WordPress (commentaires seulement) ; `php -l wordpress/wp-content/themes/stellbags/inc/mail.php` (un seul contrôle pour B-29, B-30 et B-31) ; relu par la QA (rapport `docs/qa/2026-12-28-correction-b31.md`, verdict Validé) | Back-end (fait) ; `php -l` : QA ou DevOps dès que PHP est disponible ; mesure : QA (T-22) ; valeur : direction (Q-A14) |
 
 *Ouverts, non corrigés* (l'Architecte ne corrige pas le code) :
 
@@ -1400,7 +1406,6 @@ T-18 révisé du rapport R-4).
 | B-26 | Cosmétique | Commentaire « un e-mail parti ne peut jamais voir son jeton libéré » faux au sens strict : arrêt de PHP après acceptation du message et avant le retour de `wp_mail` → doublon au F5 (10.1). Fenêtre ramenée à environ 30 s par R-5. Reformuler | `inc/formulaires.php`, lignes 152-155 | Back-end |
 | B-27 | Cosmétique | Désarmement global du filet avant le ménage normal de la photo et du jeton d'un `echec` : fenêtre sans réseau, négligeable. Amélioration facultative : après un envoi réussi, vider seulement `cle` et laisser le filet armé jusqu'à la remise à zéro | `inc/formulaires.php`, lignes 446 et 527 | Back-end (facultatif) |
 | B-28 | Cosmétique | Annotation `phpcs` superflue sur un `catch` qui n'est pas vide (`unset( $e )`). Sans effet | `inc/formulaires.php`, ligne 204 | Back-end |
-| B-31 | Mineur | Contrepartie de R-5 : un serveur lent mais fonctionnel (> 15 s par réponse, > 30 s pour la fin du message) fait afficher T5 alors que l'e-mail peut être parti ; le nouvel essai envoie un doublon. Jamais de perte. Aucune correction de code demandée ; à documenter dans l'en-tête de `inc/mail.php` (documenté en 10.1). **Toujours absent de l'en-tête après `0f0aa79`** : seul le « greet delay » y est cité (lignes 73-75), ni T5 à tort ni le doublon. Valeur du délai à ajuster si T-22 montre une marge faible (Q-A14) | `inc/mail.php`, lignes 114-117 (calcul de `$delai`, `Timeout`, `Timelimit`) | Back-end (commentaire) ; mesure : QA (T-22) ; valeur : direction (Q-A14) |
 | B-32 | Cosmétique | Avec `ssl` (port 465), la négociation TLS se fait à la connexion, avant l'accueil : elle s'ajoute aux 45 s et n'est pas citée dans « ce que ce délai ne borne pas » (borne `À VÉRIFIER`). Document complété en 10.1 ; commentaire à aligner, **facultatif** : « la négociation TLS (après STARTTLS, ou à la connexion avec « ssl ») » et « environ 45 s, plus la négociation TLS » | `inc/mail.php`, en-tête lignes 32-34 et 42 | Back-end (facultatif) |
 
 Autres constats de la QA, hors de la liste demandée et sans correction engagée : B-3 (logo de
@@ -1409,8 +1414,12 @@ liée aux slugs), B-7 (logo en PNG, 9.1), B-8 (commentaire de `inc/requetes.php`
 appel de `stellbags_logo_complet()` dans `front-page.php`), B-17, B-20 à B-23 (doublons
 théoriques ou cosmétiques), B-33 (ligne au compte-gouttes « non bornée » : vrai en pratique,
 bornée en théorie à environ 512 × le délai ; précisé en 10.1 ; aucune correction exigée, écrire
-« en pratique » si l'on retouche `inc/mail.php` lignes 55-57). Ils sont détaillés dans les
-rapports QA.
+« en pratique » si l'on retouche `inc/mail.php` lignes 55-57), B-34 (cosmétique, deux
+précisions facultatives dans `inc/mail.php` : a) « passait avec 300 s » devrait dire « 300 s
+(600 s pour la fin du message) », lignes 77-78, même approximation corrigée en 10.1 en v0.9 ;
+b) ajouter « (T-22) » après « à contrôler au premier test réel » du « greet delay », ligne 75 ;
+aucune correction exigée, à faire seulement si l'on retouche ces lignes, avec B-32 et B-33).
+Ils sont détaillés dans les rapports QA.
 
 ### 12.6 Contradictions hors de ce document, à signaler
 
@@ -1420,5 +1429,5 @@ rapports QA.
 | Fiche de l'Agent Architecte (`.claude/agents/`) | Parle de « thème enfant » et d'une taxonomie « couleur » ; `CLAUDE.md` impose un thème autonome et a retiré la couleur. | Direction |
 | `README.md` du thème | Annonce `logo-stellbags.png` à 60 Ko et `logo-marque.png` à 5 Ko ; fichiers réels : 67 471 et 11 149 octets (9.1) | Back-end |
 | `docs/charte.md` section 1 | Cite une fonction `stellbags_nom_logo()` qui n'existe pas dans le code : l'en-tête écrit le nom du site en texte simple. | UX/UI |
-| `inc/mail.php`, commentaires d'en-tête et de `stellbags_smtp()` | **Levée, commit `0f0aa79`** (rapport `docs/qa/2026-12-28-corrections-b29-b30.md`, 2.3 : aucune contradiction restante avec 10.1 et 10.2). Les commentaires donnaient des chiffres jugés faux par la QA (45 s au lieu de 60 s, 9 à 11 réponses et 195 à 225 s, effet de 0, fonctions d'arrêt) ; ils sont alignés, sans changement de comportement (B-29, B-30, 12.5). Restent des **omissions**, pas des contradictions : B-31 et B-32 (12.5) | Back-end (fait) |
+| `inc/mail.php`, commentaires d'en-tête et de `stellbags_smtp()` | **Levée, commit `0f0aa79`** (rapport `docs/qa/2026-12-28-corrections-b29-b30.md`, 2.3 : aucune contradiction restante avec 10.1 et 10.2). Les commentaires donnaient des chiffres jugés faux par la QA (45 s au lieu de 60 s, 9 à 11 réponses et 195 à 225 s, effet de 0, fonctions d'arrêt) ; ils sont alignés, sans changement de comportement (B-29, B-30, 12.5). Reste une **omission** facultative, pas une contradiction : B-32 (12.5). B-31 est documenté (commit `2ded278`, rapport `docs/qa/2026-12-28-correction-b31.md`) | Back-end (fait) |
 | `inc/formulaires.php`, commentaire du filet (lignes 146-155) | Cite le délai d'exécution dépassé comme premier déclencheur et affirme qu'un e-mail parti ne voit « jamais » son jeton libéré ; 10.1 décrit le comportement réel (B-25, B-26) | Back-end |
