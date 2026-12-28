@@ -4,27 +4,36 @@
 > **contraignants** pour les agents Front-end, Back-end, QA et DevOps. Un agent qui a
 > besoin d'un autre nom le signale, il ne le change pas de son côté.
 
-- **Version** : 0.6
-- **Dernière mise à jour** : 22/12/2026
+- **Version** : 0.7
+- **Dernière mise à jour** : 28/12/2026
 - **Statut** : rédigé
-- **Changements de la v0.6** : document aligné sur le code après les corrections E-1 et E-2
-  (commit `38ef095`), B-1 et B-2 (`8fc4d18`) et R-1 (`9bda3d0`), d'après les rapports QA du
-  22/12/2026 (points I-1 à I-16). Nouveaux noms : `stellbags_logo_complet()`,
+- **Changements de la v0.7** : document aligné sur le code après les corrections R-4 (commit
+  `9deb660`) et R-5 (`fdc79c8`), d'après les rapports QA du 22/12/2026 (R-4) et du 28/12/2026
+  (R-5), points I-17 à I-28. Nouveaux noms : constante facultative `STELLBAGS_SMTP_DELAI`
+  (10.2), fonctions `stellbags_remettre_jeton()`, `stellbags_filet_envoi()`,
+  `stellbags_filet_envoi_arret()` (6.1) ; `stellbags_smtp()` nommée en 6.1. Filet d'arrêt
+  placé dans l'ordre des contrôles (6.11). « Envoi interrompu » réécrit avec les chiffres
+  corrigés par la QA et la règle de réglage du délai (10.1). Procédure de mise en ligne et
+  recette complétées (11.4, tests T-18 à T-22). Q-A2 complétée ; nouvelles questions Q-A14
+  (délai par défaut) et Q-A15 (nettoyage de `stb-temp/`). Section 12.5 : R-4 et R-5 en attente
+  des tests, B-25 à B-31 ouverts. Section 12.6 : commentaires faux dans `inc/mail.php`.
+- **Historique** : v0.6 du 22/12/2026 (alignement sur les corrections E-1, E-2, B-1, B-2 et
+  R-1, commits `38ef095`, `8fc4d18`, `9bda3d0`, points I-1 à I-16 : `stellbags_logo_complet()`,
   `stellbags_pages_sans_cache()`, `stellbags_signer_instant()`, `stellbags_titre_brut()`,
-  `stellbags_empreinte_saisie()`, champ `stellbags_signature`, clé `instant` de
-  `stellbags_resultat()`, paramètre `$envoyer`, contenu du transient du jeton. Règle de
-  maintenance de l'empreinte (6.11). Comportement S14 et apostrophe du message WhatsApp (B-14)
-  documentés, **en attente de décision** (12.1). Procédure de mise en ligne complétée (11.4).
-  Section 12.5 : suivi des corrections, en attente des tests, et bugs laissés ouverts par la QA.
-- **Historique** : v0.5 du 22/12/2026 (alignement sur `docs/specifications.md` v1.1 : trois
+  `stellbags_empreinte_saisie()`, champ `stellbags_signature`, clé `instant`, paramètre
+  `$envoyer`, contenu du transient du jeton ; S14 et B-14 en attente de décision). v0.5 du
+  22/12/2026 (alignement sur `docs/specifications.md` v1.1 : trois
   catégories, une seule formation, plus de texte T6 ; « thème autonome » ; noms du code
   reportés ; règle de cache des pages à formulaire ; écarts E-1 à E-25). v0.4 du 20/12/2026
   (catégorie Cérémonie et taxonomie couleur retirées).
-- **Sources** : `CLAUDE.md` (relu le 22/12/2026), `docs/specifications.md` v1.1,
+- **Sources** : `CLAUDE.md` (relu le 28/12/2026), `docs/specifications.md` v1.1,
   `docs/charte.md` v0.3, `docs/Cahier des charges - Site vitrine STELLBAGS.pdf`, code du thème
-  `wordpress/wp-content/themes/stellbags/` relu le 22/12/2026 au commit `9bda3d0`, rapports
+  `wordpress/wp-content/themes/stellbags/` relu le 28/12/2026 au commit `fdc79c8`
+  (`inc/mail.php` et `inc/formulaires.php` relus en entier pour la v0.7 ; le reste du thème
+  n'a pas changé depuis `9bda3d0`), rapports
   `docs/qa/2026-12-22-corrections-e1-e2.md`, `docs/qa/2026-12-22-corrections-b1-b2.md`,
-  `docs/qa/2026-12-22-correction-r1.md`.
+  `docs/qa/2026-12-22-correction-r1.md`, `docs/qa/2026-12-22-correction-r4.md`,
+  `docs/qa/2026-12-28-correction-r5.md`.
 - **Dépend de** : `docs/charte.md` v0.3, dont le gabarit d'image est figé. Les tailles de la
   section 9.2 en sont reprises telles quelles.
 
@@ -98,7 +107,7 @@ La fiche de l'Agent Architecte (`.claude/agents/`) parle encore de « thème enf
 | `STELLBAGS_DIR` | `get_template_directory()` | `functions.php` |
 | `STELLBAGS_DELAI_MINIMAL` | `3` secondes entre affichage et envoi d'un formulaire | `inc/formulaires.php` |
 | `STELLBAGS_TAILLE_MAX` | `8388608` octets (8 Mo), photo d'inspiration | `inc/formulaires.php` |
-| `STELLBAGS_SMTP_*` | voir 10.2 : déclarées dans `wp-config.php`, **jamais dans le dépôt** | — |
+| `STELLBAGS_SMTP_*` | voir 10.2 : déclarées dans `wp-config.php`, **jamais dans le dépôt**. Dont `STELLBAGS_SMTP_DELAI`, facultative (délai SMTP, 15 s si absente) | — |
 
 ---
 
@@ -521,6 +530,10 @@ sont fixés ici parce que d'autres agents (QA, DevOps) s'y réfèrent.
 | `stellbags_traiter_inscription( $envoyer = true )` | Idem pour l'inscription | `formulaires.php` |
 | `stellbags_signer_instant( $genre, $instant )` | Signature de l'instant d'affichage : `wp_hash( 'stellbags_instant|' . $genre . '|' . (int) $instant )`. Liée au genre : une signature du devis ne vaut pas pour l'inscription. S'appuie sur les clés secrètes de `wp-config.php`, rien dans le dépôt [B-1] | `formulaires.php` |
 | `stellbags_empreinte_saisie( $genre )` | Condensé de 32 caractères hexadécimaux des **champs visibles** du formulaire, nettoyés comme au traitement, plus le genre ; mémorisé dans le transient du jeton (6.11). Appelée seulement par `stellbags_traiter_formulaires()`, après vérification du nonce [R-1] | `formulaires.php` |
+| `stellbags_remettre_jeton( $cle, $precedente )` | Remet le jeton dans l'état où la requête l'a trouvé : `delete_transient( $cle )` si `$precedente` est faux (jeton neuf), sinon `set_transient( $cle, $precedente, HOUR_IN_SECONDS )` (empreinte précédente remise). Appelée par `stellbags_traiter_formulaires()` quand aucun e-mail n'est parti, et par le filet d'arrêt. Ajoutée par le commit `9deb660` [R-4] | `formulaires.php` |
+| `stellbags_filet_envoi( $modif = null )` | Lit (sans argument) ou modifie (tableau) l'état du filet d'arrêt, gardé dans une variable statique propre à la requête : clés `arme` (booléen), `cle` (nom du transient du jeton, chaîne), `precedente` (empreinte trouvée avant, ou `false`), `fichier` (chemin de la photo dans `stb-temp/`, chaîne). Les clés inconnues sont ignorées. Au **premier armement** de la requête, enregistre `stellbags_filet_envoi_arret()` par `register_shutdown_function`, une seule fois. Rend l'état courant (tableau). Commit `9deb660` [R-4] | `formulaires.php` |
+| `stellbags_filet_envoi_arret()` | Fonction d'arrêt de PHP. Ne fait rien si le filet est désarmé. Sinon : désarme d'abord (une seule exécution), puis supprime la photo (`wp_delete_file`) si `fichier` est renseigné et existe, et appelle `stellbags_remettre_jeton()` si `cle` est renseignée. Toute exception du ménage est attrapée (`Throwable`). **N'affiche jamais rien.** Portée et limites en 10.1. Commit `9deb660` [R-4] | `formulaires.php` |
+| `stellbags_smtp( $phpmailer )` | Réglage SMTP, accrochée à `phpmailer_init`. Sans `STELLBAGS_SMTP_HOTE`, `…_UTILISATEUR` et `…_MOTDEPASSE`, ne fait rien (envoi par `mail()`). Sinon règle l'hôte, le port, l'authentification, le chiffrement, l'expéditeur, et applique `STELLBAGS_SMTP_DELAI` à `PHPMailer::$Timeout` et à `SMTP::$Timelimit` (10.1, 10.2) [R-4, R-5] | `mail.php` |
 | `stellbags_pages_sans_cache()` | Déclare `DONOTCACHEPAGE` sur les pages `sur-mesure` et `formation`, accrochée à `template_redirect` en **priorité 0** (9.3) [E-2] | `requetes.php` |
 
 Il n'y a pas de fragment `bloc-whatsapp.php` : le bouton tient en trois lignes dans chaque
@@ -667,11 +680,31 @@ Les deux formulaires sont envoyés en `POST` sur leur propre page, traités par
 | `stellbags_site` | Pot de miel, masqué par `.stb-pot-de-miel`. Rempli → `ok` sans e-mail |
 
 **Ordre des contrôles** dans `stellbags_traiter_formulaires()`, tel qu'il est dans le code au
-commit `9bda3d0` : genre (inconnu → rien) → nonce (refusé → `echec`) → pot de miel (rempli →
-`ok` sans e-mail) → instant signé (absent ou faux → `echec`) → délai minimal (trop court →
-`ok` sans e-mail) → jeton et empreinte → `stellbags_traiter_devis( $envoyer )` ou
-`stellbags_traiter_inscription( $envoyer )` → remise du jeton si aucun e-mail n'est parti → clé
-`instant` ajoutée au résultat.
+commit `fdc79c8` (`inc/formulaires.php` inchangé depuis `9deb660`) :
+
+1. genre (inconnu → rien) ;
+2. nonce (refusé → `echec`) ;
+3. pot de miel (rempli → `ok` sans e-mail) ;
+4. instant signé (absent ou faux → `echec`) ;
+5. délai minimal (trop court → `ok` sans e-mail) ;
+6. jeton et empreinte ; si le jeton n'est pas déjà vu avec la même empreinte : enregistrement
+   de l'empreinte dans le transient, **puis armement du filet** avec `cle` et `precedente`
+   (un jeton déjà vu ou un jeton vide n'arme pas le filet pour le jeton) ;
+7. `stellbags_traiter_devis( $envoyer )` ou `stellbags_traiter_inscription( $envoyer )` :
+   contrôle des champs ; pour le devis, si la photo est acceptée et déposée dans `stb-temp/`,
+   **armement du filet** avec `fichier` (y compris quand `$envoyer` est faux) ; en cas
+   d'erreur de saisie, retour anticipé, le filet reste armé jusqu'à l'étape 10 (voulu) ;
+8. envoi par `stellbags_envoyer_demande()` (si `$envoyer` est vrai), puis **désarmement du
+   filet dès le retour de `wp_mail`**, quel qu'en soit le résultat ;
+9. suppression de la photo (devis), écriture du résultat (`ok` ou `echec`) ;
+10. remise du jeton par `stellbags_remettre_jeton()` si aucun e-mail n'est parti (état autre
+    que `ok`, requête qui a elle-même posé l'empreinte), **puis remise à zéro du filet**
+    (`arme` faux, `cle`, `precedente` et `fichier` vidés) ;
+11. clé `instant` ajoutée au résultat.
+
+Tous les retours anticipés de `stellbags_traiter_formulaires()` (étapes 1 à 5) ont lieu
+**avant** tout armement. Le filet ne sert qu'en cas d'arrêt de PHP entre les étapes 6 et 8 ;
+sa portée et ses limites sont en 10.1 (« Envoi interrompu »).
 
 **Jeton et empreinte** [R-1] :
 
@@ -748,7 +781,8 @@ saisies ne sont restituées qu'en état `erreur` (B-13, 12.5).
 `ok` sans e-mail existe aussi, volontairement, pour un robot présumé (pot de miel rempli,
 délai minimal non atteint) et pour un jeton déjà vu avec la même empreinte (double appui,
 F5) ; dans ce dernier cas un e-mail de la même saisie est déjà parti ou en cours. Chemins
-restants où une humaine peut voir T3/T4 sans e-mail : R-2, R-3, R-4 et B-4 (12.5).
+restants où une humaine peut voir T3/T4 sans e-mail : R-2, R-3, B-4, et R-4 dans le seul cas
+d'une requête **tuée par l'hébergeur** avant le ménage (10.1) (12.5).
 
 **E-mail** : `stellbags_envoyer_demande()` (`inc/mail.php`), objet
 `[STELLBAGS] Demande de devis — <nom>` ou `[STELLBAGS] Demande d'inscription à la formation — <nom>`
@@ -992,29 +1026,112 @@ l'aperçu WhatsApp n'est pas vérifiée.
 | Anti-robot | Pot de miel `stellbags_site` + délai minimal `STELLBAGS_DELAI_MINIMAL` mesuré depuis un **instant signé** (`stellbags_instant` + `stellbags_signature`, par `stellbags_signer_instant()`) : un robot ne peut plus se fabriquer un instant ancien. **Ni énigme ni case à cocher** : RG-24. Limite connue : un robot qui charge la page, attend 3 s et rejoue le couple instant/signature avec le nonce envoie un e-mail par requête tant que le nonce est valide | `formulaires.php` |
 | Double envoi | Jeton `stellbags_jeton`, mémorisé une heure par un transient qui contient l'empreinte de la saisie (6.11) [S-4.5 US-42]. Même saisie : contrôle sans e-mail ; saisie différente : nouvelle demande (S14, en attente de décision) ; **jeton remis dans son état antérieur si l'e-mail n'est pas parti**. Suppose que la page n'est pas en cache (9.3) | `formulaires.php` |
 | Photo d'inspiration | Type réel vérifié par `wp_check_filetype_and_ext`, 8 Mo maximum, JPEG/PNG/WebP seulement, dépôt dans `uploads/stb-temp/` | `formulaires.php` |
-| Conservation | La photo est jointe à l'e-mail puis **supprimée du serveur** (`wp_delete_file`), que l'envoi réussisse ou non, et aussi quand aucun e-mail ne part (`$envoyer` faux). Aucune demande n'est conservée sur le site (Q9, RG-23). **Seul un condensé** de la saisie (empreinte, 6.11) est gardé dans le transient du jeton : valable une heure, effacé en base au plus tard à la purge des transients expirés, soit jusqu'à environ 25 heures (`À VÉRIFIER` : purge quotidienne). Ce condensé est un `md5` **sans clé** : donnée pseudonymisée, pas anonyme (B-19, ouvert : `wp_hash()` recommandé). Exception : si PHP s'arrête pendant l'envoi, la photo reste dans `stb-temp/` (R-4) | `formulaires.php` |
+| Conservation | La photo est jointe à l'e-mail puis **supprimée du serveur** (`wp_delete_file`), que l'envoi réussisse ou non, et aussi quand aucun e-mail ne part (`$envoyer` faux). Aucune demande n'est conservée sur le site (Q9, RG-23). **Seul un condensé** de la saisie (empreinte, 6.11) est gardé dans le transient du jeton : valable une heure, effacé en base au plus tard à la purge des transients expirés, soit jusqu'à environ 25 heures (`À VÉRIFIER` : purge quotidienne). Ce condensé est un `md5` **sans clé** : donnée pseudonymisée, pas anonyme (B-19, ouvert : `wp_hash()` recommandé). Si PHP s'arrête sur une erreur fatale pendant le traitement, la photo est supprimée par le filet d'arrêt (`stellbags_filet_envoi_arret()`, « Envoi interrompu » ci-dessous). **Exception** : si la requête est **tuée par l'hébergeur** pendant l'envoi, le filet ne s'exécute pas et la photo reste dans `stb-temp/` ; prévoir son nettoyage (Q-A15, 12.1 ; en attendant, contrôle à la main par le DevOps, 11.4) | `formulaires.php` |
 | Droits | Rôle `gerante` (3.4) : tout le contenu et les réglages, ni extension, ni fichier, ni utilisateur, ni catégorie | `roles.php` |
 | Administration | `DISALLOW_FILE_EDIT` à `true` dans `wp-config.php` | DevOps |
 | Transport | https sur tout le site, redirection depuis http, certificat valide [S-4.13 US-120] | DevOps |
 | Comptes | Domaine, hébergement, accès au nom de la cliente ou de STELLBAGS (RG-43) ; un compte administrateur distinct du compte gérante | DevOps, ACTION HUMAINE REQUISE |
 | Secrets | Aucun identifiant dans le dépôt (`CLAUDE.md` règle 7) | 10.2 |
 
-**Échec d'envoi** : si `wp_mail` rend `false`, le site affiche le texte **T5** avec un lien
+**Échec d'envoi** : si `wp_mail` rend `false` (y compris au bout du délai SMTP, ci-dessous),
+le site affiche le texte **T5** avec un lien
 WhatsApp et **n'affiche pas** la confirmation [S-4.5 US-42] ; le jeton est remis dans son
 état antérieur, donc un F5 refait un vrai essai. Le même état `echec` (T5) est aussi rendu
 pour un nonce refusé et pour une signature d'instant absente ou fausse (6.11). Journalisation
 côté serveur de l'échec, sans les données de la visiteuse : prévue, absente du code au
 22/12/2026 [E-22].
 
-**Envoi interrompu** (R-4, ouvert) : `stellbags_smtp()` ne fixe aucun délai de connexion
-SMTP. Si le serveur SMTP ne répond pas, PHP peut atteindre son délai d'exécution maximal
-pendant l'envoi : la remise du jeton ne s'exécute pas, la visiteuse voit une page d'erreur,
-et son F5 donne T3 **sans e-mail** ; la photo reste dans `stb-temp/`. Règle retenue pour la
-correction : un délai SMTP court, **inférieur au délai d'exécution PHP de l'hébergeur**
-(propriété `Timeout` de PHPMailer, réglée dans `stellbags_smtp()` ; valeur par défaut de
-PHPMailer `À VÉRIFIER`, 300 s selon la QA). Valeur exacte À COMPLÉTER une fois le délai PHP de
-l'hébergeur connu (Q-A2) ; la QA propose 15 secondes. Correction à faire par le Back-end, non
-faite au commit `9bda3d0`.
+**Envoi interrompu** (R-4, commit `9deb660`, et R-5, commit `fdc79c8` : corrigés dans le
+code, **en attente des tests**, 12.5). Le risque : une requête interrompue pendant l'envoi ne
+fait pas son ménage ; le jeton reste consommé, le F5 de la visiteuse donne T3 **sans e-mail**,
+et la photo reste dans `stb-temp/`. Deux protections, de portée différente.
+
+*1. Délai SMTP* (`stellbags_smtp()`, `inc/mail.php`). La valeur de `STELLBAGS_SMTP_DELAI`
+(10.2), notée D ci-dessous, **15 s par défaut**, au moins 1 s, est appliquée à deux
+propriétés publiques de PHPMailer, dont la valeur par défaut est 300 s (vérifié par la QA dans
+PHPMailer 6.8.1, 6.9.2 et 7.4.1 ; version installée chez l'hébergeur `À VÉRIFIER`, Q-A2) :
+
+| Propriété | Ce qu'elle borne | Valeur avec D = 15 |
+|---|---|---|
+| `PHPMailer::$Timeout` | Ouverture de la connexion ; lecture d'une ligne de réponse déjà commencée | 15 s |
+| `SMTP::$Timelimit` (réglée par `$phpmailer->getSMTPInstance()->Timelimit`) | Attente de **chaque** réponse du serveur (accueil, EHLO, STARTTLS, AUTH, MAIL, RCPT, DATA, QUIT). PHPMailer la **double**, le temps d'une seule commande, pour la réponse finale après le contenu (`DATA END`), puis la remet à D | 15 s ; 30 s pour `DATA END` |
+
+Durées **avant le retour de `wp_mail`** (c'est ce temps qui compte : le ménage du jeton et de
+la photo se fait juste après), chiffres **corrigés par la QA** dans le rapport R-5 (2.2), pour
+D = 15 s, port 587, `tls`, un seul hôte, un destinataire :
+
+| Panne du serveur SMTP | Avant retour de `wp_mail` | Remarque |
+|---|---|---|
+| Injoignable, ou paquets ignorés | ≈ 15 s (D), plus la résolution DNS | Test T-18 |
+| Connexion acceptée, aucun accueil | ≈ 15 s (D) | T-20, étape 20-a |
+| **Accueil `220` reçu, puis silence** | **≈ 60 s (4 × D)** : EHLO, HELO, STARTTLS, QUIT | **Cas qui fixe la règle de réglage** [B-29]. Avec `ssl` (port 465) : ≈ 45 s (3 × D). T-20, étape 20-b |
+| Muet après `AUTH` ou après `RCPT` | ≈ 30 s (2 × D) | — |
+| Muet après `MAIL` | ≈ 15 s, puis `QUIT` (15 s) en fin de script, après le ménage | — |
+| Muet après le contenu (`DATA END`) | ≈ 30 s (2 × D), puis `QUIT` (15 s) en fin de script, après le ménage | T-20, étape 20-c |
+| Serveur lent à **chaque** étape, juste sous D (théorique) | **195 à 210 s** : connexion, 9 ou 10 réponses (AUTH en 2 ou 3 échanges), 2 × D pour `DATA END`, `QUIT` | **Pas un plafond** [B-30] : une réponse EHLO sur plusieurs lignes peut durer environ 2 × D, et une ligne envoyée octet par octet n'est pas bornée (`À VÉRIFIER`, serveur défaillant ou hostile seulement) |
+
+Ce que le délai **ne couvre pas** : la résolution DNS de l'hôte (résolveur du serveur) ; la
+négociation TLS après `STARTTLS` (`À VÉRIFIER`, PHPMailer ne la règle pas) ; l'écriture du
+message sur le réseau (un serveur qui cesse de lire au milieu d'une photo n'est pas borné en
+pratique) ; l'envoi sans SMTP, par la fonction `mail()` de PHP (sans `STELLBAGS_SMTP_HOTE`),
+que ce réglage ne touche pas.
+
+**Contrepartie** [B-31] : un serveur **lent mais fonctionnel** échoue désormais là où il
+passait avec 300 s. Une réponse plus lente que D (30 s pour `DATA END`, par exemple analyse
+d'une pièce jointe de 8 Mo) donne `echec` (T5). Si le serveur a **déjà pris** le message, l'e-mail
+part quand même : T5 est affiché à tort, le jeton est libéré, et le nouvel essai de la
+visiteuse envoie un **second e-mail (doublon)**. Jamais de perte. De même, un serveur qui
+retarde son accueil de plus de D (« greet delay ») fait échouer **tous** les envois. Le test
+T-22 mesure la marge réelle sur le serveur de l'hébergeur.
+
+**Règle de réglage, contraignante** : **4 × `STELLBAGS_SMTP_DELAI` doit rester nettement
+sous le délai de l'hébergeur**, c'est-à-dire le délai du serveur web ou de PHP-FPM
+(`request_terminate_timeout` ou équivalent, Q-A2), **et non** `max_execution_time`. Raisons :
+sous Linux, `max_execution_time` ne compte pas le temps d'attente du réseau ; et si D le
+dépasse, PHPMailer relève lui-même la limite pendant la connexion (hors Windows). Exemple :
+un hébergeur qui coupe à 60 s ne laisse **aucune marge** avec 15 s ; il faudrait D ≤ 10 s.
+Valeur documentée : **15 s**, celle du code ; le choix entre 15 et 10 s par défaut est une
+question ouverte (Q-A14, 12.1), à trancher avec la réponse de l'hébergeur à Q-A2. La règle
+tire D vers le bas, B-31 vers le haut : si T-22 montre un accueil plus long que la moitié de D,
+ou un `250` final plus long que D (la moitié de 2 × D), le signaler à l'Architecte avant la
+mise en ligne.
+
+*2. Filet d'arrêt* (`stellbags_filet_envoi()`, `stellbags_filet_envoi_arret()`,
+`stellbags_remettre_jeton()`, `inc/formulaires.php`, 6.1). Armé après l'enregistrement du
+jeton et après le dépôt de la photo, désarmé dès le retour de `wp_mail`, remis à zéro à la
+fin du traitement (6.11). Si **PHP s'arrête** sur une erreur fatale pendant ce temps, la
+fonction d'arrêt supprime la photo et remet le jeton dans son état antérieur, une seule fois,
+sans rien afficher. Il ne libère jamais le jeton d'une autre requête (un jeton déjà vu n'est
+jamais confié au filet).
+
+- **Ce qu'il couvre** : mémoire épuisée (construction de la pièce jointe, cas le plus
+  probable), exception non attrapée. La visiteuse voit alors la page « erreur critique » de
+  WordPress (code 500), **pas** T5 ni le lien WhatsApp (contraire à l'esprit de US-42, non
+  corrigé) ; son F5 refait un vrai essai.
+- **Limite principale : requête tuée par l'hébergeur.** Aucune fonction d'arrêt ne s'exécute :
+  jeton laissé, F5 → T3 sans e-mail, photo laissée dans `stb-temp/`. Seul le délai SMTP, réglé
+  selon la règle ci-dessus, protège ce cas. Si l'hébergeur coupe seulement la connexion de la
+  visiteuse (504) sans tuer PHP, le ménage normal a lieu à la fin de l'envoi. Lequel des deux
+  s'applique : `À VÉRIFIER` (Q-A2). R-4 reste donc ouvert **par nature** pour ce cas.
+- **Sous Linux, une attente réseau ne déclenche pas le délai d'exécution de PHP** : le filet
+  ne se déclenche pratiquement jamais sur une panne SMTP ; c'est le délai SMTP qui la traite.
+- **Doublon possible** [B-26] : le filet est encore armé entre l'acceptation du message par
+  le serveur et le retour de `wp_mail` (attente du `250` final, `QUIT`, action
+  `wp_mail_succeeded`). Un arrêt de PHP à ce moment libère le jeton d'un e-mail déjà parti :
+  le F5 envoie un second e-mail. Fenêtre ramenée à 30 s environ par R-5. Jamais de perte.
+- **Fenêtre après le désarmement** [B-27] : un arrêt entre le désarmement et le ménage normal
+  laisserait la photo ou le jeton d'un `echec`. Sans réseau, négligeable.
+- **Filet désactivé** si une fonction d'arrêt enregistrée avant lui appelle `exit` : un
+  gabarit `wp-content/php-error.php` ou un `wp-content/fatal-error-handler.php` qui appelle
+  `exit` ou `die`, une extension qui met `exit` à vrai par le filtre `wp_php_error_args`, ou une
+  extension qui remplace le gestionnaire de `wp_die`. Le gestionnaire d'erreurs fatales de
+  WordPress, dans sa configuration par défaut, n'appelle pas `exit` : le filet s'exécute après
+  lui (vérifié par la QA dans les sources du cœur). Règle de mise en ligne en 11.4.
+- **Effet de bord** : avant le filet, WordPress peut envoyer un e-mail de « mode de
+  récupération » à l'administrateur, par le même réglage SMTP, donc avec la même attente si le
+  SMTP est en panne (`À VÉRIFIER` lors de T-19).
+- Le filet ne couvre pas l'envoi par `mail()` sans SMTP, qui reste non borné (en pratique
+  `sendmail` dépose en file locale et rend la main vite, `À VÉRIFIER` chez l'hébergeur).
 
 ### 10.2 Constantes SMTP
 
@@ -1028,8 +1145,10 @@ la fonction mail du serveur.
 | `STELLBAGS_SMTP_UTILISATEUR` | Identifiant, sert aussi d'expéditeur |
 | `STELLBAGS_SMTP_MOTDEPASSE` | Mot de passe |
 | `STELLBAGS_SMTP_CHIFFREMENT` | `tls` par défaut |
+| `STELLBAGS_SMTP_DELAI` | **Facultative.** Délai SMTP en secondes, **15 par défaut**, au moins 1 (`max( 1, (int) STELLBAGS_SMTP_DELAI )`). Appliqué à la connexion (`PHPMailer::$Timeout`) et à l'attente de chaque réponse (`SMTP::$Timelimit`, doublé par PHPMailer pour la fin du message), commits `9deb660` et `fdc79c8`. Sans effet sans SMTP configuré (envoi par `mail()`). **Règle de réglage** : une panne d'un seul échange peut coûter jusqu'à **4 fois** le délai avant la fin de l'envoi (accueil reçu puis silence : EHLO, HELO, STARTTLS, QUIT), soit 60 s avec 15 s ; choisir le délai pour que **4 fois sa valeur reste nettement sous le délai du serveur web ou de PHP-FPM** de l'hébergeur (Q-A2), pas seulement sous `max_execution_time`. Valeur réelle À COMPLÉTER après Q-A2 ; valeur par défaut 15 ou 10 s : Q-A14. Détail en 10.1 |
 
-Aucune constante ne règle aujourd'hui le délai SMTP : voir « Envoi interrompu » en 10.1 (R-4).
+Ce n'est pas un secret, mais elle se déclare au même endroit que les autres, dans
+`wp-config.php`.
 
 **Clés secrètes de `wp-config.php`** : elles servent aussi à signer l'instant d'affichage
 (`wp_hash()`, 6.11). Les changer (migration, extension de sécurité) fait échouer une fois
@@ -1080,9 +1199,16 @@ fournit la preuve (date, sauvegarde utilisée, résultat).
    automatiquement. Contrôle de `/creations/`, `/creations/sacs/` et d'une fiche produit.
 5. Réglages : WP Super Cache, avec **`/sur-mesure/` et `/formation/` exclues** dans les
    réglages de l'extension (en plus de `DONOTCACHEPAGE` posée par le thème, 9.3) ;
-   UpdraftPlus, réglages STELLBAGS, `DISALLOW_FILE_EDIT`, constantes SMTP. Contrôle : test T-3
+   UpdraftPlus, réglages STELLBAGS, `DISALLOW_FILE_EDIT`, constantes SMTP, avec
+   `STELLBAGS_SMTP_DELAI` facultative, réglée selon la règle de 10.1 (4 × le délai nettement
+   sous le délai de l'hébergeur). Contrôle : test T-3
    du rapport QA E-1/E-2 (aucun dossier `sur-mesure/` ni `formation/` dans le cache de
    l'extension, jeton différent à chaque affichage).
+   **Ne pas installer de `wp-content/php-error.php` ni de `wp-content/fatal-error-handler.php`
+   qui appelle `exit` ou `die`** : il désactiverait le filet d'arrêt (10.1). S'il en faut un un
+   jour (par exemple pour afficher T5 et le lien WhatsApp au lieu de la page d'erreur de
+   WordPress), il doit se terminer **sans** `exit`. Vérifier aussi qu'aucune extension ne fait
+   de même (filtre `wp_php_error_args`, remplacement du gestionnaire de `wp_die`).
 6. **Vidage du cache, à chaque déploiement du thème** : une page mise en cache avant le
    déploiement continuerait d'être servie (en particulier une page à formulaire mise en cache
    avant le commit `38ef095`).
@@ -1091,6 +1217,34 @@ fournit la preuve (date, sauvegarde utilisée, résultat).
 8. Contrôle des sept entrées du menu, d'une fiche produit, du lien WhatsApp (DEMO-12 en
    préproduction) et des deux formulaires sur un vrai téléphone ; envoi d'un e-mail de test.
 9. Mesure du protocole RG-30 sur l'accueil et une fiche produit.
+10. Contrôle de `wp-content/uploads/stb-temp/` : **vide** après les tests d'envoi. Une photo
+    restée là est une donnée personnelle conservée contre Q9 et RG-23 : la supprimer, et
+    chercher la cause (requête tuée par l'hébergeur, 10.1). À refaire après tout incident
+    d'envoi, tant que Q-A15 n'est pas tranchée.
+
+**Recette des corrections de formulaires, sur la préproduction, avant la mise en ligne.**
+Tests écrits par la QA, **jamais exécutés** à ce jour (ni PHP ni WordPress dans son
+environnement). Les numéros renvoient au rapport cité : un même numéro peut désigner deux
+tests différents d'un rapport à l'autre (T-7 ; T-18, dont la version du rapport R-4 remplace
+celle du rapport R-1, jugée fausse par la QA).
+
+| Test | Rapport | Ce qu'il vérifie | Bug |
+|---|---|---|---|
+| T-1, T-2 | E-1/E-2 | Accueil sans erreur fatale ; rendu de l'accueil à 360 px | E-1 |
+| T-3, T-4 | E-1/E-2 | Pages à formulaire hors cache ; deux visiteuses, deux demandes | E-2 |
+| T-5 à T-10 | B-1/B-2 | Double appui, correction rapide après une erreur, F5 après un échec, instant falsifié, robot rapide, page ouverte avant le déploiement | B-1 |
+| T-13, T-14 | B-1/B-2 | Lien WhatsApp DEMO-12 et e-mail d'inscription sans entité HTML | B-2, B-14 |
+| T-11 (version finale), T-15 à T-17 | R-1 | Retour arrière après une erreur, variantes S14, double appui pendant un envoi lent, jetons posés avant le déploiement | R-1 |
+| **T-18** (révisé) | R-4, rejoué en non-régression par R-5 | Hôte SMTP qui ignore les paquets (`192.0.2.1`) : T5 au bout d'environ 15 s (5 s avec `STELLBAGS_SMTP_DELAI` = 5), aucune ligne de jeton, `stb-temp/` vide ; SMTP rétabli, F5 → T3 et un e-mail avec la photo. Devis et inscription | R-4 |
+| **T-19** | R-4 | Filet d'arrêt, par une erreur fatale provoquée (extension obligatoire de test dans `wp-content/mu-plugins/`, **jamais en production**, supprimée après) : page d'erreur critique, aucun e-mail, aucune ligne de jeton, `stb-temp/` vide ; contre-épreuve ; variantes inscription, jeton déjà vu, `php-error.php` qui appelle `die` | R-4 |
+| **T-20** (révisé) | R-5 | Faux serveur SMTP (`ncat`) : 20-a aucun accueil → T5 vers 15 s ; 20-b accueil puis silence → T5 vers **60 s** (si la requête est coupée avant, la durée relevée est le délai de l'hébergeur, Q-A2) ; 20-c muet après le contenu → T5 vers 30 s ; 20-d avec un délai de 5 s → 5, 20 et 10 s | R-4, R-5, B-29 |
+| **T-21** (facultatif) | R-4 | Erreur provoquée sur `wp_mail_succeeded` : un e-mail, puis un second au F5. Documente le doublon, ne bloque pas | B-26 |
+| **T-22** | R-5 | Vrai serveur SMTP de l'hébergeur, photo de 8 Mo, journal de débogage de PHPMailer : durée de l'accueil et du `250` final, comparées à D et 2 × D. **Le journal contient l'identifiant SMTP en clair : le vider après le test**, et supprimer le fichier de test | B-31, Q-A14 |
+
+Non-régression à rejouer avec ces tests : T-5 à T-9 (B-1/B-2), T-11, T-15, T-16 (R-1), avec à
+chaque envoi le contrôle de `stb-temp/` et de la durée de la requête. **Tests sous Windows** :
+`max_execution_time` y compte le temps réel et PHPMailer ne le relève pas ; régler
+`max_execution_time` à 120 pour T-20, ou faire les tests sur la préproduction Linux.
 
 **Effets transitoires à connaître au déploiement des corrections de formulaires** (à
 prévenir, pas à corriger) :
@@ -1123,12 +1277,14 @@ stockage des sauvegardes, accès à la fiche Google Business Profile [S-8.3].
 | Q-A10 | Texte du message d'accueil (`stb_bienvenue`) et liste des engagements de la page Atelier : écrits par l'équipe, à faire valider par Stella [S-4.8, charte 3.3 bis]. | Textes en place, signalés |
 | Q-A12 | **Décision S14, à trancher par la direction de projet.** Après une confirmation, la visiteuse revient en arrière, modifie sa saisie et renvoie : faut-il qu'un **second e-mail** parte avec la version modifiée (comportement du code depuis `9bda3d0`, 6.11), ou revenir à l'ancien comportement (T3 sans e-mail, correction perdue) ? Éléments : US-42 vise le double appui (deux envois identiques), pas une saisie modifiée ; avis QA favorable au second e-mail ; doublons possibles B-20 et B-21. Option facultative, à décider par l'Analyste si le second e-mail est retenu : une ligne « nouvelle version d'une demande déjà envoyée » dans l'e-mail. Test T-15 du rapport QA R-1 | Comportement du code (second e-mail), **non validé** |
 | Q-A13 | **B-14, à trancher par l'Analyste.** Le message WhatsApp contient l'apostrophe droite `'` du titre saisi ; la fiche affiche l'apostrophe typographique `’` (`wptexturize`). US-32 dit « identique […] apostrophes comprises ». Accepter l'apostrophe droite, ou appliquer au message la même typographie que la fiche ? (7.3) Test T-13 du rapport QA B-1/B-2, étape 7 | Apostrophe droite (code actuel), **non validé** |
+| Q-A14 | **15 ou 10 s par défaut pour `STELLBAGS_SMTP_DELAI` ?** Décision de la direction de projet, à prendre avec la réponse de l'hébergeur à Q-A2. Pour 10 s : un hébergeur qui coupe à 60 s ne laisse aucune marge avec 15 s (4 × 15 = 60, B-29), la QA suggère de l'envisager. Pour 15 s : moins de faux échecs et de doublons sur un serveur lent (B-31) ; mesure par T-22. La constante dans `wp-config.php` permet de régler la valeur sans toucher au code ; seule la valeur **par défaut** du code (`inc/mail.php`) est en question. Si 10 s est retenu : correction par le Back-end, puis mise à jour de 10.1 et 10.2 | **15 s** (code actuel), documenté en 10.1 et 10.2 |
+| Q-A15 | **Nettoyage de `stb-temp/`** (I-21 du rapport QA R-4). Une requête tuée par l'hébergeur laisse la photo d'inspiration dans `wp-content/uploads/stb-temp/` (10.1). Faut-il un nettoyage périodique (par exemple, fichiers de plus d'une heure) ? Personne ne l'a demandé ; non arbitré en v0.7. S'il est retenu, l'Architecte fixera le nom de la fonction et du crochet avant que le Back-end l'écrive (mécanisme de planification `À VÉRIFIER` selon l'hébergeur, Q-A2) | Contrôle à la main par le DevOps (11.4, étape 10) |
 
 ### 12.2 Questions qui dépendent de l'hébergeur
 
 | N° | Question | Qui répond |
 |---|---|---|
-| Q-A2 | Hébergeur retenu, version de PHP (8.0 minimum, 8.1 visée), accès `git` ou FTP seul, tâches planifiées, limite de taille d'envoi (8 Mo nécessaires), compression gzip/brotli, en-têtes d'expiration, préproduction protégée. Dépend de Q25 [S-9.3]. | Direction + DevOps |
+| Q-A2 | Hébergeur retenu, version de PHP (8.0 minimum, 8.1 visée), accès `git` ou FTP seul, tâches planifiées, limite de taille d'envoi (8 Mo nécessaires), compression gzip/brotli, en-têtes d'expiration, préproduction protégée. **Délai du serveur web ou de PHP-FPM** (`request_terminate_timeout` ou équivalent : LiteSpeed, Apache, mandataire) et **comportement à son expiration** (processus PHP tué, ou seulement connexion de la visiteuse coupée) : conditionne `STELLBAGS_SMTP_DELAI` (règle de 10.1) et Q-A14 ; relever aussi `max_execution_time`. Ports SMTP sortants autorisés (587, 465). Version de WordPress installée, donc de PHPMailer (R-5 vérifié en 6.8.1, 6.9.2, 7.4.1). Préciser si des tests se font en local sous Windows (`max_execution_time` y compte le temps réel). Dépend de Q25 [S-9.3]. ACTION HUMAINE REQUISE si ces réglages ne sont lisibles qu'avec le compte d'hébergement. | Direction + DevOps |
 | Q-A5 | Conversion des JPEG du téléphone en WebP : extension (à vérifier), ou bibliothèque d'images du serveur ? Dépend de ce que l'hébergeur a installé. | DevOps |
 | Q-A7 | Outil de statistiques sans traceur, compatible avec l'hébergement et RG-45, capable de compter séparément les deux boutons WhatsApp et d'exclure la gérante (US-105, Q15). | DevOps, puis direction |
 | Q-A8 | Identifiants SMTP pour l'envoi des formulaires. Dépend de l'adresse e-mail retenue (Q25). ACTION HUMAINE REQUISE. | Cliente + DevOps |
@@ -1165,7 +1321,7 @@ change pas les tailles. Les cinq tailles de la charte 3.2 et la taille d'ouvertu
 charte 3.3 sont renseignées en 9.2. La charte annonce « cinq tailles » : la sixième,
 `stb-ouverture`, est à y ajouter par l'Agent UX/UI [E-9].
 
-### 12.5 Écarts entre ce document et le code du thème (relevé du 22/12/2026, mis à jour en v0.6 au commit `9bda3d0`)
+### 12.5 Écarts entre ce document et le code du thème (relevé du 22/12/2026, mis à jour en v0.7 au commit `fdc79c8`)
 
 Aucun nom n'a été changé en silence. Le code est hors du périmètre de l'Architecte : chaque
 correction de code est à faire par l'agent indiqué. « Retenu » dit quelle version fait foi.
@@ -1198,12 +1354,15 @@ correction de code est à faire par l'agent indiqué. « Retenu » dit quelle ve
 | E-24 | Cosmétique | Emplacement de menu `pied` | — | Déclaré (`inc/setup.php`), non utilisé par `footer.php` | **Code** tel quel ; à retirer ou à utiliser, au choix du Front-end | Front-end |
 | E-25 | Mineur | Choix de session dans l'inscription | « la date est visible […] dans le choix de session » (US-102) | La liste affiche le **titre** de la session, pas sa date (`gabarits/formulaire-inscription.php`) | **Document** : afficher la date lisible, comme dans `page-formation.php` | Front-end |
 
-**Bugs relevés par la QA le 22/12/2026** (rapports `docs/qa/2026-12-22-corrections-e1-e2.md`,
-`docs/qa/2026-12-22-corrections-b1-b2.md`, `docs/qa/2026-12-22-correction-r1.md`). Rien n'a pu
+**Bugs relevés par la QA les 22/12/2026 et 28/12/2026** (rapports
+`docs/qa/2026-12-22-corrections-e1-e2.md`, `docs/qa/2026-12-22-corrections-b1-b2.md`,
+`docs/qa/2026-12-22-correction-r1.md`, `docs/qa/2026-12-22-correction-r4.md`,
+`docs/qa/2026-12-28-correction-r5.md`). Rien n'a pu
 être exécuté par la QA (ni PHP ni WordPress) : « corrigé » veut dire **corrigé par lecture du
-code**. Aucun de ces points n'est clos avant le passage des tests indiqués sur une
-préproduction. Les numéros de tests renvoient au rapport cité (le T-7 n'a pas le même contenu
-dans les deux premiers rapports).
+code**. **Aucun de ces points n'est clos** avant le passage des tests indiqués sur une
+préproduction (liste en 11.4). Les numéros de tests renvoient au rapport cité (le T-7 n'a pas
+le même contenu dans les deux premiers rapports ; le T-18 du rapport R-1 est remplacé par le
+T-18 révisé du rapport R-4).
 
 *Corrigés dans le code, en attente des tests :*
 
@@ -1211,21 +1370,29 @@ dans les deux premiers rapports).
 |---|---|---|---|---|---|---|
 | B-1 | Majeur | Correction rapide après une erreur : T3 sans e-mail. Corrigé par l'instant d'origine réémis et signé (`stellbags_signature`, 6.11) | `inc/formulaires.php` | `8fc4d18` | T-5 à T-10 (rapport B-1/B-2) | Back-end (fait) ; tests : QA |
 | B-2 | Majeur | Entités HTML (`&#8217;`, `&amp;`) dans le message WhatsApp et dans l'e-mail d'inscription. Corrigé par `stellbags_titre_brut()` (7.3) | `inc/whatsapp.php`, `inc/formulaires.php` | `8fc4d18` | T-13, T-14 (rapport B-1/B-2) ; reste B-14 (Q-A13) | Back-end (fait) ; tests : QA |
-| R-1 | Majeur | Jeton consommé par un envoi sans e-mail, puis retour arrière : T3 sans e-mail. Corrigé par la remise du jeton et l'empreinte (`stellbags_empreinte_saisie()`, 6.11). Change aussi le comportement S14, **en attente de décision** (Q-A12) | `inc/formulaires.php` | `9bda3d0` | T-11, T-15 à T-18 (rapport R-1) ; non-régression T-5 à T-9 | Back-end (fait) ; tests : QA ; décision S14 : direction |
+| R-1 | Majeur | Jeton consommé par un envoi sans e-mail, puis retour arrière : T3 sans e-mail. Corrigé par la remise du jeton et l'empreinte (`stellbags_empreinte_saisie()`, 6.11). Change aussi le comportement S14, **en attente de décision** (Q-A12) | `inc/formulaires.php` | `9bda3d0` | T-11, T-15 à T-17 (rapport R-1 ; son T-18 est remplacé par celui du rapport R-4) ; non-régression T-5 à T-9 | Back-end (fait) ; tests : QA ; décision S14 : direction |
+| R-4 | Mineur | Envoi interrompu : jeton non remis, F5 → T3 sans e-mail, photo laissée dans `stb-temp/`. Corrigé par le délai SMTP `STELLBAGS_SMTP_DELAI` et le filet d'arrêt (`stellbags_filet_envoi()`, `stellbags_filet_envoi_arret()`, `stellbags_remettre_jeton()`), 10.1. **Correction partielle par nature** : une requête tuée par l'hébergeur avant le ménage n'est protégée que par le réglage du délai (règle de 10.1, Q-A2) | `inc/mail.php`, `inc/formulaires.php` | `9deb660` | T-18 (révisé), T-19 (rapport R-4) ; la QA demande aussi T-20 (rapport R-5) avant de clore | Back-end (fait) ; tests : QA ; délai de l'hébergeur : DevOps |
+| R-5 | Mineur | Le délai SMTP ne bornait que la connexion, pas l'attente des réponses (300 s, 600 s pour la fin du message). Corrigé : le même délai règle aussi `SMTP::$Timelimit` (10.1) | `inc/mail.php` (`stellbags_smtp()`) | `fdc79c8` | T-20 (révisé), T-22 (rapport R-5) ; non-régression T-18, T-5 | Back-end (fait) ; tests : QA |
 
 *Ouverts, non corrigés* (l'Architecte ne corrige pas le code) :
 
 | N° | Gravité | Élément | Fichier | Qui corrige |
 |---|---|---|---|---|
 | R-2 | Mineur | Double appui pendant une panne d'envoi : la requête B voit le jeton posé par A et affiche T3 alors que A échoue (T5 non vu), aucun e-mail | `inc/formulaires.php` | Back-end, après arbitrage de l'Architecte sur la piste (état « en cours » dans le transient) |
-| R-3 | Mineur | Délai de 3 s atteignable par une humaine sur l'inscription (remplissage automatique, surtout après un `echec` de nonce ou de signature qui remet un instant neuf) : T4 sans e-mail | `inc/formulaires.php` | Back-end, après arbitrage de l'Architecte (RG-24) ; non arbitré en v0.6 |
-| R-4 | Mineur | Aucun délai SMTP dans `stellbags_smtp()` : PHP peut s'arrêter pendant l'envoi, jeton non remis, F5 → T3 sans e-mail, photo laissée dans `stb-temp/` (10.1) | `inc/mail.php` (`stellbags_smtp()`), `inc/formulaires.php` | Back-end ; valeur du délai après Q-A2 |
+| R-3 | Mineur | Délai de 3 s atteignable par une humaine sur l'inscription (remplissage automatique, surtout après un `echec` de nonce ou de signature qui remet un instant neuf) : T4 sans e-mail | `inc/formulaires.php` | Back-end, après arbitrage de l'Architecte (RG-24) ; non arbitré en v0.7 |
 | B-4 | Mineur | Pot de miel `stellbags_site` possiblement rempli par la saisie automatique du navigateur : T3 sans e-mail. `À VÉRIFIER` sur Chrome Android | `inc/formulaires.php` | QA (vérification), puis Back-end si confirmé |
 | B-13 | Mineur | Après un `echec`, le formulaire revient vide alors que T5 dit « Réessayez » ; les saisies sont pourtant mémorisées | `gabarits/formulaire-devis.php`, `gabarits/formulaire-inscription.php` | Front-end |
 | B-15 | Mineur | F5 sur une confirmation plus d'une heure après : second e-mail (transient expiré). Cohérent avec « dans l'heure » ; signalé pour mémoire | `inc/formulaires.php` (`HOUR_IN_SECONDS`) | Back-end, si la direction le demande |
 | B-16 | Mineur | Produit sans titre : message WhatsApp sans nom, avec deux espaces (7.2) | `inc/whatsapp.php`, `inc/meta-produit.php` | Back-end |
 | B-19 | Mineur | Empreinte en `md5` **sans clé** : pseudonymisation faible (un numéro retrouvable par force brute à partir d'une copie de la base). Correction recommandée : `wp_hash()` au lieu de `md5()` dans `stellbags_empreinte_saisie()` | `inc/formulaires.php` | Back-end |
 | B-24 | Cosmétique | Commentaire de `stellbags_empreinte_saisie()` faux : « une heure au plus » ; en base, jusqu'à la purge des transients expirés (environ 25 h) | `inc/formulaires.php` | Back-end |
+| B-25 | Cosmétique | Commentaire du filet : cite en premier « délai d'exécution dépassé pendant l'envoi », cas qui ne se produit pratiquement pas sous Linux ; ses vrais déclencheurs sont la mémoire épuisée et une exception non attrapée (10.1). Fermé pour `inc/mail.php` par `fdc79c8` ; **reste ouvert** pour ce fichier | `inc/formulaires.php`, lignes 146-148 | Back-end |
+| B-26 | Cosmétique | Commentaire « un e-mail parti ne peut jamais voir son jeton libéré » faux au sens strict : arrêt de PHP après acceptation du message et avant le retour de `wp_mail` → doublon au F5 (10.1). Fenêtre ramenée à environ 30 s par R-5. Reformuler | `inc/formulaires.php`, lignes 152-155 | Back-end |
+| B-27 | Cosmétique | Désarmement global du filet avant le ménage normal de la photo et du jeton d'un `echec` : fenêtre sans réseau, négligeable. Amélioration facultative : après un envoi réussi, vider seulement `cle` et laisser le filet armé jusqu'à la remise à zéro | `inc/formulaires.php`, lignes 446 et 527 | Back-end (facultatif) |
+| B-28 | Cosmétique | Annotation `phpcs` superflue sur un `catch` qui n'est pas vide (`unset( $e )`). Sans effet | `inc/formulaires.php`, ligne 204 | Back-end |
+| B-29 | Mineur | Commentaire faux : le « pire cas réaliste » donné comme règle de réglage vaut **60 s** (accueil reçu puis silence, 4 × le délai), pas 45 s ; ce cas n'est pas listé. Un DevOps qui suivrait le commentaire avec un hébergeur qui coupe à 60 s reproduirait R-4. Le document fait foi (10.1, 10.2, 12.6). Reproduction : T-20, étape 20-b | `inc/mail.php`, lignes 36-40 et 56-58 | Back-end |
+| B-30 | Cosmétique | Commentaires inexacts : a) « 9 à 11 réponses », « 195 à 225 s » → 9 ou 10, **195 à 210 s**, et ce n'est pas un plafond ; b) « jusqu'à un délai de plus » pour une ligne interrompue → une ligne envoyée au compte-gouttes n'est pas bornée (`À VÉRIFIER`) ; c) « aucune fonction d'arrêt ne s'exécute » → seulement si le processus PHP est tué ; d) « 0 lèverait la limite de l'attente des réponses » → faux, 0 ferait échouer chaque réponse. Le document fait foi (10.1, 12.6) | `inc/mail.php`, lignes 41-43, 46-48, 52-55, 82-84 | Back-end |
+| B-31 | Mineur | Contrepartie de R-5 : un serveur lent mais fonctionnel (> 15 s par réponse, > 30 s pour la fin du message) fait afficher T5 alors que l'e-mail peut être parti ; le nouvel essai envoie un doublon. Jamais de perte. Aucune correction de code demandée ; à documenter dans l'en-tête de `inc/mail.php` (documenté en 10.1) ; valeur du délai à ajuster si T-22 montre une marge faible (Q-A14) | `inc/mail.php`, lignes 99-102 | Back-end (commentaire) ; mesure : QA (T-22) ; valeur : direction (Q-A14) |
 
 Autres constats de la QA, hors de la liste demandée et sans correction engagée : B-3 (logo de
 l'accueil quand la devise est vide, Front-end), B-5 (en-tête anti-cache, 9.3), B-6 (exclusion
@@ -1241,3 +1408,5 @@ théoriques ou cosmétiques). Ils sont détaillés dans les rapports QA.
 | Fiche de l'Agent Architecte (`.claude/agents/`) | Parle de « thème enfant » et d'une taxonomie « couleur » ; `CLAUDE.md` impose un thème autonome et a retiré la couleur. | Direction |
 | `README.md` du thème | Annonce `logo-stellbags.png` à 60 Ko et `logo-marque.png` à 5 Ko ; fichiers réels : 67 471 et 11 149 octets (9.1) | Back-end |
 | `docs/charte.md` section 1 | Cite une fonction `stellbags_nom_logo()` qui n'existe pas dans le code : l'en-tête écrit le nom du site en texte simple. | UX/UI |
+| `inc/mail.php`, commentaires d'en-tête et de `stellbags_smtp()` | Donnent des chiffres que la QA a jugés faux (rapport R-5, 2.2 et 2.5) : « pire cas réaliste environ 45 s » au lieu de **60 s** (accueil reçu puis silence, 4 × le délai) ; « 9 à 11 réponses », « 195 à 225 s » au lieu de **9 ou 10**, **195 à 210 s**, qui n'est pas un plafond ; « 0 lèverait la limite » au lieu de « 0 ferait échouer chaque réponse » ; « aucune fonction d'arrêt ne s'exécute » vrai seulement si le processus PHP est tué. **Ce document fait foi (10.1, 10.2) ; le code doit être aligné**, sans changement de comportement (B-29, B-30). Le DevOps règle `STELLBAGS_SMTP_DELAI` d'après 10.1, pas d'après ces commentaires | Back-end |
+| `inc/formulaires.php`, commentaire du filet (lignes 146-155) | Cite le délai d'exécution dépassé comme premier déclencheur et affirme qu'un e-mail parti ne voit « jamais » son jeton libéré ; 10.1 décrit le comportement réel (B-25, B-26) | Back-end |
