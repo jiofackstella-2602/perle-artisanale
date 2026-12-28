@@ -74,6 +74,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * (« greet delay », rare sur le port 587 authentifié) ferait échouer tous les
  * envois : à contrôler au premier test réel.
  *
+ * Contrepartie (B-31) : un serveur lent mais fonctionnel échoue désormais là
+ * où il passait avec 300 s. Une réponse plus lente que le délai, ou que
+ * 2 × le délai pour la fin du message (par exemple analyse d'une photo de
+ * 8 Mo jointe), donne un échec (T5). Si le serveur a déjà pris le message,
+ * l'e-mail part quand même : T5 est affiché à tort, le jeton est libéré, et
+ * un nouvel essai de la visiteuse envoie un doublon. Jamais de perte.
+ * Le choix du délai est donc un arbitrage : la règle de réglage ci-dessus
+ * (B-29) le tire vers le bas, B-31 vers le haut. Mesure par T-22 ; valeur par
+ * défaut : question ouverte (Q-A14). Détail dans docs/architecture.md, 10.1.
+ *
  * Ce délai ne s'applique qu'à l'envoi par SMTP : sans STELLBAGS_SMTP_HOTE,
  * WordPress passe par la fonction mail() de PHP, que ce réglage ne borne pas.
  */
