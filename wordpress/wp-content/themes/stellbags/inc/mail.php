@@ -33,29 +33,43 @@ if ( ! defined( 'ABSPATH' ) ) {
  * serveur), la négociation TLS après STARTTLS (À VÉRIFIER : PHPMailer ne la
  * règle pas lui-même) et l'écriture du message sur le réseau.
  *
- * Pire cas, avec 15 s (devis avec photo, port 587, STARTTLS, un seul hôte) :
+ * Durées avant le retour de wp_mail (le ménage du jeton et de la photo se
+ * fait juste après), avec 15 s, port 587, « tls », un seul hôte ; détail dans
+ * docs/architecture.md, section 10.1 :
  *   - serveur injoignable ou qui ignore les paquets : environ 15 s ;
- *   - serveur qui accepte la connexion puis se tait : environ 15 s ;
+ *   - connexion acceptée, aucun accueil : environ 15 s ;
+ *   - accueil reçu, puis silence : environ 60 s (4 × le délai : EHLO, HELO,
+ *     STARTTLS, QUIT) ; environ 45 s (3 × le délai) avec « ssl », port 465.
+ *     C'est ce cas qui fixe la règle de réglage ci-dessous ;
  *   - serveur muet après le contenu du message : environ 30 s, puis jusqu'à
- *     15 s de plus pour la fermeture (QUIT) en fin de requête ;
+ *     15 s de plus pour la fermeture (QUIT) en fin de script, après le ménage ;
  *   - serveur lent à chaque étape, juste sous la limite (théorique) : 15 s
- *     de connexion + 9 à 11 réponses × 15 s + 30 s pour la fin du message
- *     + 15 s de fermeture, soit environ 195 à 225 s, hors DNS et TLS.
+ *     de connexion + 9 ou 10 réponses × 15 s (AUTH en 2 ou 3 échanges)
+ *     + 30 s pour la fin du message + 15 s de fermeture, soit environ 195 à
+ *     210 s, hors DNS et TLS. Ce n'est pas un plafond (voir ci-dessous).
  *     PHPMailer n'a pas de plafond global : ce cumul ne peut pas être réduit
  *     d'ici sans réduire le délai lui-même.
- * Une ligne de réponse commencée puis interrompue peut ajouter jusqu'à un
- * délai de plus à une étape (lecture bornée par Timeout après l'attente
- * bornée par Timelimit).
+ * Au-delà de ces chiffres : une réponse EHLO sur plusieurs lignes peut durer
+ * environ 2 × le délai ; une ligne de réponse commencée puis interrompue une
+ * fois ajoute jusqu'à un délai de plus (lecture bornée par Timeout après
+ * l'attente bornée par Timelimit) ; une ligne envoyée au compte-gouttes
+ * (octet par octet) n'est pas bornée (À VÉRIFIER ; serveur défaillant ou
+ * hostile seulement).
  *
- * Contrainte de réglage : sous Linux, PHP ne compte pas l'attente réseau dans
- * max_execution_time ; si le délai dépasse cette limite, PHPMailer la relève
- * lui-même pendant la connexion. La vraie limite est le délai du serveur web
- * ou de PHP-FPM (request_terminate_timeout ou équivalent) : s'il interrompt
- * la requête pendant l'envoi, aucune fonction d'arrêt ne s'exécute, le jeton
- * du formulaire n'est pas remis en état et la photo du devis reste dans
- * stb-temp/. Le pire cas réaliste ci-dessus (environ 45 s) doit donc rester
- * sous ce délai de l'hébergeur. Valeur réelle À COMPLÉTER quand ce délai sera
- * connu (Q-A2).
+ * Règle de réglage (docs/architecture.md, 10.1 et 10.2) : 4 × le délai doit
+ * rester nettement sous le délai de l'hébergeur, c'est-à-dire celui du
+ * serveur web ou de PHP-FPM (request_terminate_timeout ou équivalent), et non
+ * max_execution_time : sous Linux, PHP ne compte pas l'attente réseau dans
+ * max_execution_time, et si le délai dépasse cette limite, PHPMailer la
+ * relève lui-même pendant la connexion (hors Windows). Exemple : un
+ * hébergeur qui coupe à 60 s ne laisse aucune marge avec 15 s ; il faudrait
+ * 10 s au plus. Si le processus PHP est tué pendant l'envoi, aucune fonction
+ * d'arrêt ne s'exécute : le jeton du formulaire n'est pas remis en état et
+ * la photo du devis reste dans stb-temp/. Si l'hébergeur coupe seulement la
+ * connexion de la visiteuse (504) sans tuer PHP, le ménage normal a lieu à
+ * la fin de l'envoi. Lequel des deux s'applique : À VÉRIFIER (Q-A2). Valeur
+ * réelle À COMPLÉTER quand le délai de l'hébergeur sera connu (Q-A2) ; valeur
+ * par défaut, 15 ou 10 s : question ouverte (Q-A14).
  * Un serveur qui retarde volontairement son accueil de plus que ce délai
  * (« greet delay », rare sur le port 587 authentifié) ferait échouer tous les
  * envois : à contrôler au premier test réel.
@@ -81,7 +95,8 @@ function stellbags_smtp( $phpmailer ) {
 	/*
 	 * Délai SMTP (R-4, R-5), calculé une seule fois. Au moins 1 seconde : une
 	 * valeur nulle ou négative dans wp-config.php ferait échouer toute
-	 * connexion (et 0 lèverait la limite de l'attente des réponses).
+	 * connexion ; 0 ferait en plus échouer chaque réponse (attente nulle,
+	 * réponse lue vide), donc tout envoi.
 	 *
 	 * Timeout (PHPMailer, public, 300 s par défaut) : connexion et lecture
 	 * d'une ligne commencée. Recopié dans l'instance SMTP par smtpConnect().
